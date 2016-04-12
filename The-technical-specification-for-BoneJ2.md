@@ -1,6 +1,7 @@
 **All plugins**
 * The menu paths shall follow the naming in _BoneJ1_ (i.e. _Plugins>BoneJ_)
 * All plugins that create a new image must overwrite their input image (inconsistent in BoneJ1)
+* Only operate on images whose calibration is linear
 
 **Analyse skeleton** ([documentation](http://bonej.org/analyseskeleton))
 * BoneJ2 will keep using the [`Analyse skeleton`](http://imagej.net/AnalyzeSkeleton) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. In the ideal case we could help _iarganda_ to migrate the plugin to ImageJ2, but we simply do not have the time. 
@@ -10,6 +11,7 @@
 * The plugin must warn if there are more than one objects in the image (Purify has not been run)
 * The plugin will only run with images that have exactly three spatial dimensions.
 * The input image can have non-spatial dimensions, but the plugin will ignore them.
+* The plugin will only accept binary images (element type is `BitType`)
 
 **ResultsInserter class** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/ResultInserter.java))
 * The `ResultsInserter` class must be UI independent
@@ -30,6 +32,7 @@
 **TriplePointAngles** ([documentation](http://bonej.org/triplepointangles))
 * The plugin will be written as an `Op` that takes the `Graph[]` output from `AnalyzeSkeleton_` as its input.
 * The `Op` itself won't include the skeletonisation or analyse skeleton steps any more.
+* Aligns vertex centroids exactly with edges in the graph (fixes the errors in angles when measuring from the nth point)
 
 **Volume fraction** ([documentation](http://bonej.org/volumefraction))
 * Volume fraction shall be split into two plugins, because the voxel based version can be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter.
