@@ -55,7 +55,7 @@
 
 ***
 **Challenges facing the spec**
-* Duplicate plugins: Due to the way Maven builds the artefacts, some plugins have more than one menu path. For example the Thickness plugin can be found under _Plugins>BoneJ>Thickness_ and _Analyze>Local Thickness_. These paths still point to the same implementation.
+* Duplicate plugins: Due to the way Maven builds the artefacts, some plugins have more than one menu path. For example the Thickness plugin can be found under _Plugins>BoneJ>Thickness_ and _Analyze>Local Thickness_. These paths still ultimately point to the same implementation, but there may be some differences in user experience.
 * Some BoneJ1 features unavailable in ImageJ API. For example, there’s no equivalent for the ROI manager.
 Plugins need to written either in the style of ImageJ1 or ImageJ2. You can’t really mix and match the best of both worlds, or write “transitive” versions of the plugins, where only part of the functionality is written in the new way. This is because backwards compatibility in ImageJ2 is very complicated.
 * Different definitions of "binary image". In BoneJ1 a binary image is defined by its bit depth and histogram. In BoneJ2 the definition is more general: any `IterableInterval` whose elements can be cast into `BooleanType` is binary (`ImgPlus` implements `IterableInterval`). The ImageJ1 style plugins will follow the former, and the rest the latter definition.
