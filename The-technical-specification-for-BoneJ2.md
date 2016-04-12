@@ -27,7 +27,7 @@
 **Thickness** ([documentation](http://bonej.org/thickness))
 * BoneJ2 will keep using the [`Thickness`](http://imagej.net/Local_Thickness) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. The original developer has withdrawn from maintaining the plugin.
 
-**TriplePointAngles** ([documentation](http://bonej.org/triplepointangles)
+**TriplePointAngles** ([documentation](http://bonej.org/triplepointangles))
 * The plugin will be written as an `Op` that takes the `Graph[]` output from `AnalyzeSkeleton_` as its input.
 * The `Op` itself won't include the skeletonisation or analyse skeleton steps any more.
 
@@ -36,11 +36,23 @@
 * The surface plugin will use the modern _SciJava_ versions of the `java3d` libraries, that depend on `JOGL`
 * The surface plugin will use the `Mesh` and `MarchingCubes` implementations from the [`3D Viewer`](https://github.com/fiji/3D_Viewer/) plugin and not from the `scijava-common` / `imagej-ops` modules. This is to keep volume results consistent with BoneJ1.
 
+**Wrapper plugins**
+* Populate the menus
+* Call underlying Ops
+* Present results in a format familiar from BoneJ1
+* Make sure that from the users' point of view there are as little changes to the plugins as possible
+* Ensure that user doesn't try to run the plugins with incompatible image types
+* Show informative warnings and error messages to the users. Educate how the problems can be solved
+* Cancel the plugin if something is wrong as soon as possible
+* Prevent exceptions from reaching the user
+* "The high level complement to the low level 'Ops'"
+
 **Wrappers for the IJ1 style plugins**
+* Take in a modern IJ2 style image class, and convert that into an `ImagePlus` if possible
 
 ***
 **Challenges facing the spec**
 * Duplicate plugins: Due to the way Maven builds the artefacts, some plugins have more than one menu path. For example the Thickness plugin can be found under _Plugins>BoneJ>Thickness_ and _Analyze>Local Thickness_. These paths still point to the same implementation.
 * Some BoneJ1 features unavailable in ImageJ API. For example, there’s no equivalent for the ROI manager.
 Plugins need to written either in the style of ImageJ1 or ImageJ2. You can’t really mix and match the best of both worlds, or write “transitive” versions of the plugins, where only part of the functionality is written in the new way. This is because backwards compatibility in ImageJ2 is very complicated.
-* Different definitions of "binary image".
+* Different definitions of "binary image". In BoneJ1 a binary image is defined by its bit depth and histogram. In BoneJ2 the definition is more general: any `IterableInterval` whose elements can be cast into `BooleanType` is binary (`ImgPlus` implements `IterableInterval`). The ImageJ1 style plugins will follow the former, and the rest the latter definition.
