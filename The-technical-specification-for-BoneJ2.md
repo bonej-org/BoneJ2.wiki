@@ -2,17 +2,45 @@
 * The menu paths shall follow the naming in _BoneJ1_ (i.e. _Plugins>BoneJ_)
 * All plugins that create a new image must overwrite their input image (inconsistent in BoneJ1)
 
-**Skeletonise**
+**Analyse skeleton** ([documentation](http://bonej.org/analyseskeleton))
+* BoneJ2 will keep using the [`Analyse skeleton`](http://imagej.net/AnalyzeSkeleton) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. In the ideal case we could help _iarganda_ to migrate the plugin to ImageJ2, but we simply do not have the time. 
+
+**Connectivity** ([documentation](http://bonej.org/connectivity))
+* The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split into two independent `Ops`. It's reasonable to assume that someone could write a different algorithm for calculating the Euler characteristic. Separating the calculations in Connectivity makes it possible the change the algorithms for the individual parts. The _connectivity_ and _connectivity density_ steps are simple enough that they do not warrant their own 'Ops'.
+* The plugin must warn if there are more than one objects in the image (Purify has not been run)
+* The plugin will only run with images that have exactly three spatial dimensions.
+* The input image can have non-spatial dimensions, but the plugin will ignore them.
+
+**ResultsInserter class** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/ResultInserter.java))
+* The `ResultsInserter` class must be UI independent
+* If the `ResultsInserter` class is called in the "headless" mode (no UI), then the results must be written into CSV text file. The file must be human readable.
+
+**Skeletonise** ([documentation](http://bonej.org/skeletonise3d))
+* BoneJ2 will keep using the [`Skeletonize3D`](http://imagej.net/Skeletonize3D) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. In the ideal case we could help _iarganda_ to migrate the plugin to ImageJ2, but we simply do not have the time. 
 * Skeletonise shall be renamed from _Skeletonise 3D_ to _Skeletonise_ in the menu path. The plugin can be used on 2D images as well.
+* The plugin will only accept 8-bit binary images. Since the plugin still operates on `ImagePlus` it should follow the [BoneJ1 definition of a binary image](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/ImageCheck.java#L37-L49).
 
 **TestDataMaker class** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java))
 * The methods in the `TestDataMaker` class shall be recreated as `Ops` that can be found under the menu path _Plugins>BoneJ>Test Data_
+* The `Ops` shall produce `ImgPlus<BitType>` images
 
-**Volume fraction** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/bonej/VolumeFraction.java))
+**Thickness** ([documentation](http://bonej.org/thickness))
+* BoneJ2 will keep using the [`Thickness`](http://imagej.net/Local_Thickness) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. The original developer has withdrawn from maintaining the plugin.
+
+**TriplePointAngles** ([documentation](http://bonej.org/triplepointangles)
+* The plugin will be written as an `Op` that takes the `Graph[]` output from `AnalyzeSkeleton_` as its input.
+* The `Op` itself won't include the skeletonisation or analyse skeleton steps any more.
+
+**Volume fraction** ([documentation](http://bonej.org/volumefraction))
 * Volume fraction shall be split into two plugins, because the voxel based version can be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter.
+* The surface plugin will use the modern _SciJava_ versions of the `java3d` libraries, that depend on `JOGL`
+* The surface plugin will use the `Mesh` and `MarchingCubes` implementations from the [`3D Viewer`](https://github.com/fiji/3D_Viewer/) plugin and not from the `scijava-common` / `imagej-ops` modules. This is to keep volume results consistent with BoneJ1.
+
+**Wrappers for the IJ1 style plugins**
 
 ***
 **Challenges facing the spec**
 * Duplicate plugins: Due to the way Maven builds the artefacts, some plugins have more than one menu path. For example the Thickness plugin can be found under _Plugins>BoneJ>Thickness_ and _Analyze>Local Thickness_. These paths still point to the same implementation.
 * Some BoneJ1 features unavailable in ImageJ API. For example, there’s no equivalent for the ROI manager.
 Plugins need to written either in the style of ImageJ1 or ImageJ2. You can’t really mix and match the best of both worlds, or write “transitive” versions of the plugins, where only part of the functionality is written in the new way. This is because backwards compatibility in ImageJ2 is very complicated.
+* Different definitions of "binary image".
