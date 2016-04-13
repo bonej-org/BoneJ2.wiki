@@ -1,5 +1,4 @@
 **All plugins**
-* The menu paths shall follow the naming in _BoneJ1_ (i.e. _Plugins>BoneJ_)
 * All plugins that create a new image must overwrite their input image (inconsistent in BoneJ1)
 * Only operate on images whose calibration is linear
 
@@ -8,10 +7,26 @@
 
 **Connectivity** ([documentation](http://bonej.org/connectivity))
 * The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split into two independent `Ops`. It's reasonable to assume that someone could write a different algorithm for calculating the Euler characteristic. Separating the calculations in Connectivity makes it possible the change the algorithms for the individual parts. The _connectivity_ and _connectivity density_ steps are simple enough that they do not warrant their own 'Ops'.
-* The plugin must warn if there are more than one objects in the image (Purify has not been run)
-* The plugin will only run with images that have exactly three spatial dimensions.
+
+**Euler characteristic (χ) Op**
+* A unary function `Op` (`ImgPlus<BitType>` -> `Integer`) 
+* Implements the lookup table algorithm from BoneJ1
+* Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions (`conforms()` from `Contingent` returns false)
+
+**Delta Euler (Δχ) Op**
+* A binary function `Op` (`ImgPlus<BitType>`, `Integer` -> `Integer`)
+* The second input is the output from the Euler characteristic Op
+* Calculates the bone sample's contribution to the Euler characteristic of the bone it was connected to
+* Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions (`conforms()` from `Contingent` returns false)
+
+**Connectivity wrapper**
+* Runs Euler characteristic and Delta Euler Ops, calculates connectivity and connectivity density, and displays the results in the default results table.
+* The plugin must show a warning if there is more than one object in the image (Purify has not been run).
+* If the input image has less than three spatial dimensions, the plugin must show an error and abort.
+* If the input image has more than three spatial dimensions, the plugin must show a warning.
+* If the input image is not binary, the plugin must show an error and abort.
 * The input image can have non-spatial dimensions, but the plugin will ignore them.
-* The plugin will only accept binary images (element type is `BitType`)
+* Must show the unit of the connectivity density (mm^3) in the results table. If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit).
 
 **ResultsInserter class** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/ResultInserter.java))
 * The `ResultsInserter` class must be UI independent
@@ -49,6 +64,10 @@
 * Cancel the plugin if something is wrong as soon as possible
 * Prevent exceptions from reaching the user
 * "The high level complement to the low level 'Ops'"
+* Must not show message dialogs when run in headless mode (no GUI) or batch mode
+* Must log warning and errors using ImageJ `LogService`
+* The menu paths shall follow the naming in _BoneJ1_ (i.e. _Plugins>BoneJ_)
+* Must gather usage data, but only if the user has opted in
 
 **Wrappers for the IJ1 style plugins**
 * Take in a modern IJ2 style image class, and convert that into an `ImagePlus` if possible
