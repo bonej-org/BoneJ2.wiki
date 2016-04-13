@@ -33,6 +33,8 @@
 * The surface plugin will use the modern _SciJava_ versions of the `java3d` libraries, that depend on `JOGL`
 * The surface plugin will use the `Mesh` and `MarchingCubes` implementations from the [`3D Viewer`](https://github.com/fiji/3D_Viewer/) plugin and not from the `scijava-common` / `imagej-ops` modules. This is to keep volume results consistent with BoneJ1.
 
+[**Volume fraction voxel**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-voxel) 
+
 **Wrapper plugins**
 * Populate the menus
 * Call underlying Ops
