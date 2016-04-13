@@ -2,8 +2,8 @@ This page describes the development cycle for the plugins in BoneJ2. The project
 
 NB Cutting a release for the update site is a separate topic
 
-**Repeat for each plugin**
-1. Update the spec for this iteration. Write down specifications for the functionality that is going to be implemented in this cycle
+Repeat for each plugin
+* Update the spec for this iteration. Write down specifications for the functionality that is going to be implemented in this cycle
 2. Write a list of tasks from the specs with _Trello_ or some such project management tool
 3. Design the integration tests (DINT) using the specs as a basis
 4. Create a new branch in the repository for your plugin
