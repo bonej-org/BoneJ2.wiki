@@ -1,5 +1,7 @@
 **All plugins**
+* Assume that axis calibration is linear
 * Use calibration functions held in the Calibration object to handle calibrated pixel values
+* "Use the lowest level functionality possible". This way you can avoid having too many dependencies. Also, results will likely be more consistent with other plugins in the ImageJ ecosystem.
 
 **Analyse skeleton** ([documentation](http://bonej.org/analyseskeleton))
 * BoneJ2 will keep using the [`Analyse skeleton`](http://imagej.net/AnalyzeSkeleton) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. In the ideal case we could help _iarganda_ to migrate the plugin to ImageJ2, but we simply do not have the time. 
@@ -30,7 +32,7 @@
 **Volume fraction** ([documentation](http://bonej.org/volumefraction))
 * Volume fraction shall be split into two plugins, because the voxel based version can be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter.
 * The surface plugin will use the modern _SciJava_ versions of the `java3d` libraries, that depend on `JOGL`
-* The surface plugin will use the `Mesh` and `MarchingCubes` implementations from the [`3D Viewer`](https://github.com/fiji/3D_Viewer/) plugin and not from the `scijava-common` / `imagej-ops` modules. This is to keep volume results consistent with BoneJ1.
+* The surface plugin will use the `Mesh` and `MarchingCubes` implementations from the `imagej-ops` module. This means that the results will differ from BoneJ1
 
 [**Volume fraction voxel**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-voxel) 
 
