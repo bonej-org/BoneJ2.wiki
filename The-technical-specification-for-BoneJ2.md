@@ -1,6 +1,5 @@
 **All plugins**
-* All plugins that create a new image must overwrite their input image where appropriate (inconsistent in BoneJ1)
-* Only operate on images whose calibration is linear
+* Use calibration functions held in the Calibration object to handle calibrated images
 
 **Analyse skeleton** ([documentation](http://bonej.org/analyseskeleton))
 * BoneJ2 will keep using the [`Analyse skeleton`](http://imagej.net/AnalyzeSkeleton) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. In the ideal case we could help _iarganda_ to migrate the plugin to ImageJ2, but we simply do not have the time. 
