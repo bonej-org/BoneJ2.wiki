@@ -1,5 +1,5 @@
 **All plugins**
-* All plugins that create a new image must overwrite their input image (inconsistent in BoneJ1)
+* All plugins that create a new image must overwrite their input image where appropriate (inconsistent in BoneJ1)
 * Only operate on images whose calibration is linear
 
 **Analyse skeleton** ([documentation](http://bonej.org/analyseskeleton))
