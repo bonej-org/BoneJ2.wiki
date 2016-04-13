@@ -8,5 +8,5 @@ This wiki documents high level technical details of BoneJ2 relevant for develope
 * Code style guidelines
 * [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
 * Release strategy (a document on how to inform the public about releases, how to manage the changing API etc)
-* The Roadmap 
+* The roadmap 
 * [Technical specification](https://github.com/bonej-org/BoneJ2/wiki/The-technical-specification-for-BoneJ2)
