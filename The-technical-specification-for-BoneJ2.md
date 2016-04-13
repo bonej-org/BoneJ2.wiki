@@ -1,5 +1,5 @@
 **All plugins**
-* Use calibration functions held in the Calibration object to handle calibrated images
+* Use calibration functions held in the Calibration object to handle calibrated pixel values
 
 **Analyse skeleton** ([documentation](http://bonej.org/analyseskeleton))
 * BoneJ2 will keep using the [`Analyse skeleton`](http://imagej.net/AnalyzeSkeleton) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. In the ideal case we could help _iarganda_ to migrate the plugin to ImageJ2, but we simply do not have the time. 
