@@ -30,6 +30,7 @@
 * Aligns vertex centroids exactly with edges in the graph (fixes the errors in angles when measuring from the nth point)
 
 [**Volume fraction surface**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-surface)
+
 [**Volume fraction voxel**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-voxel) 
 
 **Wrapper plugins**
