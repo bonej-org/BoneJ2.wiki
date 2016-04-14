@@ -14,6 +14,7 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 
 #### Volume fraction voxel wrapper
 * Menu path: _Plugins>BoneJ>Volume Fraction>Voxel_
+* Use a stripped version of the input image, which contains only its spatial dimensions (the Op could handle these as well, but conceptually things would get weird: what does "volume" mean in time or colour dimensions..?)
 
 ###### Setup dialog
 * Options: 
@@ -24,6 +25,7 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 * The plugin must force valid settings with callback method
   * _Threshold minimum_ must not be less than the minimum pixel value in the input image
   * _Threshold maximum_ must not be more than the maximum pixel value in the input image
+  * _Foreground cut-off_ must be greater than or equal to the minimum possible pixel value in the input image
   * _Foreground cut-off_ must be less than or equal to _Threshold minimum_
   * _Threshold minimum_ must be less than or equal to _Threshold maximum_
 
@@ -32,16 +34,18 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 * If no image is open, show an error message and abort the run
 * Must show a warning if calibration of the image cannot be determined. That is, if axes have different units or are not linear.
 * Must not show a warning if the image is uncalibrated (none of the axes have units). No calibration is a valid calibration.
+* If the (stripped) image has no spatial dimensions, show an error message and abort the run
 
 ###### Results
 * The results of the Op shall be displayed as "Bone volume" (`thresholdElements`), "Sample volume" (`foregroundElements`) and "Volume ratio" (`elementRatio`)
 * The results must be displayed in actual units, i.e. the outputs of the Op must be multiplied by the calibrated size of an element in the input image. The elements can be anisotropic.
-* The column headers in the results table must show units (mm^3)
+* The column headers in the results table must show units
+* The superscript of the units must be the same as the spatial dimensionality of the input image, i.e. mm^2 if processing a 2D image
 * If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit)
 
 
 ***
-**Future**
+#### Future developments
 * Add possibility to limit calculations with the ROI Manager (normal ROIs and irregular ROIs with masks)
 * Solve issues with determining thresholds from the input image
 * Enable support for all greyscale images (find out if there was a reason the limit to 8- and 16-bit images in BoneJ1)
