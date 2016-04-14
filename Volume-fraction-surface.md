@@ -4,7 +4,11 @@ This is the technical specification for the surface based volume fraction plugin
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
 
 #### ThresholdVolumeFraction Op
-
+* A binary function Op (`IterableInterval<T>, Settings -> Results`)
+* T is a generic type `extends NativeType<T> & RealType<T>`
+* Uses the `DefaultMarchingCubes` Op to create surface meshes. Results differ from BoneJ1
+* Uses the `DefaultVolume` to calculate the volumes of the surface meshes.
+* Fails Op matching if `IterableInterval` has less than three dimensions (`conforms()` from `Contingent` returns `false`). Because `IterableInterval` has no metadata, we cannot check the types of the dimensions (spatial or non-spatial), but it'd be a pity to limit the input just for this reason (e.g. to `ImgPlus`). Furthermore, the `DefaultMarchingCubes` Op also just checks the number of dimensions.
 
 #### Volume fraction surface wrapper
 * Menu path: _Plugins>BoneJ>Volume Fraction>Surface_
@@ -43,5 +47,5 @@ This is the technical specification for the surface based volume fraction plugin
 * Solve issues with determining thresholds from the input image
 * Enable support for all greyscale images (find out if there was a reason the limit to 8- and 16-bit images in BoneJ1)
 * Change widgets based on the type of values in the input image, i.e. decimal numbers if we have a floating point image, and integers if we have an 8-bit image
-* Enable the option to show the surfaces created by the Op (Kyle's 3D Viewer branch?)
+* Enable the option to show the surfaces created by the Op (Kyle's 3D Viewer branch?). Need to use the modern _SciJava_ versions of the `java3d` libraries, that depend on `JOGL`
 * Resampling option (possibly). There's no resampling parameter in the `DefaultMarchingCubes` Op
