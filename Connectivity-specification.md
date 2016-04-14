@@ -5,24 +5,35 @@ The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split int
 * [BoneJ1 documentation](http://bonej.org/connectivity)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/Connectivity.java)
 
-**Euler characteristic (χ) Op**
+####Euler characteristic (χ) Op
 * A unary function `Op` (`ImgPlus<BitType>` -> `Integer`) 
 * Implements the lookup table algorithm from BoneJ1
 * Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions (`conforms()` from `Contingent` returns false)
 
-**Delta Euler (Δχ) Op**
+####Delta Euler (Δχ) Op
 * A binary function `Op` (`ImgPlus<BitType>`, `Integer` -> `Integer`)
 * The second input is the output from the Euler characteristic Op
 * Calculates the bone sample's contribution to the Euler characteristic of the bone it was connected to
 * Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions (`conforms()` from `Contingent` returns false)
 
-**Connectivity wrapper**
+####Connectivity wrapper
 * Menu path: _Plugins>BoneJ>Connectivity_
 * Runs Euler characteristic and Delta Euler Ops, calculates connectivity and connectivity density, and displays the results in the default results table.
-* The plugin must show a warning if there is more than one object in the image (Purify has not been run). The plugin will not run the Purify plugin on the input image.
+* No setup dialog
+
+######Messages
+* The plugin must show a warning if there is more than one object in the image (Purify has not been run).
 * If the input image has less than three spatial dimensions, the plugin must show an error and abort.
-* If the input image has more than three spatial dimensions, the plugin must show a warning.
-* If the input image is not binary, the plugin must show an error and abort.
-* The input image can have non-spatial dimensions, but the plugin will ignore them.
+* If the input image has more than three spatial dimensions, the plugin must show a warning (operates only on the 3D subspace).
+* If the input image is not binary, the plugin must show an error and abort
+* If the input image has non-spatial dimensions, show an error and abort
+
+######Results
+* Column headers: _Euler char. (χ)_, _Contribution (Δχ)_, _Connectivity_, _Conn. density_  
 * Must show the unit of the connectivity density (mm^3) in the results table. If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit).
-* Must show a warning if calibration of the image cannot be determined. That is, if axes have different units or are not linear. No calibration is a valid calibration (none of the axes are calibrated), must not show a warning then. 
+* Must show a warning if calibration of the image cannot be determined. That is, if axes have different units or are not linear. No calibration is a valid calibration (none of the axes are calibrated), must not show a warning then.
+
+***
+####Future
+* Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
+
