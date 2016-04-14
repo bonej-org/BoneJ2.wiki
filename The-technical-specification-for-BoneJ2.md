@@ -29,11 +29,7 @@
 * The `Op` itself won't include the skeletonisation or analyse skeleton steps any more.
 * Aligns vertex centroids exactly with edges in the graph (fixes the errors in angles when measuring from the nth point)
 
-**Volume fraction** ([documentation](http://bonej.org/volumefraction))
-* Volume fraction shall be split into two plugins, because the voxel based version can be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter.
-* The surface plugin will use the modern _SciJava_ versions of the `java3d` libraries, that depend on `JOGL`
-* The surface plugin will use the `Mesh` and `MarchingCubes` implementations from the `imagej-ops` module. This means that the results will differ from BoneJ1
-
+[**Volume fraction surface**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-surface)
 [**Volume fraction voxel**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-voxel) 
 
 **Wrapper plugins**
