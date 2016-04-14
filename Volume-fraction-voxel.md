@@ -5,19 +5,44 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 * [BoneJ1 documentation](http://bonej.org/volumefraction)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
 
-**ThresholdElementFraction**
+#### ThresholdElementFraction Op
 * A binary function `Op` (`IterableInterval<T>`, Settings<S> -> Results)
 * `S` and `T` are generic types where `T extends Comparable<S>`
 * `Settings` and `Results` are inner helper classes of the `Op`. They're lightweight, and resemble the `struct` in C++. They're used to pass multiple inputs and outputs type safely. Arrays or other collections are not used, because it'd be too easy to pass `null` references, and get `ArrayIndexOutOfBounds` exceptions when you forget how many outputs there are.
 * `Settings` contains: `S foregroundCutOff`, `S minThreshold`, `S maxThreshold`
-* `Results` contains: `long thresholdElements`, `long foregroundElements`
+* `Results` contains: `long thresholdElements`, `long foregroundElements` and `double elementRatio`
 
-**Volume fraction voxel wrapper**
+#### Volume fraction voxel wrapper
 * Menu path: _Plugins>BoneJ>Volume Fraction>Voxel_
-* The plugin must force valid settings with callback methods for widgets. (`foregroundCutOff.compareTo(minThreshold) <= 0 && minThreshold.compareTo(maxThreshold) <= 0`)
+
+###### Setup dialog
+* Options: 
+  * _Foreground cut-off_, persist = false
+  * _Threshold minimum_, persist = false 
+  * _Threshold maximum_, persist = false 
+  * _Help_-button that opens [http://bonej.org/volumefraction](http://bonej.org/volumefraction)
+* The plugin must force valid settings with callback method
+  * _Threshold minimum_ must not be less than the minimum pixel value in the input image
+  * _Threshold maximum_ must not be more than the maximum pixel value in the input image
+  * _Foreground cut-off_ must be less than or equal to _Threshold minimum_
+  * _Threshold minimum_ must be less than or equal to _Threshold maximum_
+
+###### Messages
+* If image is not binary, show an error message and abort the run
+* If no image is open, show an error message and abort the run
+* Must show a warning if calibration of the image cannot be determined. That is, if axes have different units or are not linear.
+* Must not show a warning if the image is uncalibrated (none of the axes have units). No calibration is a valid calibration.
+
+###### Results
+* The results of the Op shall be displayed as "Bone volume" (`thresholdElements`), "Sample volume" (`foregroundElements`) and "Volume ratio" (`elementRatio`)
+* The results must be displayed in actual units, i.e. the outputs of the Op must be multiplied by the calibrated size of an element in the input image. The elements can be anisotropic.
+* The column headers in the results table must show units (mm^3)
+* If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit)
+
 
 ***
 **Future**
-* Add possibility to limit calculations with the ROI Manager
+* Add possibility to limit calculations with the ROI Manager (normal ROIs and irregular ROIs with masks)
 * Solve issues with determining thresholds from the input image
+* Enable support for all greyscale images (find out if there was a reason the limit to 8- and 16-bit images in BoneJ1)
 * Change widgets based on the type of values in the input image, i.e. decimal numbers if we have a floating point image, and integers if we have an 8-bit image
