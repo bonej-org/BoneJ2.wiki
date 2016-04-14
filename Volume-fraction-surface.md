@@ -6,6 +6,9 @@ This is the technical specification for the surface based volume fraction plugin
 #### ThresholdVolumeFraction Op
 * A binary function Op (`IterableInterval<T>, Settings -> Results`)
 * T is a generic type `extends NativeType<T> & RealType<T>`
+* Settings and Results are inner helper classes of the Op. They're lightweight, and resemble the struct in C++. They're used to pass multiple inputs and outputs type safely. Arrays or other collections are not used, because it'd be too easy to pass null references, and get ArrayIndexOutOfBounds exceptions when you forget how many outputs there are.
+* `Settings` contains: `double foregroundCutOff`, `double minThreshold`, `double maxThreshold`
+* `Results` contains: `Mesh thresholdMesh`, `Mesh foregroundMesh` `double thresholdMeshVolume`, `long foregroundMeshVolume` and `double volumeRatio`
 * Uses the `DefaultMarchingCubes` Op to create surface meshes. Results differ from BoneJ1
 * Uses the `DefaultVolume` to calculate the volumes of the surface meshes.
 * Fails Op matching if `IterableInterval` has less than three dimensions (`conforms()` from `Contingent` returns `false`). Because `IterableInterval` has no metadata, we cannot check the types of the dimensions (spatial or non-spatial), but it'd be a pity to limit the input just for this reason (e.g. to `ImgPlus`). Furthermore, the `DefaultMarchingCubes` Op also just checks the number of dimensions.
