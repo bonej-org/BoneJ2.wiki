@@ -8,12 +8,13 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 
 #### AnalyseSkeletonWrapper
 * Menu path: _Plugins>BoneJ>Analyse Skeleton_
-* The wrapper will call the AnalyzeSkeleton plugin
 * Has a `@Parameter Dataset` for the input image because using an ImageJ1 class like `ImagePlus` is likely to cause problems. Also there are pre-existing tools for converting from `Dataset` to an `ImagePlus`.
 * Shows an error message, if there is no image open
 * Shows an error message, if the input image could not be converted into an `ImagePlus`.
 * Shows an error message, if the input image is not binary (BoneJ1 definition[1]).
+* The underlying plugin will take care of showing the setup dialog for its options. The modern version of it provides more options than in BoneJ1.
 * Shows a warning message if the input image contained no skeletons (`AnalyzeSkeleton.getGraphs() == null`). This is done after calling to plugin. As far as I know there's no way to check if the input image is a skeleton from the `Skeletonize` plugin.
+* The underlying plugin will take care of showing the results
 
 ###### Notes
-1. foo
+1.  In BoneJ1 a binary image is defined by its bit depth and histogram (_TODO: link to source_).
