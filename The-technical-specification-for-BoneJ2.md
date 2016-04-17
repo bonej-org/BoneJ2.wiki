@@ -3,8 +3,7 @@
 * Use calibration functions held in the Calibration object to handle calibrated pixel values
 * "Use the lowest level functionality possible". This way you can avoid having too many dependencies. Also, results will likely be more consistent with other plugins in the ImageJ ecosystem.
 
-**Analyse skeleton** ([documentation](http://bonej.org/analyseskeleton))
-* BoneJ2 will keep using the [`Analyse skeleton`](http://imagej.net/AnalyzeSkeleton) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. In the ideal case we could help _iarganda_ to migrate the plugin to ImageJ2, but we simply do not have the time. 
+[**Analyse skeleton wrapper**](https://github.com/bonej-org/BoneJ2/wiki/Analyse-skeleton-wrapper)
 
 [**Connectivity**](https://github.com/bonej-org/BoneJ2/wiki/Connectivity-specification)
 
