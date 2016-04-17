@@ -33,15 +33,6 @@
 [**Volume fraction voxel**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-voxel) 
 
 **Wrapper plugins**
-* Populate the menus
-* Call underlying Ops
-* Present results in a format familiar from BoneJ1
-* Make sure that from the users' point of view there are as little changes to the plugins as possible
-* Ensure that user doesn't try to run the plugins with incompatible image types
-* Show informative warnings and error messages to the users. Educate how the problems can be solved
-* Cancel the plugin if something is wrong as soon as possible
-* Prevent exceptions from reaching the user
-* "The high level complement to the low level 'Ops'"
 * Must not show message dialogs when run in headless mode (no GUI) or batch mode
 * Must log warning and errors using ImageJ `LogService`
 * The menu paths shall follow the naming in _BoneJ1_ (i.e. _Plugins>BoneJ_)
@@ -55,4 +46,4 @@
 * Duplicate plugins: Due to the way Maven builds the artefacts, some plugins have more than one menu path. For example the Thickness plugin can be found under _Plugins>BoneJ>Thickness_ and _Analyze>Local Thickness_. These paths still ultimately point to the same implementation, but there may be some differences in user experience.
 * Some BoneJ1 features unavailable in ImageJ API. For example, there’s no equivalent for the ROI manager.
 Plugins need to written either in the style of ImageJ1 or ImageJ2. You can’t really mix and match the best of both worlds, or write “transitive” versions of the plugins, where only part of the functionality is written in the new way. This is because backwards compatibility in ImageJ2 is very complicated.
-* Different definitions of "binary image". In BoneJ1 a binary image is defined by its bit depth and histogram. In BoneJ2 the definition is more general: any `IterableInterval` whose elements can be cast into `BooleanType` is binary (`ImgPlus` implements `IterableInterval`). The ImageJ1 style plugins will follow the former, and the rest the latter definition.
+* Different definitions of "binary image". In BoneJ1 a binary image is defined by its bit depth and histogram. In BoneJ2 the definition is more general: any `IterableInterval` whose elements can be cast into `BooleanType` is binary (`ImgPlus` implements `IterableInterval`). The wrappers for ImageJ1 plugins will follow the former, and the rest the latter definition.
