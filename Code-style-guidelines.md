@@ -1,11 +1,16 @@
-These are the general guide lines for writing (utility library) code for BoneJ2
+These are the general guidelines for writing code for BoneJ2. As these are guidelines, they don't have to be followed to the letter, but pull requests that do are less likely to get many comments before merging. 
+
+** NB Not all of the code in this repository may yet follow these guidelines
+
+_TODO: write sections for utility / op / wrapper styles_
 
 1. BoneJ2 uses Java 8
 2. Follow the ImageJ [style guide lines](http://imagej.net/Coding_style). At least order code blocks as suggested
 3. Add Javadoc for at least all the `public` members of your classes
 4. Do not use package or default visibility. Always declare `public`, `protected` or `private` explicitly
 5. Make method parameters and local variables `final` whenever possible
-6. Write clear and maintainable code. Avoid "clever" code. In addition to the users who enjoy the functionality your code provides, other developers are an important audience for your source code. 
+6. Write clear and maintainable code. Avoid "clever" code. The code in BoneJ2 is meant for a community of developers, an as such it needs to be human readable.
+7. Write unit tests and/or regression tests for your code. Your unit tests should run in a couple of hundred milliseconds, and be quite granular (method level rather than class level). If your tests are larger or take longer to run, consider making them regression tests. _TODO: Tutorial on how to make regressions tests with Maven Surefire plugin_ 
 
 ##### Public fields and methods
 1. Use `@Nullable` annotation for method parameters that can be left `null`. Use the annotation from [`javax.annotations` ](http://maven.imagej.net/index.html#nexus-search;quick~net.sourceforge.findbugs) package.
@@ -13,5 +18,8 @@ These are the general guide lines for writing (utility library) code for BoneJ2
 3. Avoid vararg parameters
 
 ##### Public methods and exceptions
-1. Follow the "fail-fast" principle. For example, throw an exception when a parameter that cannot be `null` is `null`. Use exceptions as a  The `Preconditions` package in the [Guava](http://maven.imagej.net/index.html#nexus-search;quick~guava) library is handy for this.
- 
+1. Follow the "fail-fast" principle. For example, throw an exception when a parameter that cannot be `null` is `null`. Use exceptions as a sort of [preconditions] for your methods. The `Preconditions` package in the [Guava](http://maven.imagej.net/index.html#nexus-search;quick~guava) library is handy for this. The idea here that is easier to debug if your program crashes right when it encounters an error, instead of continuing on with nonsensical values deep into the stack.
+2. Don't go overboard with the exceptions. Throw exceptions only from programmer errors, i.e. where the programmer has broken the contract specified in your API.  
+3. Don't let exceptions bubble up to the user. Catch them and display error/warning messages if needed
+4. Document your exceptions in the Javadoc. Explain in which conditions they're thrown 
+5. Declare `throws` and the exception types after your method signature
