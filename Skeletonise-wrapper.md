@@ -17,7 +17,7 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 * If the input image is not binary , show an error message and abort the run
 * If the input image does not have exactly two or three spatial dimensions, show an error message and abort the run
 
-###### Results
+###### Output image
 * Creates an output image that shows the skeleton of the input image
 * Converts the output image into type `Dataset`
 * Does not overwrite the input image
