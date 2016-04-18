@@ -11,14 +11,11 @@
 * The `ResultsInserter` class must be UI independent
 * If the `ResultsInserter` class is called in the "headless" mode (no UI), then the results must be written into CSV text file. The file must be human readable.
 
-**Skeletonise** ([documentation](http://bonej.org/skeletonise3d))
-* BoneJ2 will keep using the [`Skeletonize3D`](http://imagej.net/Skeletonize3D) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. In the ideal case we could help _iarganda_ to migrate the plugin to ImageJ2, but we simply do not have the time. 
-* Skeletonise shall be renamed from _Skeletonise 3D_ to _Skeletonise_ in the menu path. The plugin can be used on 2D images as well.
-* The plugin will only accept 8-bit binary images. Since the plugin still operates on `ImagePlus` it should follow the [BoneJ1 definition of a binary image](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/ImageCheck.java#L37-L49).
+[**Skeletonise wrapper**] (https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
 **TestDataMaker class** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java))
-* The methods in the `TestDataMaker` class shall be recreated as `Ops` that can be found under the menu path _Plugins>BoneJ>Test Data_
-* The `Ops` shall produce `ImgPlus<BitType>` images
+* The methods in the `TestDataMaker` class shall be recreated as `Ops` that can be found under the menu path _Plugins>BoneJ>Test Images_
+* The `Ops` shall produce `ImgPlus<BitType>` images which are binary images
 
 **Thickness** ([documentation](http://bonej.org/thickness))
 * BoneJ2 will keep using the [`Thickness`](http://imagej.net/Local_Thickness) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. The original developer has withdrawn from maintaining the plugin.
