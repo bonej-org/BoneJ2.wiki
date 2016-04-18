@@ -9,15 +9,16 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 #### Skeletonise wrapper
 * Menu path: _Plugins>BoneJ>Skeletonise_. Renamed from _Skeletonise 3D_ in BoneJ1, because the plugin can be used for 2D images as well.
 * If input image has an inverted LUT, the LUT of the output image must be inverted
+* No setup dialog
 
-#### Messages
+###### Messages
 * If there is no input image, show an error message and abort the run.
 * If the input image is not binary[1], show an error message and abort the run.
 
-#### Results
+###### Results
 * Creates an output image that shows the skeleton of the input image
 * Does not overwrite the input image
-* The title of the output image shall be "Skeleton of <title of input image>" 
+* The title of the output image shall be "Skeleton of _\<title of input image\>_" 
 
 ***
 ####Future
