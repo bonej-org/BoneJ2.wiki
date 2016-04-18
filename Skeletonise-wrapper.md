@@ -13,7 +13,7 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 
 ###### Messages
 * If there is no input image, show an error message and abort the run.
-* If the input image is not binary[1], show an error message and abort the run.
+* If the input image is not binary (BoneJ1 definition), show an error message and abort the run.
 
 ###### Results
 * Creates an output image that shows the skeleton of the input image
