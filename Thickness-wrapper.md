@@ -14,7 +14,7 @@ The original developer has withdrawn from maintaining the plugin.
 ###### Messages
 * If neither _Trabecular thickness_ nor _Trabecular spacing_ options are checked, show an error message and abort the run
 * If there is no input image, show an error message and abort the run
-* If the input image is not binary[1], show an error message and abort the run
+* If the input image is not binary, show an error message and abort the run
 
 ###### Results
 * Creates an output image that shows the local thickness map of the input image
@@ -26,5 +26,4 @@ The original developer has withdrawn from maintaining the plugin.
 
 ***
 ##### Notes
-1. In BoneJ1 a binary image is defined by its bit depth and histogram (_TODO: link to source_).
-2. The underlying plugin was modified so that BoneJ2 could use it through a wrapper. The pull request has been submitted and published in the ImageJ Maven repository.
+1. The underlying plugin was modified so that BoneJ2 could use it through a wrapper. The pull request has been submitted, and the code published in the ImageJ Maven repository.
