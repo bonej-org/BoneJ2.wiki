@@ -37,7 +37,7 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 
 ###### Results
 * The results of the Op shall be displayed as "Bone volume" (`thresholdElements`), "Sample volume" (`foregroundElements`) and "Volume ratio" (`elementRatio`)
-* The results must be displayed in actual units, i.e. the outputs of the Op must be multiplied by the calibrated size of an element in the input image. The elements can be anisotropic.
+* The results must be displayed in actual units, i.e. the outputs of the Op must be multiplied by the calibrated size of an element in the input image
 * The column headers in the results table must show units
 * The superscript of the units must be the same as the spatial dimensionality of the input image, i.e. mm^2 if processing a 2D image
 * If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit)
