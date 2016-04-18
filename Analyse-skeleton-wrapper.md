@@ -14,7 +14,7 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 ###### Messages
 * Shows an error message, if there is no image open
 * Shows an error message, if the input image could not be converted into an `ImagePlus`.
-* Shows an error message, if the input image is not binary (BoneJ1 definition[1]).
+* Shows an error message, if the input image is not binary (BoneJ1 definition).
 * Shows a warning message if the input image contained no skeletons (`AnalyzeSkeleton.getGraphs() == null`). This is done after calling to plugin. As far as I know there's no way to check if the input image is a skeleton from the `Skeletonize` plugin.
 
 ###### Results
@@ -22,4 +22,5 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 
 ***
 ##### Notes
-[1]  In BoneJ1 a binary image is defined by its bit depth and histogram (_TODO: link to source_).
+1. In BoneJ1 a binary image is defined by its bit depth and histogram (_TODO: link to source_).
+2. The _Help_-button in the setup dialog provided by the underlying plugin points to [http://imagej.net/AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton) instead of [http://bonej.org/analyseskeleton](http://bonej.org/analyseskeleton) 
