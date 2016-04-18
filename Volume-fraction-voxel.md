@@ -18,16 +18,15 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 
 ###### Setup dialog
 * Options: 
-  * _Foreground cut-off_, persist = false
-  * _Threshold minimum_, persist = false 
-  * _Threshold maximum_, persist = false 
-  * _Help_-button that opens [http://bonej.org/volumefraction](http://bonej.org/volumefraction)
-* The plugin must force valid settings with callback method
+  * Foreground cut-off (persist = false): _minimum value for sample pixels_
+  * Threshold minimum  (persist = false): _minimum value for mineralized bone pixels_
+  * Threshold maximum (persist = false): _maximum value for mineralized bone pixels_
+* Option dependencies:
   * _Threshold minimum_ must not be less than the minimum pixel value in the input image
   * _Threshold maximum_ must not be more than the maximum pixel value in the input image
   * _Foreground cut-off_ must be greater than or equal to the minimum possible pixel value in the input image
-  * _Foreground cut-off_ must be less than or equal to _Threshold minimum_
-  * _Threshold minimum_ must be less than or equal to _Threshold maximum_
+  * _Foreground cut-off_ <= _Threshold minimum_
+  * _Threshold minimum_ <= _Threshold maximum_
 
 ###### Messages
 * If image is not binary, show an error message and abort the run
@@ -50,3 +49,4 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 * Solve issues with determining thresholds from the input image
 * Enable support for all greyscale images (find out if there was a reason the limit to 8- and 16-bit images in BoneJ1)
 * Change widgets based on the type of values in the input image, i.e. decimal numbers if we have a floating point image, and integers if we have an 8-bit image
+* _Help_-button that opens the help page at bonej.org (write the page for the modern version)
