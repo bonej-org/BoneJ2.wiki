@@ -8,21 +8,21 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 
 #### Skeletonise wrapper
 * Menu path: _Plugins>BoneJ>Skeletonise_. Renamed from _Skeletonise 3D_ in BoneJ1, because the plugin can be used for 2D images as well.
-* If input image has an inverted LUT, the LUT of the output image must be inverted
+* Has a `@Parameter Dataset` for the input image because using an ImageJ1 class like `ImagePlus` is likely to cause problems. Also there are pre-existing tools for converting from `Dataset` to an `ImagePlus`.
 * No setup dialog
 
 ###### Messages
-* If there is no input image, show an error message and abort the run.
-* If the input image is not binary (BoneJ1 definition), show an error message and abort the run.
+* If there is no input image, show an error message and abort the run
+* Shows an error message, if the input image could not be converted into an `ImagePlus`
+* If the input image is not binary , show an error message and abort the run
 
 ###### Results
 * Creates an output image that shows the skeleton of the input image
+* Converts the output image into type `Dataset`
 * Does not overwrite the input image
 * The title of the output image shall be "Skeleton of _\<title of input image\>_" 
+* If input image has an inverted LUT, the LUT of the output image must be inverted
 
 ***
 ####Future
 * Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
-
-##### Notes
-1.  In BoneJ1 a binary image is defined by its bit depth and histogram (_TODO: link to source_).
