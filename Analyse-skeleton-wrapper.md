@@ -22,5 +22,4 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 
 ***
 ##### Notes
-1. The _Help_-button in the setup dialog provided by the underlying plugin points to [http://imagej.net/AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton) instead of [http://bonej.org/analyseskeleton](http://bonej.org/analyseskeleton)
-2. I added a pull request to the underlying AnalyzeSkeleton plugin so that its settings now persist between sessions. That is options in its dialog have the same values as last time.
+1. I added a pull request to the underlying AnalyzeSkeleton plugin so that its settings now persist between sessions. That is, options in its dialog have the same values as last time.
