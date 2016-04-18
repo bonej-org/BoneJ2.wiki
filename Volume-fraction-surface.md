@@ -38,7 +38,7 @@ This is the technical specification for the surface based volume fraction plugin
 
 ###### Results
 * The results of the Op shall be displayed as "Bone volume" (`thresholdElements`), "Sample volume" (`foregroundElements`) and "Volume ratio" (`elementRatio`)
-* The results must be displayed in actual units, i.e. the outputs of the Op must be multiplied by the calibrated size of an element in the input image. The elements can be anisotropic.
+* The results must be displayed in actual units, i.e. the outputs of the Op must be multiplied by the calibrated size of an element in the input image
 * The column headers in the results table must show units (mm^3)
 * If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit)
 
