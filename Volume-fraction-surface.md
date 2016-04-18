@@ -27,8 +27,9 @@ This is the technical specification for the surface based volume fraction plugin
   * _Foreground cut-off_ must be greater than or equal to the minimum possible pixel value in the input image
   * _Foreground cut-off_ <= to _Threshold minimum_
   * _Threshold minimum_ <= _Threshold maximum_
- * Other:
-  * Help_-button: opens [http://bonej.org/volumefraction](http://bonej.org/volumefraction)
+* Other:
+  * _Help_-button: opens [http://bonej.org/volumefraction](http://bonej.org/volumefraction)
+
 ###### Messages
 * If image is not binary, show an error message and abort the run
 * If no image is open, show an error message and abort the run
