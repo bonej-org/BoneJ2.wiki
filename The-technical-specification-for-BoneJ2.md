@@ -1,21 +1,27 @@
-**All plugins**
-* Assume that axis calibration is linear
-* Use calibration functions held in the Calibration object to handle calibrated pixel values
-* "Use the lowest level functionality possible". This way you can avoid having too many dependencies. Also, results will likely be more consistent with other plugins in the ImageJ ecosystem.
+In BoneJ2 the plugins from BoneJ1 are divided into two parts: wrapper plugins and [Ops](http://imagej.net/ImageJ_Ops). Additionally BoneJ2 will have some utility code that the wrappers and Ops share. 
+The wrappers populate the ImageJ menu, handle user interaction and call the underlying Ops. The Ops concentrate on just image processing. Ultimately the goal is to integrate the Ops and the utility code into `scijava-common`, `imagej-ops` or other such core module. 
 
-[**Analyse skeleton wrapper**](https://github.com/bonej-org/BoneJ2/wiki/Analyse-skeleton-wrapper)
+**General principles**
+* Assume that axis calibration is linear ([`CalibratedAxis.averageScale()`](http://javadoc.imagej.net/ImageJ/net/imagej/axis/CalibratedAxis.html#averageScale-double-double-) does not vary)
+* Use calibration functions held in the Calibration object to handle calibrated pixel values (_TODO: ImageJ1 specific?_)
+* "Use the lowest level functionality possible". This way you can avoid having too many dependencies. Also, results will likely be more consistent with other implementations in the ImageJ ecosystem.
+
+### Plugins
+* Must not show message dialogs when run in headless mode (no GUI) or batch mode
+* Must log warning and errors using ImageJ `LogService`
+* The menu paths shall follow the naming in _BoneJ1_ (i.e. _Plugins>BoneJ_)
+* Must gather usage data, but only if the user has opted in
+
+[**Analyse skeleton**](https://github.com/bonej-org/BoneJ2/wiki/Analyse-skeleton-wrapper)
 
 [**Connectivity**](https://github.com/bonej-org/BoneJ2/wiki/Connectivity-specification)
 
-**ResultsInserter class** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/ResultInserter.java))
-* The `ResultsInserter` class must be UI independent
-* If the `ResultsInserter` class is called in the "headless" mode (no UI), then the results must be written into CSV text file. The file must be human readable.
+[**Skeletonise**] (https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
-[**Skeletonise wrapper**] (https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
-
-**TestDataMaker class** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java))
-* The methods in the `TestDataMaker` class shall be recreated as `Ops` that can be found under the menu path _Plugins>BoneJ>Test Images_
-* The `Ops` shall produce `ImgPlus<BitType>` images which are binary images
+**Test Images**
+* Menu path: _Plugins>BoneJ>Test Images_
+* Ops recreated from the methods in the [`TestDataMaker`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java) class
+* Produce `ImgPlus<BitType>` images which are binary images
 
 **Thickness** ([documentation](http://bonej.org/thickness))
 * BoneJ2 will keep using the [`Thickness`](http://imagej.net/Local_Thickness) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. The original developer has withdrawn from maintaining the plugin.
@@ -29,14 +35,10 @@
 
 [**Volume fraction voxel**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-voxel) 
 
-**Wrapper plugins**
-* Must not show message dialogs when run in headless mode (no GUI) or batch mode
-* Must log warning and errors using ImageJ `LogService`
-* The menu paths shall follow the naming in _BoneJ1_ (i.e. _Plugins>BoneJ_)
-* Must gather usage data, but only if the user has opted in
-
-**Wrappers for the IJ1 style plugins**
-* Take in a modern IJ2 style image class, and convert that into an `ImagePlus` if possible
+### Utilities
+**ResultsInserter** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/ResultInserter.java))
+* The `ResultsInserter` must be UI independent
+* If `ResultsInserter` is called in the "headless" mode (no UI), then the results must be written into CSV text file. The file must be human readable.
 
 ***
 **Challenges facing the spec**
