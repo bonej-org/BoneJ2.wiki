@@ -3,6 +3,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 
 **General principles**
 * Assume that axis calibration is linear ([`CalibratedAxis.averageScale()`](http://javadoc.imagej.net/ImageJ/net/imagej/axis/CalibratedAxis.html#averageScale-double-double-) does not vary)
+* All settings for plugins persist between sessions unless otherwise specified
 * Use calibration functions held in the Calibration object to handle calibrated pixel values (_TODO: ImageJ1 specific?_)
 * "Use the lowest level functionality possible". This way you can avoid having too many dependencies. Also, results will likely be more consistent with other implementations in the ImageJ ecosystem.
 
