@@ -37,6 +37,7 @@ This is the technical specification for the surface based volume fraction plugin
 * Must not show a warning if the image is uncalibrated (none of the axes have units). No calibration is a valid calibration.
 * If the image does not have exactly three spatial dimensions, show an error message and abort the run
 * If the image has non-spatial dimensions, show an error message and abort the run
+* If `PlatformService` fails to open the help page, show an error message
 
 ###### Results
 * The results of the Op shall be displayed as "Bone volume" (`thresholdElements`), "Sample volume" (`foregroundElements`) and "Volume ratio" (`elementRatio`)
