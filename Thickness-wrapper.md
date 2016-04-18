@@ -11,19 +11,39 @@ The original developer has withdrawn from maintaining the plugin.
 * Menu path: _Plugins>BoneJ>Thickness_
 * Performs all the steps in the _Local Thickness_ plugin
 
+###### Setup dialog
+* Options
+  + Trabecular thickness (boolean): _if true, calculate the thickness of foreground elements_
+  + Trabecular spacing (boolean): _if true, calculate the thickness of background elements_
+  + Show images (boolean): _if true, show the resulting thickness map image(s)_
+  + Mask thickness map (boolean): _if true, remove pixel artefacts from the thickness map image(s)_
+* Other
+  + _Help_-button: opens [http://bonej.org/thickness](http://bonej.org/thickness)
+
 ###### Messages
-* If neither _Trabecular thickness_ nor _Trabecular spacing_ options are checked, show an error message and abort the run
 * If there is no input image, show an error message and abort the run
 * If the input image is not binary, show an error message and abort the run
+* If the input image does not have exactly three spatial dimensions, show an error message and abort the run
+* If the input image is not isotropic, show a dialog that asks the user if they want the plugin to continue
+* If neither _Trabecular thickness_ nor _Trabecular spacing_ options are checked, show an error message and abort the run
+* If `PlatformService` fails to open the help page, show an error message
+* Must show a warning if calibration of the image cannot be determined. That is, if axes have different units or are not linear. No calibration is a valid calibration (none of the axes are calibrated), must not show a warning then.
 
-###### Results
-* Creates an output image that shows the local thickness map of the input image
-* The pixel values in the output image shall be calibrated (thickness in real units)
-* The output image must not contain `0` values. Zero pixels shall be marked `NaN` instead 
+###### Output images
+* Creates output images that show the local thickness map of the input image
+* The pixel values in the output images shall be calibrated (thickness in real units)
+* The output images must not contain `0` values. Zero pixels shall be marked `NaN` instead 
 * Does not overwrite the input image
 * The title of the output image for trabecular thickness shall be "_\<title of input image\>_\_Tb.Th"
 * The title of the output image for trabecular spacing shall be "_\<title of input image\>_\_Tb.Sp"
 
+###### Results table
+* Show Mean value (_Mean_), Standard deviation (_Std Dev_) and Maximum value (_Max_) for both trabecular thickness and spacing. Add a prefix to each column header: _Tb.Th_ for thickness and _Tb.Sp_ for spacing.
+* Must show the unit of the values (e.g. mm^3) in the results table. If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit).
+
 ***
+##### Future
+* Add possibility to limit the thickness map to ROI manager 
+
 ##### Notes
-1. The underlying plugin was modified so that BoneJ2 could use it through a wrapper. The pull request has been submitted, and the code published in the ImageJ Maven repository.
+* The underlying plugin was modified so that BoneJ2 could use it through a wrapper. The pull request has been submitted, and the code published in the ImageJ Maven repository.
