@@ -18,17 +18,17 @@ This is the technical specification for the surface based volume fraction plugin
 
 ###### Setup dialog
 * Options: 
-  * _Foreground cut-off_, persist = false
-  * _Threshold minimum_, persist = false 
-  * _Threshold maximum_, persist = false 
-  * _Help_-button that opens [http://bonej.org/volumefraction](http://bonej.org/volumefraction)
-* The plugin must force valid settings with callback method
+  * Foreground cut-off (persist = false): _minimum value for sample pixels_
+  * Threshold minimum  (persist = false): _minimum value for mineralized bone pixels_
+  * Threshold maximum (persist = false): _maximum value for mineralized bone pixels_
+* Option dependencies:
   * _Threshold minimum_ must not be less than the minimum pixel value in the input image
   * _Threshold maximum_ must not be more than the maximum pixel value in the input image
   * _Foreground cut-off_ must be greater than or equal to the minimum possible pixel value in the input image
-  * _Foreground cut-off_ must be less than or equal to _Threshold minimum_
-  * _Threshold minimum_ must be less than or equal to _Threshold maximum_
-
+  * _Foreground cut-off_ <= to _Threshold minimum_
+  * _Threshold minimum_ <= _Threshold maximum_
+ * Other:
+  * Help_-button: opens [http://bonej.org/volumefraction](http://bonej.org/volumefraction)
 ###### Messages
 * If image is not binary, show an error message and abort the run
 * If no image is open, show an error message and abort the run
