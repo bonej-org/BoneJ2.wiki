@@ -27,8 +27,6 @@ This is the technical specification for the surface based volume fraction plugin
   * _Foreground cut-off_ must be greater than or equal to the minimum possible pixel value in the input image
   * _Foreground cut-off_ <= _Threshold minimum_
   * _Threshold minimum_ <= _Threshold maximum_
-* Other:
-  * _Help_-button: opens [http://bonej.org/volumefraction](http://bonej.org/volumefraction)
 
 ###### Messages
 * If image is not binary, show an error message and abort the run
@@ -37,7 +35,6 @@ This is the technical specification for the surface based volume fraction plugin
 * Must not show a warning if the image is uncalibrated (none of the axes have units). No calibration is a valid calibration.
 * If the image does not have exactly three spatial dimensions, show an error message and abort the run
 * If the image has non-spatial dimensions, show an error message and abort the run
-* If `PlatformService` fails to open the help page, show an error message
 
 ###### Results
 * The results of the Op shall be displayed as "Bone volume" (`thresholdElements`), "Sample volume" (`foregroundElements`) and "Volume ratio" (`elementRatio`)
@@ -54,3 +51,4 @@ This is the technical specification for the surface based volume fraction plugin
 * Change widgets based on the type of values in the input image, i.e. decimal numbers if we have a floating point image, and integers if we have an 8-bit image
 * Enable the option to show the surfaces created by the Op (Kyle's 3D Viewer branch?). Need to use the modern _SciJava_ versions of the `java3d` libraries, that depend on `JOGL`
 * Resampling option (possibly). There's no resampling parameter in the `DefaultMarchingCubes` Op
+* _Help_-button that opens the help page at bonej.org (write the page for the modern version)
