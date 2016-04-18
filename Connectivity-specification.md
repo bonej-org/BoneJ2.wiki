@@ -27,11 +27,11 @@ The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split int
 * If the input image has more than three spatial dimensions, the plugin must show a warning (operates only on the 3D subspace).
 * If the input image is not binary, the plugin must show an error and abort
 * If the input image has non-spatial dimensions, show an error and abort
+* Must show a warning if calibration of the image cannot be determined. That is, if axes have different units or are not linear. No calibration is a valid calibration (none of the axes are calibrated), must not show a warning then.
 
 ######Results table
 * Column headers: _Euler char. (χ)_, _Contribution (Δχ)_, _Connectivity_, _Conn. density_  
 * Must show the unit of the connectivity density (mm^3) in the results table. If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit).
-* Must show a warning if calibration of the image cannot be determined. That is, if axes have different units or are not linear. No calibration is a valid calibration (none of the axes are calibrated), must not show a warning then.
 
 ***
 ####Future
