@@ -16,8 +16,9 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 * Shows an error message, if the input image could not be converted into an `ImagePlus`.
 * Shows an error message, if the input image is not binary (BoneJ1 definition).
 * Shows a warning message if the input image contained no skeletons (`AnalyzeSkeleton_.getGraphs() == null`). This is done after calling to plugin. As far as I know there's no way to check if the input image is a skeleton from the `Skeletonize` plugin.
+* If the input image does not have exactly two or three spatial dimensions, show an error message and abort the run
 
-###### Results
+###### Results table
 * The underlying plugin will take care of showing the results
 
 ***
