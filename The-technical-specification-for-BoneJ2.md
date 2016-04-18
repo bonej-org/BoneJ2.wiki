@@ -26,10 +26,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 
 [**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/Thickness-wrapper)
 
-**TriplePointAngles** ([documentation](http://bonej.org/triplepointangles))
-* The plugin will be written as an `Op` that takes the `Graph[]` output from `AnalyzeSkeleton_` as its input.
-* The `Op` itself won't include the skeletonisation or analyse skeleton steps any more.
-* Aligns vertex centroids exactly with edges in the graph (fixes the errors in angles when measuring from the nth point)
+[**TriplePointAngles**](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles)
 
 [**Volume fraction surface**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-surface)
 
