@@ -16,15 +16,14 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 
 [**Connectivity**](https://github.com/bonej-org/BoneJ2/wiki/Connectivity-specification)
 
-[**Skeletonise**] (https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
+[**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
 **Test Images**
 * Menu path: _Plugins>BoneJ>Test Images_
 * Ops recreated from the methods in the [`TestDataMaker`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java) class
 * Produce `ImgPlus<BitType>` images which are binary images
 
-**Thickness** ([documentation](http://bonej.org/thickness))
-* BoneJ2 will keep using the [`Thickness`](http://imagej.net/Local_Thickness) plugin as a Maven dependency even though it still is very much in the ImageJ1 world. The original developer has withdrawn from maintaining the plugin.
+[**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/Thickness-wrapper)
 
 **TriplePointAngles** ([documentation](http://bonej.org/triplepointangles))
 * The plugin will be written as an `Op` that takes the `Graph[]` output from `AnalyzeSkeleton_` as its input.
