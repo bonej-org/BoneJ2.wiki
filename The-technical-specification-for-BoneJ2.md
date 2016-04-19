@@ -38,7 +38,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 * The `ResultsInserter` must be UI independent
 * If `ResultsInserter` is called in the "headless" mode (no UI), then the results must be written into CSV text file. The file must be human readable.
 
-### Mavenized BoneJ1
+### The Legacy and Modern modules
 Initially the code base of BoneJ2 will consist of two top level modules: _Legacy_ and _Modern_. Legacy contains the code from BoneJ1 whereas Modern will contain the features that have been already migrated to ImageJ2. Once the modern implementations have been deemed satisfactory the corresponding legacy code will be removed from the _Legacy_ module. However the code in the Legacy differs somewhat from that of BoneJ1 in the [bonej-org repo](https://github.com/bonej-org/bonej):
 * Cloned from the `mavenization` branch, which in turn was cloned from the `testing` branch. These branches include bug fixes and code improvements not released yet (merged to master) at the time of cloning.
 * All dependencies via Maven. Some versions differ, e.g. 3D Viewer.
