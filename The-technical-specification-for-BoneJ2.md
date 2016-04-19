@@ -1,5 +1,5 @@
 In BoneJ2 the plugins from BoneJ1 are divided into two parts: wrapper plugins and [Ops](http://imagej.net/ImageJ_Ops). Additionally BoneJ2 will have some utility code that the wrappers and Ops share. 
-The wrappers populate the ImageJ menu, handle user interaction and call the underlying Ops. The Ops concentrate on just image processing. Ultimately the goal is to integrate the Ops and the utility code into `scijava-common`, `imagej-ops` or other such core module. 
+The wrappers populate the ImageJ menu, handle user interaction and call the underlying Ops. The Ops concentrate on just image processing. Ultimately the goal is to integrate the Ops and the utility code into `scijava-common`, `imagej-ops` or other such core module.
 
 **General principles**
 * Assume that axis calibration is linear ([`CalibratedAxis.averageScale()`](http://javadoc.imagej.net/ImageJ/net/imagej/axis/CalibratedAxis.html#averageScale-double-double-) does not vary)
@@ -37,6 +37,15 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 **ResultsInserter** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/ResultInserter.java))
 * The `ResultsInserter` must be UI independent
 * If `ResultsInserter` is called in the "headless" mode (no UI), then the results must be written into CSV text file. The file must be human readable.
+
+### Mavenized BoneJ1
+Initially the code base of BoneJ2 will consist of two top level modules: _Legacy_ and _Modern_. Legacy contains the code from BoneJ1 whereas Modern will contain the features that have been already migrated to ImageJ2. Once the modern implementations have been deemed satisfactory the corresponding legacy code will be removed from the _Legacy_ module. However the code in the Legacy differs somewhat from that of BoneJ1 in the [bonej-org repo](https://github.com/bonej-org/bonej):
+* Cloned from the `mavenization` branch, which in turn was cloned from the `testing` branch. These branches include bug fixes and code improvements not released yet (merged to master) at the time of cloning.
+* All dependencies via Maven. Some versions differ, e.g. 3D Viewer.
+* Uses `java3d` from `org.scijava` which in turn requires Java 7 and [JOGL](https://jogamp.org/)
+* `AnalyzeSkeleton_`, `Skeletonize3D_` and `LocalThickness` are used via Maven instead of being hard coded in the BoneJ packages.
+
+The unaltered starting point, the complete _Legacy_ module with all the mavenized functionality from BoneJ1 will be kept in the `starting-point` branch of this repository.
 
 ***
 **Challenges facing the spec**
