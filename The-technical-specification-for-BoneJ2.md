@@ -48,8 +48,10 @@ Initially the code base of BoneJ2 will consist of two top level modules: _Legacy
 The unaltered starting point, the complete _Legacy_ module with all the mavenized functionality from BoneJ1 will be kept in the `starting-point` branch of this repository.
 
 ***
-**Challenges facing the spec**
+#### Challenges and future developments
 * Duplicate plugins: Due to the way Maven builds the artefacts, some plugins have more than one menu path. For example the Thickness plugin can be found under _Plugins>BoneJ>Thickness_ and _Analyze>Local Thickness_. These paths still ultimately point to the same implementation, but there may be some differences in user experience.
-* Some BoneJ1 features unavailable in ImageJ API. For example, there’s no equivalent for the ROI manager.
-Plugins need to written either in the style of ImageJ1 or ImageJ2. You can’t really mix and match the best of both worlds, or write “transitive” versions of the plugins, where only part of the functionality is written in the new way. This is because backwards compatibility in ImageJ2 is very complicated.
-* Different definitions of "binary image". In BoneJ1 a binary image is defined by its bit depth and histogram. In BoneJ2 the definition is more general: any `IterableInterval` whose elements can be cast into `BooleanType` is binary (`ImgPlus` implements `IterableInterval`). The wrappers for ImageJ1 plugins will follow the former, and the rest the latter definition.
+* Some BoneJ1 features are unavailable in the ImageJ2 API: For example, there’s no equivalent for the ROI manager. Plugins need to written either in the style of ImageJ1 or ImageJ2. You can’t really mix and match the best of both worlds, or write “transitive” versions of the plugins, where only part of the functionality is written in the new way. This is because backwards compatibility in ImageJ2 is very complicated.
+* BoneJ2 and macros: ImageJ2 is moving away from the ImageJ macro language. Have to learn one of the scripting languages ImageJ2 supports, and make sure that the wrapper plugins function with it. Apparently the `@Parameter` annotations are supposed to guarantee this
+* Gathering usage data: Apparently ImageJ2 offers a `UsageService` class, but the community reacted negatively to it. Should BoneJ2 use a modified version of the [`UsageReporter`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/UsageReporter.java) class from BoneJ1, or utilize `UsageService` once its issues have been solved?
+* Should BoneJ2 have a bug reporting mechanism integrated to ImageJ2? For example, by somehow using the [Report a Bug plugin](http://imagej.net/Report_a_Bug)?
+* Should the run-time help for BoneJ2 inform how users should cite it or its plugins? (Should be coded as a mechanism in ImageJ2) 
