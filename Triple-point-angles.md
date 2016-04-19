@@ -1,15 +1,48 @@
-This page documents the technical specifications for the `TriplePointAnglesWrapper` plugin and `TriplePointAngles`  Op.
+This page documents the technical specifications for the `TriplePointAnglesWrapper` plugin and `TriplePointAngles`  Op. 
+* Calculates the angles the form between the edges at a triple point. A triple point is a `Vertex` in a `Graph` where three edges meet (`Vertex.getBranches() == 3`).
+* Each `Vertex` consists of three points. When measuring triple point angles, we use the centroids of vertices, i.e. the geometrical centre of these three points. Often the centroids don't align with the edges, which leads to errors when measuring from the nth edge point (see below). In this Op the centroids are aligned with the edges (by rounding each coordinate), which eliminates this error.
 
 * [BoneJ1 source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/bonej/SkeletonAngles.java)
 * [BoneJ1 documentation](http://bonej.org/triplepointangles)
 
 #### TriplePointAngles Op
+* A binary function Op (`Graph[]`, `Integer` -\> `ImmutableList<ImmutableList<TriplePoint>>`)
+* The second input stands for the measurement mode (opposite vertex or nth edge point)
+* Returns a list of graphs (skeletons) each containing a list of vertices (triple points) each containing its angles
+* `TriplePoint` is an inner helper class of the Op. It's used to pass the angles and other info of a triple point type safely.
+* Angles are in radians
+
+###### Dependencies
+* `com.google.common.collect.ImmutableList` from the `com.google.guava` package via Maven
+* The `sc.fiji.AnalyzeSkeleton_` package via Maven. Contains `Graph`, `Vertex`, `Edge` etc.
+
 
 #### TriplePointAnglesWrapper plugin
 * Menu path: _Plugins>BoneJ>Triple point angles_
 * Runs the input image first through the [Skeletonize3D](http://imagej.net/Skeletonize3D) and [AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton) plugins, and feeds the result to the Op
 * Duplicates the input image so that Skeletonize3D doesn't overwrite it
 
+###### Setup dialog
+* Options
+  + Measurement mode (String): _measure angle from **opposite vertex** or **nth edge point**_
+  + Edge point (int, min = 0): _measure from the nth point of the edges_
+* Option dependencies
+  + Edge point must be enabled only when _nth edge point_ measurement mode is selected
+* Other
+  + _Help_-button that opens [http://bonej.org/triplepointangles](http://bonej.org/triplepointangles)
+
 ###### Messages
+* If input image is null, show an error message and abort the run
+* If input image is not binary, show an error message and abort the run
+* If input image cannot be converted to an `ImagePlus`, show an error message and abort the run
+* If input image does not have exactly two or three spatial dimensions, show an error message and abort the run
+* If _PlatformService_ cannot open the help page, show an error message
 
 ###### Results table
+* Show all three angles of each triple point in each skeleton 
+* Column headers "Skeleton #", "Triple point #", "α (rad)", "β (rad)", "γ (rad)"
+
+***
+#### Future
+* Do we want to show the nth point option as an absolute int (measure 97th point), because we don't know 
+how long the edges are? Would it be better to have a relative option, i.e. "measure from 10% along the length of the edge"?
