@@ -9,7 +9,7 @@ This page documents the technical specifications for the `TriplePointAnglesWrapp
 * A binary function Op (`Graph[]`, `Integer` -\> `ImmutableList<ImmutableList<TriplePoint>>`)
 * The second input stands for the measurement mode (opposite vertex or nth edge point)
 * Returns a list of graphs (skeletons) each containing a list of vertices (triple points) each containing its angles
-* `TriplePoint` is an inner helper class of the Op. It's used to pass the angles and other info of a triple point type safely.
+* `TriplePoint` is an inner helper class of the Op
 * Angles are in radians
 
 ###### Dependencies
