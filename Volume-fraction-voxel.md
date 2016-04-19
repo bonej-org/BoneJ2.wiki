@@ -6,7 +6,7 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
 
 #### ThresholdElementFraction Op
-* A binary function `Op` (`IterableInterval<T>`, Settings<S> -> Results)
+* A binary function `Op` (`IterableInterval\<T\>`, `Settings\<S\>` -\> `Results`)
 * `S` and `T` are generic types where `T extends Comparable<S>`
 * `Settings` and `Results` are inner helper classes of the `Op`. They're lightweight, and resemble the `struct` in C++. They're used to pass multiple inputs and outputs type safely. Arrays or other collections are not used, because it'd be too easy to pass `null` references, and get `ArrayIndexOutOfBounds` exceptions when you forget how many outputs there are.
 * `Settings` contains: `S foregroundCutOff`, `S minThreshold`, `S maxThreshold`
