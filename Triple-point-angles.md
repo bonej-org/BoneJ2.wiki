@@ -1,6 +1,10 @@
 This page documents the technical specifications for the `TriplePointAnglesWrapper` plugin and `TriplePointAngles`  Op. 
-* Calculates the angles the form between the edges at a triple point. A triple point is a `Vertex` in a `Graph` where three edges meet (`Vertex.getBranches() == 3`).
-* Each `Vertex` consists of three points. When measuring triple point angles, we use the centroids of vertices, i.e. the geometrical centre of these three points. Often the centroids don't align with the edges, which leads to errors when measuring from the nth edge point (see below). In this Op the centroids are aligned with the edges (by rounding each coordinate), which eliminates this error.
+
+The `TriplePointAngles` Op takes in graphs formed by `AnalyzeSkeleton_`from an image containing skeletons. It calculates the angles that form between the edges at triple points. A triple point in a graph is a vertex (node) where three edges meet (`Vertex.getBranches() == 3`). 
+
+The angles can be measured from the opposite vertices of the edges at the triple point, or from the nth section of the edges. The measurement point can be moved, because if the edges are highly curved, measuring from the opposite vertices may give misleading results.
+
+The `Vertex` objects used in this Op consists of three points. When measuring triple point angles, we use the centroids of vertices, i.e. the geometrical centre of these three points. Often the centroids don't align with the edges, which leads to errors when measuring from the nth edge point. This implementation - unlike BoneJ1 - aligns the centroids with the edges (by rounding each coordinate), which eliminates these errors. 
 
 * [BoneJ1 source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/bonej/SkeletonAngles.java)
 * [BoneJ1 documentation](http://bonej.org/triplepointangles)
