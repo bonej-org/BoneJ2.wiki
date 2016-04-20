@@ -2,7 +2,7 @@ This page documents the wrapper class of the [AnalyzeSkeleton](http://imagej.net
   1. Place it under the _Plugins>BoneJ_ menu entry
   2. Provide custom functionality
 
-The wrapper will call the AnalyzeSkeleton plugin even though it still is very much in the ImageJ1 world. In the ideal case we could help _iarganda_ to convert the plugin into an Op, but we simply do not have the time. This will lead into some differences in the implementation of this wrapper from the others. Details below.
+The wrapper will call the AnalyzeSkeleton plugin even though it still is very much in the ImageJ1 world. In the ideal case we would help @iarganda to convert the plugin into an Op, but currently we do not have the resources. This will lead into some differences in the implementation of this wrapper from the others. Details below.
 
 [BoneJ1 documentation](http://bonej.org/analyseskeleton)
 
