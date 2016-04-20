@@ -1,6 +1,6 @@
 These are the general guidelines for writing code for BoneJ2. As these are guidelines, they don't have to be followed to the letter, but pull requests that do are less likely to get many comments before merging. 
 
-** NB Not all of the code in this repository may yet follow these guidelines
+**NB Much of the code in this repository may not yet follow these guidelines**
 
 _TODO: write sections for utility / op / wrapper styles_
 
