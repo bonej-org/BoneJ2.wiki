@@ -2,7 +2,7 @@
   1. Insert a _value_, to column with the given _heading_ onto a row with the given _label_:
   2. If there are no rows with the given _label_, then add a new row.
   3. If there are rows with the given _label_, but there is not a column with the given _heading_, then add a column, and set its _value_ on the first row with the _label_.
-  4. If there are rows with the given _label_ and there's a column with the given _heading_, then find the first row which has no _value_ in the column (== Double.NaN), and add the new _value_ there. If there are no such rows, then add a new row.
+  4. If there are rows with the given _label_ and there's a column with the given _heading_, then find the first row which has no _value_ in the column (== `Double.NaN`), and add the new _value_ there. If there are no such rows, then add a new row.
 
 #### ResultsInserter class
 * The `ResultsInserter` must be independent of OS and GUI library.
