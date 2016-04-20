@@ -34,9 +34,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 [**Volume fraction voxel**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-voxel) 
 
 ### Utilities
-**ResultsInserter** ([source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/ResultInserter.java))
-* The `ResultsInserter` must be UI independent
-* If `ResultsInserter` is called in the "headless" mode (no UI), then the results must be written into CSV text file. The file must be human readable.
+[**ResultsInserter**](https://github.com/bonej-org/BoneJ2/wiki/ResultsInserter)
 
 ### The Legacy and Modern modules
 Initially the code base of BoneJ2 will consist of two top level modules: _Legacy_ and _Modern_. Legacy contains the code from BoneJ1 whereas Modern will contain the features that have been already migrated to ImageJ2. Once the modern implementations have been deemed satisfactory the corresponding legacy code will be removed from the _Legacy_ module. However the code in the Legacy differs somewhat from that of BoneJ1 in the [bonej-org repo](https://github.com/bonej-org/bonej):
