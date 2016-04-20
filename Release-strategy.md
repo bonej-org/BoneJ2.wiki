@@ -6,6 +6,7 @@ Moving from BoneJ1 to BoneJ2 is in itself a chance to introduce major changes, b
 * Inform about users about new BoneJ2 versions on ImageJ forum, ImageJ mailing list, bonej.org
 * Add detailed release notices to bonej.org, which document new features, bug fixes etc. Eventually these fill form a backlog which documents the changes incrementally
 * Use semantic versioning. Major versions should have names instead of numbers, because BoneJ2 2.0.1 is confusing. I suggest bones starting from _Phalange, Calcaneus, Talus..._ A new major version may introduce significant changes, which may not be backwards compatible
+* Beta- and rc-versions of at least the first major version (BoneJ2-phalange-beta)
 
 #### Release strategy for developers
 * Inform about new Maven releases on Gitter (imagej & fiji channels), bonej.org, this wiki
