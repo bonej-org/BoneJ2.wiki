@@ -10,7 +10,7 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 * `S` and `T` are generic types where `T extends Comparable<S>`
 * `Settings` and `Results` are inner helper classes of the `ThresholdElementFraction`
 * `Settings` contains: `S minThreshold` and `S maxThreshold`
-* `Results` contains: `long foregroundElements`, `long totalElements` and `double elementRatio`
+* `Results` contains: `long thresholdedElements`, `long totalElements` and `double elementRatio`
 
 #### Volume fraction voxel wrapper
 * Menu path: _Plugins>BoneJ>Volume Fraction>Voxel_
@@ -35,7 +35,7 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 * If the (stripped) image has no spatial dimensions, show an error message and abort the run
 
 ###### Results
-* The results of the Op shall be displayed as "Bone volume" (`foregroundElements`), "Total volume" (`totalElements`) and "Volume ratio" (`elementRatio`)
+* The results of the Op shall be displayed as "Bone volume" (`thresholdedElements`), "Total volume" (`totalElements`) and "Volume ratio" (`elementRatio`)
 * The results must be displayed in actual units, i.e. the outputs of the Op must be multiplied by the calibrated size of an element in the input image
 * The column headers in the results table must show units
 * The superscript of the units must be the same as the spatial dimensionality of the input image, i.e. mm^2 if processing a 2D image
