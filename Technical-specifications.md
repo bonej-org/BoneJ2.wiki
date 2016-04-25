@@ -41,6 +41,7 @@ Initially the code base of BoneJ2 will consist of two top level modules: _Legacy
 * Cloned from the `mavenization` branch, which in turn was cloned from the `testing` branch. These branches include bug fixes and code improvements not released yet (merged to master) at the time of cloning.
 * All dependencies via Maven. Some versions differ, e.g. 3D Viewer.
 * Uses `java3d` from `org.scijava` which in turn requires Java 7 and [JOGL](https://jogamp.org/)
+* Compiled with Java 1.8
 * `AnalyzeSkeleton_`, `Skeletonize3D_` and `LocalThickness` are used via Maven instead of being hard coded in the BoneJ packages.
 * Triple Point Angles no longer excepts skeletonised images. It contains the step for skeletonising the input image.
 
