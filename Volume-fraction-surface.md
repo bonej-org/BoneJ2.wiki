@@ -1,16 +1,16 @@
 This is the technical specification for the surface based volume fraction plugin, and its wrapper plugin in BoneJ2. It was split from the _Volume fraction_ plugin in BoneJ1. The split was made because the voxel based version could be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter. The voxel and surface based methods are now conceptually quite different, and it would be confusing to have them under the same menu entry.
 
-Volume fraction surface first creates two surface meshes: one from the foreground elements (value between thresholds) and one from all the elements in the interval. Then it calculates the volumes of these surfaces, and the ratio of these volumes.
-
 * [BoneJ1 documentation](http://bonej.org/volumefraction)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
 
 #### ThresholdVolumeFraction Op
+`ThresholdVolumeFraction` first creates two surface meshes: one from the foreground elements (value between thresholds) and one from all the elements in the interval. Then it calculates the volumes of these surfaces, and the ratio of the volumes.
+
 * A binary function Op (`IterableInterval<T>, Settings -> Results`)
 * T is a generic type `extends NativeType<T> & RealType<T>`
-* Settings and Results are inner helper classes of the Op. They're lightweight, and resemble the struct in C++. They're used to pass multiple inputs and outputs type safely. Arrays or other collections are not used, because it'd be too easy to pass null references, and get ArrayIndexOutOfBounds exceptions when you forget how many outputs there are.
+* `Settings` and `Results` are inner helper classes of the Op
 * `Settings` contains: `double minThreshold` and `double maxThreshold`
-* `Results` contains: `Mesh foregroundMesh`, `Mesh totalMesh` `double foregroundMeshVolume`, `long totalMeshVolume` and `double volumeRatio`
+* `Results` contains: `Mesh thresholdMesh`, `Mesh totalMesh` `double thresholdMeshVolume`, `long totalMeshVolume` and `double volumeRatio`
 * Uses the `DefaultMarchingCubes` Op to create surface meshes. Results differ from BoneJ1
 * Uses the `DefaultVolume` to calculate the volumes of the surface meshes.
 * Fails Op matching if `IterableInterval` has less than three dimensions (`conforms()` from `Contingent` returns `false`). Because `IterableInterval` has no metadata, we cannot check the types of the dimensions (spatial or non-spatial), but it'd be a pity to limit the input just for this reason (e.g. to `ImgPlus`). Furthermore, the `DefaultMarchingCubes` Op also just checks the number of dimensions.
@@ -23,8 +23,10 @@ Volume fraction surface first creates two surface meshes: one from the foregroun
   * Threshold minimum  (persist = false): _minimum value for mineralized bone (foreground) pixels_
   * Threshold maximum (persist = false): _maximum value for mineralized bone (foreground) pixels_
 * Option dependencies:
-  * _Threshold minimum_ must not be less than the minimum possible pixel value in the input image
+  * _Threshold minimum_ must not be less than the minimum possible pixel value in the input image,
+    e.g. `< 0x00` for `unsigned byte` 
   * _Threshold maximum_ must not be more than the maximum possible pixel value in the input image
+    e.g. `> 0xFF` for `unsigned byte` 
   * _Threshold minimum_ <= _Threshold maximum_
 
 ###### Messages
@@ -36,7 +38,7 @@ Volume fraction surface first creates two surface meshes: one from the foregroun
 * If the image has non-spatial dimensions, show an error message and abort the run
 
 ###### Results
-* The results of the Op shall be displayed as "Bone volume" (`foregroundMeshVolume`), "Total volume" (`totalMeshVolume`) and "Volume ratio" (`volumeRatio`)
+* The results of the Op shall be displayed as "Bone volume" (`thresholdMeshVolume`), "Total volume" (`totalMeshVolume`) and "Volume ratio" (`volumeRatio`)
 * The results must be displayed in actual units, i.e. the outputs of the Op must be multiplied by the calibrated size of an element in the input image
 * The column headers in the results table must show units (mm^3)
 * If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit)
