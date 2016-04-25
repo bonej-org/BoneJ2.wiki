@@ -10,4 +10,4 @@ This wiki documents high level technical details of BoneJ2 relevant for develope
 * Getting started
 * [Release strategy](https://github.com/bonej-org/BoneJ2/wiki/Release-strategy)
 * The roadmap 
-* [Technical specification](https://github.com/bonej-org/BoneJ2/wiki/The-technical-specification-for-BoneJ2)
+* [Technical specification](https://github.com/bonej-org/BoneJ2/wiki/Technical-specifications)
