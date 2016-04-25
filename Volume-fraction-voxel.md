@@ -1,6 +1,6 @@
 This is the technical specification for the voxel based volume fraction plugin, and its wrapper plugin in BoneJ2. It was split from the _Volume fraction_ plugin in BoneJ1. The split was made because the voxel based version could be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter. The voxel and surface based methods are now conceptually quite different, and it would be confusing to have them under the same menu entry.
 
-The voxel based volume algorithm was generalised into an Op called `ThresholdElementFraction`. Instead of voxels in a three dimensional image it can operate on any collection of elements, as long as they are comparable. The 'Op' calculates the number elements above a "cut-off point" (foreground elements) and between thresholds. Then it reports the fraction of these threshold elements in the foreground elements. In the terminology of BoneJ1 the foreground elements form the total volume, and the threshold elements to bone volume of the sample.
+The voxel based volume algorithm was generalised into an Op called `ThresholdElementFraction`. Instead of voxels in a three dimensional image it can operate on any collection of elements, as long as they are comparable. The 'Op' counts the number of foreground elements (value between thresholds) and all elements. Then it calculates the fraction of (foregroundElements / totalElements).
 
 * [BoneJ1 documentation](http://bonej.org/volumefraction)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
@@ -8,9 +8,9 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 #### ThresholdElementFraction Op
 * A binary function `Op` (`IterableInterval\<T\>`, `Settings\<S\>` -\> `Results`)
 * `S` and `T` are generic types where `T extends Comparable<S>`
-* `Settings` and `Results` are inner helper classes of the `Op`. They're lightweight, and resemble the `struct` in C++. They're used to pass multiple inputs and outputs type safely. Arrays or other collections are not used, because it'd be too easy to pass `null` references, and get `ArrayIndexOutOfBounds` exceptions when you forget how many outputs there are.
-* `Settings` contains: `S foregroundCutOff`, `S minThreshold`, `S maxThreshold`
-* `Results` contains: `long thresholdElements`, `long foregroundElements` and `double elementRatio`
+* `Settings` and `Results` are inner helper classes of the `ThresholdElementFraction`
+* `Settings` contains: `S minThreshold` and `S maxThreshold`
+* `Results` contains: `long foregroundElements`, `long totalElements` and `double elementRatio`
 
 #### Volume fraction voxel wrapper
 * Menu path: _Plugins>BoneJ>Volume Fraction>Voxel_
@@ -18,14 +18,13 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 
 ###### Setup dialog
 * Options: 
-  * Foreground cut-off (persist = false): _minimum value for sample pixels_
-  * Threshold minimum  (persist = false): _minimum value for mineralized bone pixels_
-  * Threshold maximum (persist = false): _maximum value for mineralized bone pixels_
+  * Threshold minimum  (persist = false): _minimum value for mineralized bone (foreground) pixels_
+  * Threshold maximum (persist = false): _maximum value for mineralized bone (foreground) pixels_
 * Option dependencies:
-  * _Threshold minimum_ must not be less than the minimum pixel value in the input image
-  * _Threshold maximum_ must not be more than the maximum pixel value in the input image
-  * _Foreground cut-off_ must be greater than or equal to the minimum possible pixel value in the input image
-  * _Foreground cut-off_ <= _Threshold minimum_
+  * _Threshold minimum_ must not be less than the minimum possible pixel value in the input image,
+    e.g. `< 0x00` for `unsigned byte` 
+  * _Threshold maximum_ must not be more than the maximum possible pixel value in the input image,
+    e.g. `> 0xFF` for `unsigned byte` 
   * _Threshold minimum_ <= _Threshold maximum_
 
 ###### Messages
@@ -36,7 +35,7 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 * If the (stripped) image has no spatial dimensions, show an error message and abort the run
 
 ###### Results
-* The results of the Op shall be displayed as "Bone volume" (`thresholdElements`), "Sample volume" (`foregroundElements`) and "Volume ratio" (`elementRatio`)
+* The results of the Op shall be displayed as "Bone volume" (`foregroundElements`), "Total volume" (`totalElements`) and "Volume ratio" (`elementRatio`)
 * The results must be displayed in actual units, i.e. the outputs of the Op must be multiplied by the calibrated size of an element in the input image
 * The column headers in the results table must show units
 * The superscript of the units must be the same as the spatial dimensionality of the input image, i.e. mm^2 if processing a 2D image
