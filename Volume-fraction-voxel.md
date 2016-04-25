@@ -1,11 +1,13 @@
 This is the technical specification for the voxel based volume fraction plugin, and its wrapper plugin in BoneJ2. It was split from the _Volume fraction_ plugin in BoneJ1. The split was made because the voxel based version could be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter. The voxel and surface based methods are now conceptually quite different, and it would be confusing to have them under the same menu entry.
 
-The voxel based volume algorithm was generalised into an Op called `ThresholdElementFraction`. Instead of voxels in a three dimensional image it can operate on any collection of elements, as long as they are comparable. The 'Op' counts the number of foreground elements (value between thresholds) and all elements. Then it calculates the fraction of (foregroundElements / totalElements).
+The voxel based volume algorithm was generalised into an Op called `ThresholdElementFraction`. Instead of voxels in a three dimensional image it can operate on any collection of elements, as long as they are comparable.
 
 * [BoneJ1 documentation](http://bonej.org/volumefraction)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
 
 #### ThresholdElementFraction Op
+The 'ThresholdElementFraction' Op counts the number of foreground elements (value between thresholds) and all elements. Then it calculates the fraction of (foregroundElements / totalElements).
+
 * A binary function `Op` (`IterableInterval\<T\>`, `Settings\<S\>` -\> `Results`)
 * `S` and `T` are generic types where `T extends Comparable<S>`
 * `Settings` and `Results` are inner helper classes of the `ThresholdElementFraction`
