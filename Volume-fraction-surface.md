@@ -1,5 +1,7 @@
 This is the technical specification for the surface based volume fraction plugin, and its wrapper plugin in BoneJ2. It was split from the _Volume fraction_ plugin in BoneJ1. The split was made because the voxel based version could be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter. The voxel and surface based methods are now conceptually quite different, and it would be confusing to have them under the same menu entry.
 
+Volume fraction surface first creates two surface meshes: one from the foreground elements (value between thresholds) and one from all the elements in the interval. Then it calculates the volumes of these surfaces, and the ratio of these volumes.
+
 * [BoneJ1 documentation](http://bonej.org/volumefraction)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
 
