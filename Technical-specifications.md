@@ -18,6 +18,12 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 
 [**Connectivity**](https://github.com/bonej-org/BoneJ2/wiki/Connectivity-specification)
 
+**Erode/Dilate**
+* Dropped from BoneJ, and used from [VIB_](http://imagej.net/3D_Binary_Filters) via Maven
+* Menu paths change from _Erode 3D_ and _Dilate 3D_ to _Erode (3D)_ and _Dilate (3D)_
+* No _Help_-buttons until a pull request is made into the [VIB_ repository](https://github.com/fiji/VIB)
+* Help page moved to [ImageJ wiki](http://imagej.net/3D_Binary_Filters). This is where the old link redirects as well
+
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
 **Test Images**
@@ -43,6 +49,7 @@ Initially the code base of BoneJ2 will consist of two top level modules: _Legacy
 * Uses `java3d` from `org.scijava` which in turn requires Java 7 and [JOGL](https://jogamp.org/)
 * Compiled with Java 1.8
 * `AnalyzeSkeleton_`, `Skeletonize3D_` and `LocalThickness` are used via Maven instead of being hard coded in the BoneJ packages.
+* `Erode_` and `Dilate_` called from [VIB_](http://imagej.net/3D_Binary_Filters) instead of the hard coded BoneJ versions
 * Triple Point Angles no longer excepts skeletonised images. It contains the step for skeletonising the input image.
 
 The unaltered starting point, the complete _Legacy_ module with all the mavenized functionality from BoneJ1 will be kept in the `mavenization` branch of this repository.
