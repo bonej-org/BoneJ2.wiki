@@ -53,6 +53,7 @@ Initially the code base of BoneJ2 will consist of two top level modules: _Legacy
 * `AnalyzeSkeleton_`, `Skeletonize3D_` and `LocalThickness` are used via Maven instead of being hard coded in the BoneJ packages.
 * `Erode_` and `Dilate_` called from [VIB_](http://imagej.net/3D_Binary_Filters) instead of the hard coded BoneJ versions
 * Triple Point Angles no longer excepts skeletonised images. It contains the step for skeletonising the input image.
+* Packages restructured
 
 The unaltered starting point, the complete _Legacy_ module with all the mavenized functionality from BoneJ1 will be kept in the `mavenization` branch of this repository.
 
