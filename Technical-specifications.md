@@ -19,12 +19,17 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 [**Connectivity**](https://github.com/bonej-org/BoneJ2/wiki/Connectivity-specification)
 
 **Erode/Dilate**
+* Submenu _Plugins > Process_
 * Dropped from BoneJ, and used from [VIB_](http://imagej.net/3D_Binary_Filters) via Maven
 * Menu paths change from _Erode 3D_ and _Dilate 3D_ to _Erode (3D)_ and _Dilate (3D)_
 * No _Help_-buttons until a pull request is made into the [VIB_ repository](https://github.com/fiji/VIB)
 * Help page moved to [ImageJ wiki](http://imagej.net/3D_Binary_Filters). This is where the old link redirects as well
 * Won't collect usage data
 * A pull request is needed to add settings persistence
+
+**Help**
+* Menu path: _Help>About Plugins>BoneJ2_
+* Uses `PlatformService` to open the bundled HTML user documentation in the default browser
 
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
