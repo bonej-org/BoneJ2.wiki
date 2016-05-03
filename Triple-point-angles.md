@@ -37,7 +37,7 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 
 ###### Messages
 * If input image is null, show an error message and abort the run
-* If input image is not binary, show an error message and abort the run
+* If the input image is not 8-bit greyscale, display an error message and abort the run
 * If input image cannot be converted to an `ImagePlus`, show an error message and abort the run
 * If input image does not have exactly two or three spatial dimensions, show an error message and abort the run
 * If _PlatformService_ cannot open the help page, show an error message
