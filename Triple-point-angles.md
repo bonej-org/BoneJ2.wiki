@@ -37,10 +37,20 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
   + _Help_-button that opens [http://bonej.org/triplepointangles](http://bonej.org/triplepointangles)
 
 ###### Messages
-* If input image is null, show an error message and abort the run
-* If input image cannot be converted to an `ImagePlus`, show an error message and abort the run
-* If input image does not have exactly two or three spatial dimensions, show an error message and abort the run
-* If _PlatformService_ cannot open the help page, show an error message
+* If the input image is null
+  + show an error dialog 
+  + abort the run
+  + log an error message
+* If the input image cannot be converted to an `ImagePlus`
+  + show an error dialog 
+  + abort the run
+* If input image does not have exactly two or three spatial dimensions
+  + show an error dialog 
+  + abort the run
+* If _PlatformService_ cannot open the help page
+  + show an error dialog 
+  + abort the run
+  + log an error message
 
 ###### Results table
 * Show all three angles of each triple point in each skeleton 
