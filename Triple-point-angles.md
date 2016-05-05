@@ -45,7 +45,6 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 * If the input image is null
   + show an error dialog 
   + abort the run
-  + log an error message
 * If the input image cannot be converted to an `ImagePlus`
   + show an error dialog 
   + abort the run
