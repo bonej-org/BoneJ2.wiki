@@ -32,9 +32,12 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
   + Measurement mode (String)
      - Label: _Measure angle from_
      - Vertical radio button group: (_opposite vertex, nth edge point_)
-  + Edge point (int, min = 0)
+  + Edge point (int, min = 0, persist = false)
      - Label: _measure from the nth point of the edges_
      - Slider
+  + Show skeleton (boolean)
+     - Label: Show skeleton
+     - Checkbox
 * Other
   + _Help_-button
      - Opens [http://bonej.org/triplepointangles](http://bonej.org/triplepointangles)
@@ -54,6 +57,9 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
   + show an error dialog 
   + abort the run
   + log an error message
+* If the image couldn't be skeletonised (`Graph[]` == null)
+  + show an error dialog 
+  + abort the run
 
 ###### Results table
 * Show all three angles of each triple point in each skeleton 
