@@ -40,7 +40,6 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
      - Checkbox
 * Other
   + _Help_-button
-     - Opens [http://bonej.org/triplepointangles](http://bonej.org/triplepointangles)
 
 ###### Messages
 * If the input image is null
@@ -70,3 +69,4 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 * Do we want to show the nth point option as an absolute int (measure 97th point), because we don't know 
 how long the edges are? Would it be better to have a relative option, i.e. "measure from 10% along the length of the edge"?
 * Edge point dialog option disabled, if measurement mode is not _nth edge point_
+* Write user documentation for BoneJ2 version of Triple point angles
