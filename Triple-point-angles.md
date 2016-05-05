@@ -29,12 +29,15 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 
 ###### Setup dialog
 * Options
-  + Measurement mode (String): _measure angle from **opposite vertex** or **nth edge point**_
-  + Edge point (int, min = 0): _measure from the nth point of the edges_
-* Option dependencies
-  + Edge point must be enabled only when _nth edge point_ measurement mode is selected
+  + Measurement mode (String)
+     - Label: _Measure angle from_
+     - Vertical radio button group: (_opposite vertex, nth edge point_)
+  + Edge point (int, min = 0)
+     - Label: _measure from the nth point of the edges_
+     - Slider
 * Other
-  + _Help_-button that opens [http://bonej.org/triplepointangles](http://bonej.org/triplepointangles)
+  + _Help_-button
+     - Opens [http://bonej.org/triplepointangles](http://bonej.org/triplepointangles)
 
 ###### Messages
 * If the input image is null
@@ -60,3 +63,4 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 #### Future
 * Do we want to show the nth point option as an absolute int (measure 97th point), because we don't know 
 how long the edges are? Would it be better to have a relative option, i.e. "measure from 10% along the length of the edge"?
+* Edge point dialog option disabled, if measurement mode is not _nth edge point_
