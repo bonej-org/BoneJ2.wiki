@@ -24,7 +24,6 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 #### TriplePointAnglesWrapper plugin
 * Menu path: _Plugins>BoneJ>Triple point angles_
 * Duplicates the input image so that Skeletonize3D doesn't overwrite it
-* Converts the duplicate to 8-bit greyscale
 * Runs the duplicate through the [Skeletonize3D](http://imagej.net/Skeletonize3D) and [AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton) plugins, and feeds the result to the Op
 
 ###### Setup dialog
@@ -48,15 +47,18 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 * If the input image cannot be converted to an `ImagePlus`
   + show an error dialog 
   + abort the run
-* If input image does not have exactly two or three spatial dimensions
+* If the input image does not have exactly two or three spatial dimensions
+  + show an error dialog 
+  + abort the run
+* If the input image is not greyscale
+  + show an error dialog
+  + abort the run
+* If the image couldn't be skeletonised (`Graph[]` == null)
   + show an error dialog 
   + abort the run
 * If _PlatformService_ cannot open the help page
   + show an error dialog 
   + log an error message
-* If the image couldn't be skeletonised (`Graph[]` == null)
-  + show an error dialog 
-  + abort the run
 
 ###### Results table
 * Show all three angles of each triple point in each skeleton 
