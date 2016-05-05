@@ -53,7 +53,6 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
   + abort the run
 * If _PlatformService_ cannot open the help page
   + show an error dialog 
-  + abort the run
   + log an error message
 * If the image couldn't be skeletonised (`Graph[]` == null)
   + show an error dialog 
