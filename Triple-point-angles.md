@@ -10,14 +10,13 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 * [BoneJ1 documentation](http://bonej.org/triplepointangles)
 
 #### TriplePointAngles Op
-* A binary function Op (`Graph[]`, `Integer` -\> `ImmutableList<ImmutableList<TriplePoint>>`)
+* A binary function Op (`Graph[]`, `Integer` -\> `List<List<TriplePoint>>`)
 * The second input stands for the measurement mode (opposite vertex or nth edge point)
 * Returns a list of graphs (skeletons) each containing a list of vertices (triple points) each containing its angles
 * `TriplePoint` is an inner helper class of the Op
 * Angles are in radians
 
 ###### Dependencies
-* `com.google.common.collect.ImmutableList` from the `com.google.guava` package via Maven
 * The `sc.fiji.AnalyzeSkeleton_` package via Maven. Contains `Graph`, `Vertex`, `Edge` etc.
 
 
