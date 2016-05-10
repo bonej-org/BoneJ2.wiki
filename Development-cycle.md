@@ -12,7 +12,7 @@ NB Cutting a new version of BoneJ2 for the update site is a separate topic
 6. Hide the corresponding BoneJ1 plugin if the new plugin is ready to supersede
 7. Remove code marked `@Deprecated` in the previous cycle
 8. Add `@Deprecated` annotations to code that has now become obsolete*
-9. Perform integration tests (PINT) 
+9. Perform integration tests (PINT). The tests shall be performed on a real installation of ImageJ. 
 10. Bump POM version (SNAPSHOT)
 11. Merge with master after tests pass
 12. Check that Jenkins build succeeds
