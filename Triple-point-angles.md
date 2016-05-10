@@ -49,9 +49,11 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 * If the input image does not have exactly two or three spatial dimensions
   + show an error dialog 
   + abort the run
-* If the input image is not greyscale
+* If the input image is not binary
   + show an error dialog
   + abort the run
+* If the image was skeletonised
+  + show an info dialog
 * If the image couldn't be skeletonised (`Graph[]` == null)
   + show an error dialog 
   + abort the run
@@ -69,3 +71,4 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 how long the edges are? Would it be better to have a relative option, i.e. "measure from 10% along the length of the edge"?
 * Edge point dialog option disabled, if measurement mode is not _nth edge point_
 * Write user documentation for BoneJ2 version of Triple point angles
+* Add usage reporting
