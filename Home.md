@@ -8,6 +8,7 @@ This wiki documents high level technical details of BoneJ2 relevant for develope
 * [Code style guidelines](https://github.com/bonej-org/BoneJ2/wiki/Code-style-guidelines)
 * [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
 * Getting started
+* [Release notes](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
 * [Release strategy](https://github.com/bonej-org/BoneJ2/wiki/Release-strategy)
 * The roadmap 
 * [Technical specification](https://github.com/bonej-org/BoneJ2/wiki/Technical-specifications)
