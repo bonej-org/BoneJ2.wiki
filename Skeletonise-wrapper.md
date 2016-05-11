@@ -29,6 +29,7 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 * Creates an output image that shows the skeleton of the input image
 * Converts the output image into type `Dataset`
 * Does not overwrite the input image
+* Output image has the same calibration as input image
 * The title of the output image shall be "Skeleton of _\<title of input image\>_" 
 * If input image has an inverted LUT, the LUT of the output image must be inverted
 
