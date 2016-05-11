@@ -49,7 +49,7 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 * If the input image does not have exactly two or three spatial dimensions
   + show an error dialog 
   + abort the run
-* If the input image is not binary
+* If the input image is not 8-bit binary colour
   + show an error dialog
   + abort the run
 * If the image was skeletonised
