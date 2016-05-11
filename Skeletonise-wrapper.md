@@ -31,8 +31,8 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 * Does not overwrite the input image
 * Output image has the same calibration as input image
 * The title of the output image shall be "Skeleton of _\<title of input image\>_" 
-* If input image has an inverted LUT, the LUT of the output image must be inverted
 
 ***
 ####Future
 * Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
+* If input image has an inverted LUT, the LUT of the output image must be inverted
