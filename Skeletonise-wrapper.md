@@ -12,10 +12,18 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 * No setup dialog
 
 ###### Messages
-* If there is no input image, show an error message and abort the run
-* Shows an error message, if the input image could not be converted into an `ImagePlus`
-* If the input image is not 8-bit greyscale, display an error message and abort the run
-* If the input image does not have exactly two or three spatial dimensions, show an error message and abort the run
+* If there is no input image
+  + Show an error dialog
+  + abort the run
+* If the input image can not be converted into an `ImagePlus`
+  + Show an error dialog
+  + abort the run
+* If the input image is not 8-bit binary colour
+  + Show an error dialog
+  + abort the run
+* If the input image does not have exactly two or three spatial dimensions
+  + Show an error dialog
+  + abort the run
 
 ###### Output image
 * Creates an output image that shows the skeleton of the input image
