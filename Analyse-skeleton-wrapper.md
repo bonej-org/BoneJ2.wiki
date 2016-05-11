@@ -12,11 +12,20 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 * The underlying plugin will take care of showing the setup dialog for its options. The modern version of it provides more options than in BoneJ1.
 
 ###### Messages
-* Shows an error message, if there is no image open
-* Shows an error message, if the input image could not be converted into an `ImagePlus`.
-* Shows an error message, if the input image is not binary (BoneJ1 definition).
-* Shows a warning message if the input image contained no skeletons (`AnalyzeSkeleton_.getGraphs() == null`). This is done after calling to plugin. As far as I know there's no way to check if the input image is a skeleton from the `Skeletonize` plugin.
-* If the input image does not have exactly two or three spatial dimensions, show an error message and abort the run
+* If there is no image open
+  + show an error dialog
+  + abort the run
+* If the input image does not have exactly two or three spatial dimensions
+  + show an error dialog
+  + abort the run
+* If the input image is not 8-bit binary colour
+  + show an error dialog
+  + abort the run 
+* If the input image could not be converted into an `ImagePlus`
+  + show an error dialog
+  + abort the run 
+* If the input image contained no skeletons (`AnalyzeSkeleton_.getGraphs() == null`)
+  + show an info dialog
 
 ###### Results table
 * The underlying plugin will take care of showing the results
