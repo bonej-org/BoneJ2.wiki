@@ -11,6 +11,13 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 * Has a `@Parameter Dataset` for the input image because using an ImageJ1 class like `ImagePlus` is likely to cause problems. Also there are pre-existing tools for converting from `Dataset` to an `ImagePlus`.
 * The underlying plugin will take care of showing the setup dialog for its options. The modern version of it provides more options than in BoneJ1.
 
+###### Persisting options
+* Prune cycle method
+* Prune ends
+* Calculate largest shortest path
+* Show detailed info
+* Display labeled skeletons
+
 ###### Messages
 * If there is no image open
   + show an error dialog
