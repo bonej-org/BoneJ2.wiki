@@ -28,10 +28,10 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 ###### Setup dialog
 * Options
   + Measurement mode (String)
-     - Label: _Measure angle from_
-     - Vertical radio button group: (_opposite vertex, nth edge point_)
+     - Label: _Measurement mode_
+     - Vertical radio button group: (_Opposite vertex, Edge point_)
   + Edge point (int, min = 0, persist = false)
-     - Label: _measure from the nth point of the edges_
+     - Label: _Edge point #_
      - Slider
 * Other
   + _Help_-button
