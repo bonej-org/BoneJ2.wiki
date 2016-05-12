@@ -33,9 +33,6 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
   + Edge point (int, min = 0, persist = false)
      - Label: _measure from the nth point of the edges_
      - Slider
-  + Show skeleton (boolean)
-     - Label: Show skeleton
-     - Checkbox
 * Other
   + _Help_-button
 
