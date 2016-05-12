@@ -13,6 +13,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 * Must log warning and errors using ImageJ `LogService`
 * The menu paths shall follow the naming in _BoneJ1_ (i.e. _Plugins>BoneJ_)
 * Must gather usage data, but only if the user has opted in
+* All settings must persist between runs unless otherwise specified
 
 [**Analyse skeleton**](https://github.com/bonej-org/BoneJ2/wiki/Analyse-skeleton-wrapper)
 
