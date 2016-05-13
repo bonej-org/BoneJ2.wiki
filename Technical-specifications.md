@@ -26,11 +26,11 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 * No _Help_-buttons until a pull request is made into the [VIB_ repository](https://github.com/fiji/VIB)
 * Help page moved to [ImageJ wiki](http://imagej.net/3D_Binary_Filters). This is where the old link redirects as well
 * Won't collect usage data
-* A pull request is needed to add settings persistence
+* Settings persist
 
 **Help**
 * Menu path: _Help>About Plugins>BoneJ2_
-* Uses `PlatformService` to open the bundled HTML user documentation in the default browser
+* Uses `PlatformService` to open the bundled HTML user documentation in the default browser (doesn't use Java window like in BoneJ1)
 
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
