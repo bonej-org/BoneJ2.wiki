@@ -29,12 +29,15 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 * Options
   + Measurement mode (String)
      - Label: _Measurement mode_
-     - Vertical radio button group: (_Opposite vertex, Edge point_)
+     - Tooltip: _Where to measure the triple point angles_
+     - Widget: Vertical radio button group: (_Opposite vertex, Edge point_)
   + Edge point (int, min = 0, persist = false)
      - Label: _Edge point #_
-     - Slider
+     - Tooltip: _Ordinal of the edge point used for measuring_
+     - Widget: Slider
 * Other
   + _Help_-button
+     - Tooltip: _Open help web page_
 
 ###### Messages
 * If the input image is null
