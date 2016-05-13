@@ -43,5 +43,8 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 * Shows an info dialog if image contained no skeletons 
 
 ***
+#### Future
+* Add usage reporting
+
 ##### Notes
-1. I added a pull request to the underlying AnalyzeSkeleton plugin so that its settings now persist between sessions. That is, options in its dialog have the same values as last time.
+1. I added a pull request to the underlying AnalyzeSkeleton plugin so that its settings now persist between sessions
