@@ -61,11 +61,21 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 ###### Results table
 * Show all three angles of each triple point in each skeleton 
 * Column headers "Skeleton #", "Triple point #", "α (rad)", "β (rad)", "γ (rad)"
+* "Skeleton #" and "Triple point #" start from 1
+
+###### Differences from BoneJ1
+* Angle results change because
+  + Bug-fixes
+  + Centroid coordinate rounding
+  + Non triple point vertices aren't included (no `null` results)
+* Doesn't expect a skeletonised image any more. Any 8-bit binary will do
+  + Shows an info dialog if input image was skeletonised
+  + Shows an error if the image contained no skeletons
 
 ***
 #### Future
 * Do we want to show the nth point option as an absolute int (measure 97th point), because we don't know 
 how long the edges are? Would it be better to have a relative option, i.e. "measure from 10% along the length of the edge"?
 * Edge point dialog option disabled, if measurement mode is not _nth edge point_
-* Write user documentation for BoneJ2 version of Triple point angles
+* Write user documentation
 * Add usage reporting
