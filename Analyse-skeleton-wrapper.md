@@ -43,7 +43,7 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 * Shows an info dialog if image contained no skeletons 
 
 ***
-#### Future
+##### Future
 * Add usage reporting
 
 ##### Notes
