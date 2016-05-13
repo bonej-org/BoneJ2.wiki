@@ -65,7 +65,6 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 
 ###### Differences from BoneJ1
 * Angle results change because
-  + Bug-fixes
   + Centroid coordinate rounding
   + Non triple point vertices aren't included (no `null` results)
 * Doesn't expect a skeletonised image any more. Any 8-bit binary will do
