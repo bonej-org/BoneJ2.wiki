@@ -6,6 +6,7 @@
 * Update to boneJ-legacy-pqct 1.0.0
 * Update to boneJ-legacy-utils 1.0.0
 
+#### boneJ-legacy-plugins
 ##### 1.0.0
 * `AnalyseSkeleton` deprecated
 * `AnalyseSkeleton` removed from plugins.config
@@ -17,7 +18,7 @@
 * `Help` removed from plugins.config
 * Packages restructured
 * Analyse Skeleton called from the [AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton) plugin
-* Skeletonise calledfrom the [Skeletonize3D](http://imagej.net/Skeletonize3D)plugin
+* Skeletonise called from the [Skeletonize3D](http://imagej.net/Skeletonize3D)plugin
 * Thickness called from the [Local Thickness](http://imagej.net/Local_Thickness) plugin
 * Erode/Dilate called from the [VIB](http://imagej.net/3D_Binary_Filters) plugin
 
