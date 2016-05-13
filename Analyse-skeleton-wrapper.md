@@ -45,6 +45,7 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 ***
 ##### Future
 * Add usage reporting
+* Write user documentation
 
 ##### Notes
 1. I added a pull request to the underlying AnalyzeSkeleton plugin so that its settings now persist between sessions
