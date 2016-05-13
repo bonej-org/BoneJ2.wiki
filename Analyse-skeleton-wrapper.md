@@ -9,7 +9,7 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 #### AnalyseSkeletonWrapper
 * Menu path: _Plugins>BoneJ>Analyse Skeleton_
 * Has a `@Parameter Dataset` for the input image because using an ImageJ1 class like `ImagePlus` is likely to cause problems. Also there are pre-existing tools for converting from `Dataset` to an `ImagePlus`.
-* The underlying plugin will take care of showing the setup dialog for its options. The modern version of it provides more options than in BoneJ1.
+* The underlying plugin will take care of showing the setup dialog for its options
 
 ###### Persisting options
 * Prune cycle method
@@ -36,6 +36,11 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 
 ###### Results table
 * The underlying plugin will take care of showing the results
+
+###### Differences from BoneJ1
+* Settings persist
+* Modern AnalyzeSkeleton_ provides more options
+* Shows an info dialog if image contained no skeletons 
 
 ***
 ##### Notes
