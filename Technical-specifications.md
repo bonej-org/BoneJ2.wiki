@@ -39,7 +39,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 * Ops recreated from the methods in the [`TestDataMaker`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java) class
 * Produce `ImgPlus<BitType>` images which are binary images
 
-[**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/Thickness-wrapper)
+[**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/LocalThicknessWrapper)
 
 [**TriplePointAngles**](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles)
 
@@ -52,7 +52,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 
 ### The Legacy and Modern modules
 Initially the code base of BoneJ2 will consist of two top level modules: _Legacy_ and _Modern_. Legacy contains the code from BoneJ1 whereas Modern will contain the features that have been already migrated to ImageJ2. Once the modern implementations have been deemed satisfactory the corresponding legacy code will be removed from the _Legacy_ module. However the code in the Legacy differs somewhat from that of BoneJ1 in the [bonej-org repo](https://github.com/bonej-org/bonej):
-* Cloned from the `mavenization` branch, which in turn was cloned from the `testing` branch. These branches include bug fixes and code improvements not released yet (merged to master) at the time of cloning.
+* Legacy code cloned from BoneJ1's `mavenization` branch, which in turn was cloned from the `testing` branch. These branches include bug fixes and code improvements not released yet (merged to master) at the time of cloning.
 * All dependencies via Maven. Some versions differ, e.g. 3D Viewer.
 * Uses `java3d` from `org.scijava` which in turn requires Java 7 and [JOGL](https://jogamp.org/)
 * Compiled with Java 1.8
@@ -61,7 +61,7 @@ Initially the code base of BoneJ2 will consist of two top level modules: _Legacy
 * Triple Point Angles no longer excepts skeletonised images. It contains the step for skeletonising the input image.
 * Packages restructured
 
-The unaltered starting point, the complete _Legacy_ module with all the mavenized functionality from BoneJ1 will be kept in the `mavenization` branch of this repository.
+The unaltered starting point, the complete _Legacy_ module with all the mavenized functionality from BoneJ1 will be kept in the [`mavenization`](https://github.com/bonej-org/BoneJ2/tree/mavenization) branch of this repository.
 
 ***
 #### Challenges and future developments
