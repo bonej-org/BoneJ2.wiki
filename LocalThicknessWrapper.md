@@ -13,21 +13,49 @@ The original developer has withdrawn from maintaining the plugin.
 
 ###### Setup dialog
 * Options
-  + Trabecular thickness (boolean): _if true, calculate the thickness of foreground elements_
-  + Trabecular spacing (boolean): _if true, calculate the thickness of background elements_
+  + Trabecular thickness (boolean): _if true, calculate the thickness of foreground elements (binary white)_
+    - Label: _Trabecular thickness_
+    - Tooltip: _Calculate the thickness of the trabeculae_ 
+    - Widget: Check box
+  + Trabecular spacing (boolean): _if true, calculate the thickness of background elements (binary black)_
+    - Label: _Trabecular spacing_
+    - Tooltip: _Calculate the thickness of the spaces between trabeculae_
+    - Widget: Check box
   + Show images (boolean): _if true, show the resulting thickness map image(s)_
+    - Label: _Show thickness maps_
+    - Tooltip: _Show resulting map images after calculations_
+    - Widget: Check box
   + Mask thickness map (boolean): _if true, remove pixel artefacts from the thickness map image(s)_
+    - Label: _Mask thickness maps_
+    - Tooltip: _Remove pixel artifacts from the thickness maps_
+    - Widget: Check box
 * Other
-  + _Help_-button: opens [http://bonej.org/thickness](http://bonej.org/thickness)
+  + _Help_-button: _opens help page_
+    - Tooltip: _Open help web page_
 
 ###### Messages
-* If there is no input image, show an error message and abort the run
-* If the input image is not binary, show an error message and abort the run
-* If the input image does not have exactly three spatial dimensions, show an error message and abort the run
-* If the input image is not isotropic, show a dialog that asks the user if they want the plugin to continue
-* If neither _Trabecular thickness_ nor _Trabecular spacing_ options are checked, show an error message and abort the run
-* If `PlatformService` fails to open the help page, show an error message
-* Must show a warning if calibration of the image cannot be determined. That is, if axes have different units or are not linear. No calibration is a valid calibration (none of the axes are calibrated), must not show a warning then.
+* If there is no input image 
+  + Show an error dialog
+  + Abort the run
+* If the input image is not 8-bit binary colour
+  + Show an error dialog
+  + Abort the run
+* If the input image does not have exactly three spatial dimensions
+  + Show an error dialog
+  + Abort the run
+* If the input image is not isotropic 
+  + Show a warning dialog
+  + Continue if user clicks OK
+* If neither _Trabecular thickness_ nor _Trabecular spacing_ options are checked 
+  + Show an error dialog 
+  + Abort the run
+  + Forget changes to options
+* If the calibration of the image cannot be determined*
+  + Show a warning dialog
+* If `PlatformService` fails to open the help page
+  + Show an error dialog
+
+*Calibration cannot be determined if axes have different units or are not linear. No calibration is a valid calibration (none of the axes are calibrated).
 
 ###### Output images
 * Creates output images that show the local thickness map of the input image
