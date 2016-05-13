@@ -51,7 +51,7 @@ The original developer has withdrawn from maintaining the plugin.
   + Abort the run
   + Forget changes to options
 * If the calibration of the image cannot be determined*
-  + Show a warning dialog
+  + Show a warning dialog (before Results table)
 * If `PlatformService` fails to open the help page
   + Show an error dialog
 
