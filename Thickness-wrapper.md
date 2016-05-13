@@ -41,9 +41,14 @@ The original developer has withdrawn from maintaining the plugin.
 * Show Mean value (_Mean_), Standard deviation (_Std Dev_) and Maximum value (_Max_) for both trabecular thickness and spacing. Add a prefix to each column header: _Tb.Th_ for thickness and _Tb.Sp_ for spacing.
 * Must show the unit of the values (e.g. mm^3) in the results table. If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit).
 
+###### Differences from BoneJ1
+* Settings persist
+
 ***
 ##### Future
-* Add possibility to limit the thickness map to ROI manager 
+* Add possibility to limit the thickness map to ROI manager
+* Usage reporting
+* User documentation
 
 ##### Notes
 * The underlying plugin was modified so that BoneJ2 could use it through a wrapper. The pull request has been submitted, and the code published in the ImageJ Maven repository.
