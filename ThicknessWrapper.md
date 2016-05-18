@@ -13,14 +13,10 @@ The original developer has withdrawn from maintaining the plugin.
 
 ###### Setup dialog
 * Options
-  + Trabecular thickness (boolean): _if true, calculate the thickness of foreground elements (binary white)_
-    - Label: _Trabecular thickness_
-    - Tooltip: _Calculate the thickness of the trabeculae_ 
-    - Widget: Check box
-  + Trabecular spacing (boolean): _if true, calculate the thickness of background elements (binary black)_
-    - Label: _Trabecular spacing_
-    - Tooltip: _Calculate the thickness of the spaces between trabeculae_
-    - Widget: Check box
+  + Maps (String): _Controls which thickness maps are calculated_
+    - Label: _Calculate:_
+    - Tooltip: _Which thickness measures to calculate_ 
+    - Widget: _Vertical radio button group ("Trabecular thickness", "Trabecular spacing", "Both")_
   + Show images (boolean): _if true, show the resulting thickness map image(s)_
     - Label: _Show thickness maps_
     - Tooltip: _Show resulting map images after calculations_
@@ -46,10 +42,6 @@ The original developer has withdrawn from maintaining the plugin.
 * If the input image is not isotropic 
   + Show a warning dialog
   + Continue if user clicks OK
-* If neither _Trabecular thickness_ nor _Trabecular spacing_ options are checked 
-  + Show an error dialog 
-  + Abort the run
-  + Forget changes to options
 * If the calibration of the image cannot be determined*
   + Show a warning dialog (before Results table)
 * If `PlatformService` fails to open the help page
