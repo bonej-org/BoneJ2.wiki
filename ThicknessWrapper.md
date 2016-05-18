@@ -40,7 +40,7 @@ The original developer has withdrawn from maintaining the plugin.
   + Show an error dialog
   + Abort the run
 * If the input image is not isotropic 
-  + Show a warning dialog
+  + Show a warning dialog with the degree of anisotropy
   + Continue if user clicks OK
 * If the calibration of the image cannot be determined*
   + Show a warning dialog (before Results table)
