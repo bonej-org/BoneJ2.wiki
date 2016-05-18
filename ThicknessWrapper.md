@@ -7,7 +7,7 @@ The original developer has withdrawn from maintaining the plugin.
 
 [BoneJ1 documentation](http://bonej.org/thickness)
 
-#### LocalThicknessWrapper
+#### ThicknessWrapper
 * Menu path: _Plugins>BoneJ>Thickness_
 * Performs all the steps in the _Local Thickness_ plugin
 
