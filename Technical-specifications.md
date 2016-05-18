@@ -39,7 +39,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 * Ops recreated from the methods in the [`TestDataMaker`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java) class
 * Produce `ImgPlus<BitType>` images which are binary images
 
-[**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/LocalThicknessWrapper)
+[**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/ThicknessWrapper)
 
 [**TriplePointAngles**](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles)
 
