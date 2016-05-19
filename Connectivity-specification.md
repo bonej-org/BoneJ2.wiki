@@ -22,12 +22,21 @@ The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split int
 * No setup dialog
 
 ######Messages
-* The plugin must show a warning if there is more than one object in the image (Purify has not been run).
-* If the input image has less than three spatial dimensions, the plugin must show an error and abort.
-* If the input image has more than three spatial dimensions, the plugin must show a warning (operates only on the 3D subspace).
-* If the input image is not binary, the plugin must show an error and abort
-* If the input image has non-spatial dimensions, show an error and abort
-* Must show a warning if calibration of the image cannot be determined. That is, if axes have different units or are not linear. No calibration is a valid calibration (none of the axes are calibrated), must not show a warning then.
+* If the input image has less than three spatial dimensions
+  - Show an error dialog 
+  - Abort the run
+* If the input image has more than three spatial dimensions
+  - Show a warning dialog (operates only on the 3D subspace, i.e. first three spatial dimensions)
+* If the input image is not binary
+  - Show an error dialog 
+  - Abort the run
+* If the input image has non-spatial dimensions
+  - Show an error dialog 
+  - Abort the run
+* If the calibration of the image cannot be determined*
+  - Show a warning dialog (before Results table)
+
+*Calibration is unknown if spatial axes have different units or are not linear. No calibration is a valid calibration (none of the axes have units).
 
 ######Results table
 * Column headers: _Euler char. (χ)_, _Contribution (Δχ)_, _Connectivity_, _Conn. density_  
@@ -36,4 +45,5 @@ The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split int
 ***
 ####Future
 * Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
+* Show a warning if there is more than one object in the image (Purify has not been run). Count objects with 3D object counter?
 
