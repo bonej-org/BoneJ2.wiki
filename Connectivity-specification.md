@@ -22,15 +22,13 @@ The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split int
 * No setup dialog
 
 ######Messages
+* If there's no image open
+  - Show an error dialog 
+  - Abort the run
 * If the input image has less than three spatial dimensions
   - Show an error dialog 
   - Abort the run
-* If the input image has more than three spatial dimensions
-  - Show a warning dialog (operates only on the 3D subspace, i.e. first three spatial dimensions)
-* If the input image is not binary
-  - Show an error dialog 
-  - Abort the run
-* If the input image has non-spatial dimensions
+* If the input image is not binary colour
   - Show an error dialog 
   - Abort the run
 * If the calibration of the image cannot be determined*
@@ -46,4 +44,6 @@ The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split int
 ####Future
 * Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
 * Show a warning if there is more than one object in the image (Purify has not been run). Count objects with 3D object counter?
+* What to do about non-spatial dimensions?
+* What to do about images with more than 3 spatial dimensions?
 
