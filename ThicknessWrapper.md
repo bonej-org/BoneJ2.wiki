@@ -47,7 +47,7 @@ The original developer has withdrawn from maintaining the plugin.
 * If `PlatformService` fails to open the help page
   + Show an error dialog
 
-*Calibration cannot be determined if axes have different units or are not linear. No calibration is a valid calibration (none of the axes are calibrated).
+*Calibration is unknown if spatial axes have different units or are not linear. No calibration is a valid calibration (none of the axes have units).
 
 ###### Output images
 * Creates output images that show the local thickness map of the input image
