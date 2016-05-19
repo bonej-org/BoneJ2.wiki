@@ -3,6 +3,7 @@
 #### boneJ-legacy
 ##### 1.1.0
 * Update to boneJ-legacy-plugins 1.1.0
+
 ##### 1.0.0
 * Update to boneJ-legacy-plugins 1.0.0
 * Update to boneJ-legacy-pqct 1.0.0
@@ -12,6 +13,7 @@
 ##### 1.1.0
 * `LocalThickness` deprecated
 * `LocalThickness` removed from plugins.config
+
 ##### 1.0.0
 * `AnalyseSkeleton` deprecated
 * `AnalyseSkeleton` removed from plugins.config
@@ -42,6 +44,7 @@
 ##### 0.2.0
 * Update to org.bonej.utilities 0.2.0
 * Update to org.bonej.wrapperPlugins 0.2.0
+
 ##### 0.1.0
 * Update to org.bonej.ops 0.1.0
 * Update to org.bonej.utilities 0.1.0
@@ -54,12 +57,14 @@
 #### org.bonej.utilities
 ##### 0.2.0
 * Methods for inspecting image calibration info
+
 ##### 0.1.0
 * Utilities for the first wrapper plugins 
 
 #### org.bonej.wrapperPlugins
 ##### 0.2.0
 * Adds ThicknessWrapper
+
 ##### 0.1.0
 * Adds AnalyseSkeletonWrapper
 * Adds Help plugin
