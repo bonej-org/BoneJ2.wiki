@@ -1,7 +1,7 @@
 ### Legacy
 
 #### boneJ-legacy
-##### 1.1.0
+##### 2.0.0
 * Update to boneJ-legacy-plugins 1.1.0
 * Update to boneJ-legacy-util 2.0.0
 
