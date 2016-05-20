@@ -39,6 +39,12 @@ The original developer has withdrawn from maintaining the plugin.
 * If the input image does not have exactly three spatial dimensions
   + Show an error dialog
   + Abort the run
+* If the input image is composite (has channel dimension)
+  + Show an error dialog
+  + Abort the run
+* If the input image has a time dimension
+  + Show an error dialog
+  + Abort the run
 * If the input image is not isotropic 
   + Show a warning dialog with the degree of anisotropy
   + Continue if user clicks OK
