@@ -3,11 +3,12 @@
 #### boneJ-legacy
 ##### 1.1.0
 * Update to boneJ-legacy-plugins 1.1.0
+* Update to boneJ-legacy-util 2.0.0
 
 ##### 1.0.0
 * Update to boneJ-legacy-plugins 1.0.0
 * Update to boneJ-legacy-pqct 1.0.0
-* Update to boneJ-legacy-utils 1.0.0
+* Update to boneJ-legacy-util 1.0.0
 
 #### boneJ-legacy-plugins
 ##### 1.1.0
@@ -34,6 +35,10 @@
 * Packages restructured
 
 #### bonej-legacy-util
+##### 2.0.0
+* Move `TestDataMaker` to package `org.bonej.util`
+* Fix `TestDataMaker.binaryNoise` for repeatable tests
+
 ##### 1.0.0
 * Packages restructured
 * Rounding bug fixed in Trig.angle3D
