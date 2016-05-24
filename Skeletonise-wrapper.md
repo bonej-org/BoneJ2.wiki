@@ -20,8 +20,7 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
   + Abort the run
 
 ###### Output image
-* Creates an output image that shows the skeleton of the input image
-* Converts the output image into type `Dataset`
+* Creates an `ImagePlus` output image that shows the skeleton of the input image
 * Does not overwrite the input image
 * Output image has the same calibration as input image
 * The title of the output image shall be "Skeleton of _\<title of input image\>_" 
