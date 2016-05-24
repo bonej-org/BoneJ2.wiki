@@ -8,20 +8,14 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 
 #### Skeletonise wrapper
 * Menu path: _Plugins>BoneJ>Skeletonise_. Renamed from _Skeletonise 3D_ in BoneJ1, because the plugin can be used for 2D images as well.
-* Has a `@Parameter Dataset` for the input image because using an ImageJ1 class like `ImagePlus` is likely to cause problems. Also there are pre-existing tools for converting from `Dataset` to an `ImagePlus`.
+* Has a `@Parameter ImagePlus` because there are problems with converting `Datasets` with composite images, i.e. the resulting `ImagePlus` is not `GRAY8` 
 * No setup dialog
 
 ###### Messages
 * If there is no input image
   + Show an error dialog
   + Abort the run
-* If the input image can not be converted into an `ImagePlus`
-  + Show an error dialog
-  + Abort the run
 * If the input image is not 8-bit binary colour
-  + Show an error dialog
-  + Abort the run
-* If the input image does not have exactly two or three spatial dimensions
   + Show an error dialog
   + Abort the run
 
@@ -31,6 +25,10 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 * Does not overwrite the input image
 * Output image has the same calibration as input image
 * The title of the output image shall be "Skeleton of _\<title of input image\>_" 
+
+###### Differences from BoneJ1
+* Can handle composite images
+* Can handle images with a time dimension
 
 ***
 ####Future
