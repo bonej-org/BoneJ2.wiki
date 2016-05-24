@@ -25,10 +25,6 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 * Output image has the same calibration as input image
 * The title of the output image shall be "Skeleton of _\<title of input image\>_" 
 
-###### Differences from BoneJ1
-* Can handle composite images
-* Can handle images with a time dimension
-
 ***
 ####Future
 * Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
