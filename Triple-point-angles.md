@@ -67,6 +67,7 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 * "Skeleton #" and "Triple point #" start from 1
 
 ###### Differences from BoneJ1
+* Settings persist
 * Angle results change because
   + Centroid coordinate rounding
   + Non triple point vertices aren't included (no `null` results)
