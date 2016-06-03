@@ -27,7 +27,7 @@ The original developer has withdrawn from maintaining the plugin.
     - Widget: Check box
   + ROI manager (boolean): _if true, limit thickness map to the ROIs in the ROI manager_
     - Label: _Crop to ROI manager_
-    - Tooltip: _Limit the calculations to the ROIs in the ROI manager_
+    - Tooltip: _Limit the maps to the ROIs in the ROI manager_
     - Widget: Check box 
 * Other
   + _Help_-button: _opens help page_
