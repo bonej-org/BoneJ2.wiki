@@ -26,7 +26,7 @@ The original developer has withdrawn from maintaining the plugin.
     - Tooltip: _Remove pixel artifacts from the thickness maps_
     - Widget: Check box
   + ROI manager (boolean): _if true, limit thickness map to the ROIs in the ROI manager_
-    - Label: _Crop to ROIs_
+    - Label: _Crop to ROI manager_
     - Tooltip: _Limit the calculations to the ROIs in the ROI manager_
     - Widget: Check box 
 * Other
