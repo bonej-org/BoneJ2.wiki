@@ -25,6 +25,10 @@ The original developer has withdrawn from maintaining the plugin.
     - Label: _Mask thickness maps_
     - Tooltip: _Remove pixel artifacts from the thickness maps_
     - Widget: Check box
+  + ROI manager (boolean): _if true, limit thickness map to the ROIs in the ROI manager_
+    - Label: _Crop to ROIs_
+    - Tooltip: _Limit the calculations to the ROIs in the ROI manager_
+    - Widget: Check box 
 * Other
   + _Help_-button: _opens help page_
     - Tooltip: _Open help web page_
@@ -39,21 +43,17 @@ The original developer has withdrawn from maintaining the plugin.
 * If the input image does not have exactly three spatial dimensions
   + Show an error dialog
   + Abort the run
-* If the input image is composite (has channel dimension)
-  + Show an error dialog
-  + Abort the run
-* If the input image has a time dimension
+* If the input image is a hyperstack (is composite or has a time dimension)
   + Show an error dialog
   + Abort the run
 * If the input image is not isotropic 
   + Show a warning dialog with the degree of anisotropy
   + Continue if user clicks OK
-* If the calibration of the image cannot be determined*
-  + Show a warning dialog (before Results table)
 * If `PlatformService` fails to open the help page
   + Show an error dialog
-
-*Calibration is unknown if spatial axes have different units or are not linear. No calibration is a valid calibration (none of the axes have units).
+* If user has selected "Crop to ROIs", but there is no ROI manager, or it doesn' have any valid ROIs
+  + Show an error dialog
+  + Abort the run
 
 ###### Output images
 * Creates output images that show the local thickness map of the input image
@@ -72,9 +72,9 @@ The original developer has withdrawn from maintaining the plugin.
 
 ***
 ##### Future
-* Add possibility to limit the thickness map to ROI manager
 * Usage reporting
 * User documentation
+* Enable _Crop to ROIs_ option only if there's a manager with ROIs present
 
 ##### Notes
 * The underlying plugin was modified so that BoneJ2 could use it through a wrapper. The pull request has been submitted, and the code published in the ImageJ Maven repository.
