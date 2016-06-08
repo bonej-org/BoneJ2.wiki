@@ -51,6 +51,8 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 * If the image couldn't be skeletonised (`Graph[]` == null)
   + show an error dialog 
   + abort the run
+* If the skeleton contains triple points with circular edges
+  + show a warning dialog
 * If _PlatformService_ cannot open the help page
   + show an error dialog 
   + log an error message
@@ -58,16 +60,15 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 ###### Results table
 * Show all three angles of each triple point in each skeleton 
 * Column headers "Skeleton #", "Triple point #", "α (rad)", "β (rad)", "γ (rad)"
-* "Skeleton #" and "Triple point #" start from 1
 
 ###### Differences from BoneJ1
 * Settings persist
 * Angle results change because
   + Non triple point vertices aren't included (no `null` results)
-  + Filter's triple points with circular edges (start point == end point)
-  + Shows `NaN` angles as `ERR` in the results table
+  + Shows `NaN` angles as `N/A` in the results table
   + Bug fix in angle trigonometry
-  + Bug fix with very short edges 
+  + Bug fix with very short edges (no slabs) 
+  + "Skeleton #" and "Triple point #" start from 1
 * Doesn't expect a skeletonised image any more. Any 8-bit binary will do
   + Shows an info dialog if input image was skeletonised
   + Shows an error if the image contained no skeletons
