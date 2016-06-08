@@ -47,6 +47,7 @@
 
 #### org.bonej.pom-bonej2
 ##### 0.2.0
+* Update to org.bonej.ops 0.2.0
 * Update to org.bonej.utilities 0.2.0
 * Update to org.bonej.wrapperPlugins 0.2.0
 
@@ -56,12 +57,19 @@
 * Update to org.bonej.wrapperPlugins 0.1.0
 
 #### org.bonej.ops
+##### 0.2.0
+* Added method to `TriplePointAngles` to check for circular edges
+* Removed centroid rounding from `TriplePointAngles`
 ##### 0.1.0
-* Adds TriplePointAngles op
+* Adds `CentroidLinAlg3d op 
+* Adds `TriplePointAngles` op
 
 #### org.bonej.utilities
 ##### 0.2.0
-* Methods for inspecting image calibration info
+* Adds methods for inspecting image axes and elements
+* Adds methods for inspecting `ImagePlus` images
+* Adds `ResultsInserter` class for showing result data
+* Adds `RoiManagerUtil` class for cropping `ImagePlus` based on ROIs
 
 ##### 0.1.0
 * Utilities for the first wrapper plugins 
@@ -69,6 +77,9 @@
 #### org.bonej.wrapperPlugins
 ##### 0.2.0
 * Adds ThicknessWrapper
+* Fixed issues with hyperstacks
+* Added LUT inversion to `SkeletoniseWrapper`
+* Fixed issues with circular edges in `TriplePointAnglesWrapper`
 
 ##### 0.1.0
 * Adds AnalyseSkeletonWrapper
