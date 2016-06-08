@@ -60,6 +60,7 @@
 ##### 0.2.0
 * Added method to `TriplePointAngles` to check for circular edges
 * Removed centroid rounding from `TriplePointAngles`
+
 ##### 0.1.0
 * Adds `CentroidLinAlg3d op 
 * Adds `TriplePointAngles` op
