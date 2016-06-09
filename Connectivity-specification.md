@@ -44,6 +44,7 @@ The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split int
 ####Future
 * Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
 * Show a warning if there is more than one object in the image (Purify has not been run). Count objects with 3D object counter?
-* What to do about non-spatial dimensions?
-* What to do about images with more than 3 spatial dimensions?
+* 3D images with time and/or channels dimensions are relatively straight forward. How to process extra dimensions?
+* Block images with non-linear axes
+* Create a namespace for Connectivity Ops?
 
