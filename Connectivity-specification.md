@@ -14,7 +14,7 @@ The _Euler characteristic (χ)_ and the edge correction for it will be calculate
 ####Euler correction Op
 * A unary function `Op` (`ImgPlus<BitType>` -> `Double`)
 * Calculates the correction c for Δχ = χ + c. Δχ gives the sample's contribution to the Euler characteristic of the whole object it was connected to.
-* Based on Odgaard & Gundersen's [publication](http://dx.doi.org/10.1016/8756-3282(93)90245-6)
+* Based on [Odgaard & Gundersen's](http://dx.doi.org/10.1016/8756-3282(93)90245-6) publication
 * Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions because the algorithm is only defined for 3D.
 
 ####Connectivity wrapper
