@@ -35,6 +35,7 @@ The _Euler characteristic (χ)_ and the edge correction for it will be calculate
 * If the calibration of the image cannot be determined*
   - Show a warning dialog (before Results table)
 * If connectivity is negative
+  - Show an info dialog (you shouldn't get negative numbers with bone samples unless there's more than 1 particle)
 
 *Calibration is unknown if spatial axes have different units or are not linear. No calibration is a valid calibration (none of the axes have units).
 
