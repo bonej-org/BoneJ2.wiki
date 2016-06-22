@@ -1,24 +1,25 @@
 This is the technical specification for the Connectivity plugin, and its wrapper plugin in BoneJ2.
 
-The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split into two independent `Ops`. It's reasonable to assume that someone could write a different algorithm for calculating the Euler characteristic. Separating the calculations in Connectivity makes it possible the change the algorithms for the individual parts. The _connectivity_ and _connectivity density_ steps are simple enough that they do not warrant their own 'Ops'. The wrapper plugin will calculate them after calling the two Ops.
+The _Euler characteristic (χ)_ and the edge correction for it will be calculated in to independent `Ops`. It's reasonable to assume that someone could write a different algorithms for them. Separating the calculations in Connectivity makes it possible the change the algorithms for the individual parts. The _connectivity_ and _connectivity density_ steps are simple enough that they do not warrant their own 'Ops'. The wrapper plugin will calculate them after calling the two Ops.
 
 * [BoneJ1 documentation](http://bonej.org/connectivity)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/Connectivity.java)
 
 ####Euler characteristic (χ) Op
-* A unary function `Op` (`ImgPlus<BitType>` -> `Integer`) 
-* Implements the lookup table algorithm from BoneJ1
-* Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions (`conforms()` from `Contingent` returns false)
+* A unary function `Op` (`ImgPlus<BitType>` -> `Integer`)
+* Calculates χ of the binary image. χ describes a topological space's shape or structure. 
+* Implements the same triangulation algorithm by [Toriwaki & Yonekura](http://www.scipress.org/journals/forma/abstract/1703/17030183.html) as in BoneJ1
+* Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions because the algorithm is only defined for 3D.
 
-####Delta Euler (Δχ) Op
-* A binary function `Op` (`ImgPlus<BitType>`, `Integer` -> `Integer`)
-* The second input is the output from the Euler characteristic Op
-* Calculates the bone sample's contribution to the Euler characteristic of the bone it was connected to
-* Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions (`conforms()` from `Contingent` returns false)
+####Euler correction Op
+* A unary function `Op` (`ImgPlus<BitType>` -> `Double`)
+* Calculates the correction c for Δχ = χ + c. Δχ gives the sample's contribution to the Euler characteristic of the whole object it was connected to.
+* Based on Odgaard & Gundersen's [publication](http://dx.doi.org/10.1016/8756-3282(93)90245-6)
+* Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions because the algorithm is only defined for 3D.
 
 ####Connectivity wrapper
 * Menu path: _Plugins>BoneJ>Connectivity_
-* Runs Euler characteristic and Delta Euler Ops, calculates connectivity and connectivity density, and displays the results in the default results table.
+* Runs Euler characteristic and correction Ops, calculates connectivity and connectivity density, and displays the results in the default results table.
 * No setup dialog
 
 ######Messages
@@ -33,18 +34,18 @@ The _Euler characteristic_ (χ) and _delta euler_ (Δχ) steps will be split int
   - Abort the run
 * If the calibration of the image cannot be determined*
   - Show a warning dialog (before Results table)
+* If connectivity is negative
 
 *Calibration is unknown if spatial axes have different units or are not linear. No calibration is a valid calibration (none of the axes have units).
 
 ######Results table
-* Column headers: _Euler char. (χ)_, _Contribution (Δχ)_, _Connectivity_, _Conn. density_  
+* Column headers: _Euler char. (χ)_, _Corrected Euler (Δχ)_, _Connectivity_, _Conn. density_  
 * Must show the unit of the connectivity density (mm^3) in the results table. If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit).
 
 ***
 ####Future
 * Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
-* Show a warning if there is more than one object in the image (Purify has not been run). Count objects with 3D object counter?
 * How to handle hyperstacks? Show results for each channel / frame separately?
 * Block images with non-linear axes
-* Create a namespace for Connectivity Ops?
-
+* Create a namespace for the Euler Ops?
+* Calculate Δχ by implementing χ for 2D faces, 1D edges and 0D vertices as [here](http://uk.mathworks.com/matlabcentral/fileexchange/33690-geometric-measures-in-2d-3d-images/content/imMinkowski/imEuler3d.m)?
