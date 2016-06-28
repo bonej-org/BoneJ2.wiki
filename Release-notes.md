@@ -1,6 +1,10 @@
 ### Legacy
 
 #### boneJ-legacy
+##### 3.0.0
+* Update to boneJ-legacy-plugins 2.0.0
+* Update to boneJ-legacy-util x.x.x
+
 ##### 2.0.0
 * Update to boneJ-legacy-plugins 1.1.0
 * Update to boneJ-legacy-util 2.0.0
@@ -11,6 +15,12 @@
 * Update to boneJ-legacy-util 1.0.0
 
 #### boneJ-legacy-plugins
+##### 2.0.0
+* `Connectivity` deprecated and removed from plugins.config
+* `AnalyzeSkeleton` deleted
+* `Skeletonise` deleted
+* `SkeletonAngles` deleted
+
 ##### 1.1.0
 * `LocalThickness` deprecated
 * `LocalThickness` removed from plugins.config
@@ -35,6 +45,9 @@
 * Packages restructured
 
 #### bonej-legacy-util
+##### x.x.x
+* Deprecate various unused classes and methods
+
 ##### 2.0.0
 * Move `TestDataMaker` to package `org.bonej.util`
 * Fix `TestDataMaker.binaryNoise` for repeatable tests
@@ -50,6 +63,7 @@
 * Update to org.bonej.ops 0.2.0
 * Update to org.bonej.utilities 0.2.0
 * Update to org.bonej.wrapperPlugins 0.2.0
+* Adds org.bonej.testImgs 0.1.0
 
 ##### 0.1.0
 * Update to org.bonej.ops 0.1.0
@@ -58,12 +72,18 @@
 
 #### org.bonej.ops
 ##### 0.2.0
-* Added method to `TriplePointAngles` to check for circular edges
-* Removed centroid rounding from `TriplePointAngles`
+* Adds method to `TriplePointAngles` to check for circular edges
+* Removes centroid rounding from `TriplePointAngles`
+* Adds EulerCharacteristicOp
+* Adds EulerContributionOp
 
 ##### 0.1.0
 * Adds `CentroidLinAlg3d op 
 * Adds `TriplePointAngles` op
+
+#### org.bonej.testImgs
+##### 0.1.0
+* Adds `Cuboid`, `HollowCuboid` and `WireFrameCuboid`
 
 #### org.bonej.utilities
 ##### 0.2.0
@@ -77,10 +97,12 @@
 
 #### org.bonej.wrapperPlugins
 ##### 0.2.0
-* Adds ThicknessWrapper
+* Adds `ThicknessWrapper`
 * Fixed issues with hyperstacks
 * Added LUT inversion to `SkeletoniseWrapper`
 * Fixed issues with circular edges in `TriplePointAnglesWrapper`
+* Adds `ConnectivityWrapper`
+* Adds `WrapperUtils` utility class for other wrappers
 
 ##### 0.1.0
 * Adds AnalyseSkeletonWrapper
