@@ -1,4 +1,4 @@
-This is the technical specification for the voxel based volume fraction plugin, and its wrapper plugin in BoneJ2. It was split from the _Volume fraction_ plugin in BoneJ1. The split was made because the voxel based version could be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter. The voxel and surface based methods are now conceptually quite different, and it would be confusing to have them under the same menu entry.
+This is the technical specification for the pixel/voxel based element fraction plugin, and its wrapper plugin in BoneJ2. It was split from the _Volume fraction_ plugin in BoneJ1. The split was made because the voxel based version could be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter. The voxel and surface based methods are now conceptually quite different, and it would be confusing to have them under the same menu entry.
 
 The voxel based volume algorithm was generalised into an Op called `ThresholdElementFraction`. Instead of voxels in a three dimensional image it can operate on any collection of elements, as long as they are comparable.
 
@@ -6,17 +6,16 @@ The voxel based volume algorithm was generalised into an Op called `ThresholdEle
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
 
 #### ThresholdElementFraction Op
-The 'ThresholdElementFraction' Op counts the number of foreground elements (value between thresholds) and all elements. Then it calculates the fraction of (foregroundElements / totalElements).
+The 'ThresholdElementFraction' Op counts the number of elements between the thresholds and the total number of elements. Then it calculates the fraction (foregroundElements / totalElements).
 
-* A binary function `Op` (`IterableInterval\<T\>`, `Settings\<S\>` -\> `Results`)
+* A binary function `Op` (`IterableInterval<T>`, `Settings<S>` -> `Results`)
 * `S` and `T` are generic types where `T extends Comparable<S>`
 * `Settings` and `Results` are inner helper classes of the `ThresholdElementFraction`
 * `Settings` contains: `S minThreshold` and `S maxThreshold`
 * `Results` contains: `long thresholdedElements`, `long totalElements` and `double elementRatio`
 
-#### Volume fraction voxel wrapper
-* Menu path: _Plugins>BoneJ>Volume Fraction>Voxel_
-* Use a stripped version of the input image, which contains only its spatial dimensions (the Op could handle these as well, but conceptually things would get weird: what does "volume" mean in time or colour dimensions..?)
+#### ThresholdElementFractionWrapper
+* Menu path: _Plugins>BoneJ>Fraction>Area/Volume fraction_
 
 ###### Setup dialog
 * Options: 
@@ -51,3 +50,4 @@ The 'ThresholdElementFraction' Op counts the number of foreground elements (valu
 * Enable support for all greyscale images (find out if there was a reason the limit to 8- and 16-bit images in BoneJ1)
 * Change widgets based on the type of values in the input image, i.e. decimal numbers if we have a floating point image, and integers if we have an 8-bit image
 * _Help_-button that opens the help page at bonej.org (write the page for the modern version)
+* Op can handle any dimensionality, but how to explain the results to the user with weird dimensions?
