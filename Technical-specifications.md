@@ -45,11 +45,11 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 
 [**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/ThicknessWrapper)
 
+[**Threshold element fraction**](https://github.com/bonej-org/BoneJ2/wiki/Threshold-element-fraction) 
+
 [**TriplePointAngles**](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles)
 
 [**Volume fraction surface**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-surface)
-
-[**Volume fraction voxel**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-voxel) 
 
 ### Utilities
 [**ResultsInserter**](https://github.com/bonej-org/BoneJ2/wiki/ResultsInserter)
