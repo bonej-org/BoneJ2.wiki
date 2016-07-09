@@ -41,10 +41,11 @@ The 'ThresholdElementFraction' Op counts the number of elements between the thre
 #### Future developments
 * Add possibility to limit calculations with the ROI Manager (normal ROIs and irregular ROIs with masks)
 * Solve issues with determining thresholds from the input image
-* Add setup dialog for thresholds
-  - How to do fancy, interactive GUI?
-* Enable support for all greyscale images (find out if there was a reason the limit to 8- and 16-bit images in BoneJ1)
-  - How to check that an image is greyscale?
-* Change widgets based on the type of values in the input image, i.e. decimal numbers if we have a floating point image, and integers if we have an 8-bit image
+* Thresholds
+  - Do fancy GUI, or limit wrapper to binary images, and prerequire thresholding?
+  - Setup dialog for threshold values (values depend on image type)
+  - Enable support for all greyscale images? How to check if an image is greyscale?
+  - Change widgets based on image type, i.e. decimal numbers if we have a floating point image
 * _Help_-button that opens the help page at bonej.org (write the page for the modern version)
+  - If no dialog, where to put _Help_-button?
 * Op can handle any dimensionality, but how to explain the results to the user with weird dimensions?
