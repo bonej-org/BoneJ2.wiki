@@ -1,20 +1,20 @@
-This is the technical specification for the pixel/voxel based element fraction plugin, and its wrapper plugin in BoneJ2. It was split from the _Volume fraction_ plugin in BoneJ1. The split was made because the voxel based version could be generalised to work with any dimensionality whereas the surface based version only works with images with three spatial dimensions. Furthermore most of the settings in the setup dialog are only applicable to the latter. The voxel and surface based methods are now conceptually quite different, and it would be confusing to have them under the same menu entry.
+This is the technical specification for the BoneJ2 version of the voxel based volume fraction plugin. In BoneJ2 the _Volume Fraction_ tool was split in two tools: voxel and surface mesh based. The split was made because the voxel based version could be generalised to work with any dimensionality whereas the surface based version only works with 3D images. Furthermore most of the settings in the setup dialog are only applicable to the latter. The voxel and surface based methods are now conceptually quite different, and it would be confusing to have them under the same menu entry.
 
-The voxel based volume algorithm was generalised into an Op called `ThresholdElementFraction`. Instead of voxels in a three dimensional image it can operate on any collection of elements, as long as they are comparable.
+The voxel based volume algorithm was generalised into an Op called `ElementFraction`. Instead of voxels in a three dimensional image it can operate on any collection of elements, as long as they impelement `Comparable` with each other.
 
 * [BoneJ1 documentation](http://bonej.org/volumefraction)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
 
-#### ThresholdElementFraction Op
-The 'ThresholdElementFraction' Op counts the number of elements between the thresholds and the total number of elements. Then it calculates the fraction (foregroundElements / totalElements).
+#### ElementFraction Op
+The `ElementFraction` Op counts the number of elements between the thresholds and the total number of elements. Then it calculates the fraction (foregroundElements / totalElements).
 
 * A binary function `Op` (`IterableInterval<T>`, `Settings<S>` -> `Results`)
 * `S` and `T` are generic types where `T extends Comparable<S>`
-* `Settings` and `Results` are inner helper classes of the `ThresholdElementFraction`
+* `Settings` and `Results` are inner helper classes of the `ElementFraction`
 * `Settings` contains: `S minThreshold` and `S maxThreshold`
 * `Results` contains: `long thresholdElements`, `long elements` and `double ratio`
 
-#### ThresholdElementFractionWrapper
+#### ElementFractionWrapper
 * Menu path: _Plugins>BoneJ>Fraction>Area/Volume fraction_
 
 ###### Messages
@@ -36,6 +36,9 @@ The 'ThresholdElementFraction' Op counts the number of elements between the thre
 * The superscript of the units must be the same as the spatial dimensionality of the input image, i.e. mm^2 if processing a 2D image
 * If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit)
 
+###### Differences from BoneJ1
+* Can also handle 2D images
+* Accepts only binary images
 
 ***
 #### Future developments
