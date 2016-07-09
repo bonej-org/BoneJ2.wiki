@@ -22,13 +22,8 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 [**ElementFraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction) 
 
 **Erode/Dilate**
-* Submenu _Plugins > Process_
-* Dropped from BoneJ, and used from [VIB_](http://imagej.net/3D_Binary_Filters) via Maven
-* Menu paths change from _Erode 3D_ and _Dilate 3D_ to _Erode (3D)_ and _Dilate (3D)_
-* No _Help_-buttons until a pull request is made into the [VIB_ repository](https://github.com/fiji/VIB)
-* Help page moved to [ImageJ wiki](http://imagej.net/3D_Binary_Filters). This is where the old link redirects as well
-* Won't collect usage data
-* Settings persist
+* Used from [VIB_](http://imagej.net/3D_Binary_Filters) via Maven
+* Should be replaced by wrappers that call Erode/Dilate ops
 
 **Help**
 * Menu path: _Help>About Plugins>BoneJ2_
@@ -36,7 +31,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
-[**SurfaceFraction**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-surface)
+[**SurfaceFraction**](https://github.com/bonej-org/BoneJ2/wiki/Surface-fraction)
 
 **Test Images**
 * Menu path: _Plugins>BoneJ>Test Images_
