@@ -19,6 +19,8 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 
 [**Connectivity**](https://github.com/bonej-org/BoneJ2/wiki/Connectivity-specification)
 
+[**ElementFraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction) 
+
 **Erode/Dilate**
 * Submenu _Plugins > Process_
 * Dropped from BoneJ, and used from [VIB_](http://imagej.net/3D_Binary_Filters) via Maven
@@ -34,6 +36,8 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
+[**SurfaceFraction**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-surface)
+
 **Test Images**
 * Menu path: _Plugins>BoneJ>Test Images_
 * Ops recreated from the methods in the [`TestDataMaker`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java) class
@@ -45,11 +49,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 
 [**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/ThicknessWrapper)
 
-[**Element fraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction) 
-
 [**TriplePointAngles**](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles)
-
-[**Volume fraction surface**](https://github.com/bonej-org/BoneJ2/wiki/Volume-fraction-surface)
 
 ### Utilities
 [**ResultsInserter**](https://github.com/bonej-org/BoneJ2/wiki/ResultsInserter)
