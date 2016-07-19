@@ -6,18 +6,21 @@ The _Euler characteristic (χ)_ and the edge correction for it will be calculate
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/Connectivity.java)
 
 ####Euler characteristic (χ) Op
-* A unary function `Op` (`ImgPlus<BitType>` -> `Integer`)
-* Optional parameter `List<Long> hyperPosition` which specifies the position of the 3D image in the input hyperstack 
+* A unary hybrid computer/function `Op` (`ImgPlus<BitType>` -> `DoubleType`)
+* Returns `DoubleType` instead of `Double` since the latter is mutable, and can thus be chained with other ops
 * Calculates χ of the binary image. χ describes a topological space's shape or structure. 
+* The BoneJ2 version of the op calculates χ as if the image was floating in space, i.e. voxels touching the edges of the stack do not affect the result
 * Implements the same triangulation algorithm by [Toriwaki & Yonekura](http://www.scipress.org/journals/forma/abstract/1703/17030183.html) as in BoneJ1
-* Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions because the algorithm is only defined for 3D.
+* Fails Op matching if input `ImgPlus` doesn't have three dimensions because the algorithm is only defined for 3D binary images.
+* Op migrated to [`imagej-ops`](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/eulerCharacteristic/EulerCharacteristic26NFloating.java) (since version `0.31.1`)
 
 ####Euler correction Op
-* A unary function `Op` (`ImgPlus<BitType>` -> `Double`)
-* Optional parameter `List<Long> hyperPosition` which specifies the position of the 3D image in the input hyperstack
+* A unary hybrid computer/function `Op` (`ImgPlus<BitType>` -> `DoubleType`)
+* Returns `DoubleType` instead of `Double` since the latter is mutable, and can thus be chained with other ops
 * Calculates the correction c for Δχ = χ + c. Δχ gives the sample's contribution to the Euler characteristic of the whole object it was connected to.
 * Based on [Odgaard & Gundersen's](http://dx.doi.org/10.1016/8756-3282(93)90245-6) publication
-* Fails Op matching if input `ImgPlus` doesn't have at least three spatial dimensions because the algorithm is only defined for 3D.
+* Fails Op matching if input `ImgPlus` doesn't have three dimensions because the algorithm is only defined for 3D binary images.
+* Op migrated to [`imagej-ops`](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/eulerCharacteristic/EulerCorrection.java) (since version `0.31.1`)
 
 ####Connectivity wrapper
 * Menu path: _Plugins>BoneJ>Connectivity_
@@ -35,11 +38,11 @@ The _Euler characteristic (χ)_ and the edge correction for it will be calculate
   - Show an error dialog 
   - Abort the run
 * If the calibration of the image cannot be determined*
-  - Show a warning dialog (before Results table)
+  - Show a warning dialog
 * If connectivity is negative
   - Show an info dialog (you shouldn't get negative numbers with bone samples unless there's more than 1 particle)
 
-*Calibration is unknown if spatial axes have different units or are not linear. No calibration is a valid calibration (none of the axes have units).
+*Calibration is unknown if spatial axes have incompatible units or are not linear. No calibration is a valid calibration (none of the axes have units).
 
 ######Results table
 * Column headers: _Euler char. (χ)_, _Corrected Euler (Δχ)_, _Connectivity_, _Conn. density_  
@@ -54,5 +57,4 @@ The _Euler characteristic (χ)_ and the edge correction for it will be calculate
 * User documentation
 * Usage reporting
 * Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
-* Create a namespace for the Euler Ops?
 * Calculate Δχ by implementing χ for 2D faces, 1D edges and 0D vertices as [here](http://uk.mathworks.com/matlabcentral/fileexchange/33690-geometric-measures-in-2d-3d-images/content/imMinkowski/imEuler3d.m)?
