@@ -22,8 +22,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 [**ElementFraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction) 
 
 **Erode/Dilate**
-* Used from [VIB_](http://imagej.net/3D_Binary_Filters) via Maven
-* Should be replaced by wrappers that call Erode/Dilate ops
+* Use Erode/Dilate ops from vanilla ImageJ2
 
 **Help**
 * Menu path: _Help>About Plugins>BoneJ2_
