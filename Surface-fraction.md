@@ -34,19 +34,19 @@ A helper class to pass threshold values as one input
 * Menu path: _Plugins>BoneJ>Fraction>Surface fraction_
 
 ###### Messages
-* If image is not binary
-  - Show an error dialog 
-  - Abort the run
 * If no image is open
   - Show an error dialog 
   - Abort the run
-* If has less than three spatial dimensions
+* If image is not binary
+  - Show an error dialog 
+  - Abort the run
+* If image doesn't have three spatial dimensions
   - Show an error dialog 
   - Abort the run
 * If the calibration of the image cannot be determined*
   - Show a warning dialog
 
-* Must not show a warning if the image is uncalibrated (none of the axes have units). No calibration is a valid calibration.
+*Calibration is unknown if spatial axes have incompatible units or are not linear. No calibration is a valid calibration (none of the axes have units).
 
 ###### Differences from BoneJ1
 * Only supports binary images
