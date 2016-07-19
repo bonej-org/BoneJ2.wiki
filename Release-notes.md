@@ -20,6 +20,9 @@
 * `AnalyzeSkeleton` deleted
 * `Skeletonise` deleted
 * `SkeletonAngles` deleted
+* `VolumeFraction` deprecated
+* `VolumeFraction` removed from plugins.config
+
 
 ##### 1.1.0
 * `LocalThickness` deprecated
@@ -74,8 +77,9 @@
 ##### 0.2.0
 * Adds method to `TriplePointAngles` to check for circular edges
 * Removes centroid rounding from `TriplePointAngles`
-* Adds EulerCharacteristicOp
-* Adds EulerContributionOp
+* Adds `ElementFraction` op
+* Adds `SurfaceFraction` op
+* Adds `SurfaceMask` op
 
 ##### 0.1.0
 * Adds `CentroidLinAlg3d op 
@@ -103,6 +107,8 @@
 * Fixed issues with circular edges in `TriplePointAnglesWrapper`
 * Adds `ConnectivityWrapper`
 * Adds `WrapperUtils` utility class for other wrappers
+* Adds `ElementFractionWrapper`
+* Adds `SurfaceFractionWrapper`
 
 ##### 0.1.0
 * Adds AnalyseSkeletonWrapper
