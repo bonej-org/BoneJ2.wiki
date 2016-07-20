@@ -28,7 +28,7 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 * Menu path: _Help>About Plugins>BoneJ2_
 * Uses `PlatformService` to open the bundled HTML user documentation in the default browser (doesn't use Java window like in BoneJ1)
 
-[**MeasureSurface**](https://github.com/bonej-org/BoneJ2/wiki/Measure-surface)
+[**Isosurface**](https://github.com/bonej-org/BoneJ2/wiki/Isosurface)
 
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
