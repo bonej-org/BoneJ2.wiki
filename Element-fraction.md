@@ -24,6 +24,9 @@ The `ElementFraction` Op counts the number of elements between the thresholds an
 * If image is not binary
   - show an error message
   - abort the run
+* If image has less than two or more than three spatial dimensions
+  - show an error message
+  - abort the run
 * If the calibration of the image cannot be determined*
   - Show a warning dialog
 
@@ -51,6 +54,5 @@ The `ElementFraction` Op counts the number of elements between the thresholds an
   - Change widgets based on image type, i.e. decimal numbers if we have a floating point image
 * _Help_-button that opens the help page at bonej.org (write the page for the modern version)
   - If no dialog, where to put _Help_-button?
-* Op can handle any dimensionality, but how to explain the results to the user with weird dimensions?
 * Usage reporter
 * BoneJ2 user documentation
