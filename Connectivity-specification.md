@@ -42,7 +42,7 @@ The _Euler characteristic (χ)_ and the edge correction for it will be calculate
 * If connectivity is negative
   - Show an info dialog (you shouldn't get negative numbers with bone samples unless there's more than 1 particle)
 
-*Calibration is unknown if spatial axes have incompatible units or are not linear. No calibration is a valid calibration (none of the axes have units).
+*Calibration is unknown if spatial axes have incompatible units, have incompatible units, or are not linear
 
 ######Results table
 * Column headers: _Euler char. (χ)_, _Corrected Euler (Δχ)_, _Connectivity_, _Conn. density_  
