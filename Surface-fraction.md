@@ -46,7 +46,7 @@ A helper class to pass threshold values as one input
 * If the calibration of the image cannot be determined*
   - Show a warning dialog
 
-*Calibration is unknown if spatial axes have incompatible units, have incompatible units, or are not linear
+*Calibration is unknown if spatial axes have no units, have incompatible units, or are not linear
 
 ###### Differences from BoneJ1
 * Only supports binary images
