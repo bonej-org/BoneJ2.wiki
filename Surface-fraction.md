@@ -46,7 +46,7 @@ A helper class to pass threshold values as one input
 * If the calibration of the image cannot be determined*
   - Show a warning dialog
 
-*Calibration is unknown if spatial axes have incompatible units or are not linear. No calibration is a valid calibration (none of the axes have units).
+*Calibration is unknown if spatial axes have incompatible units, have incompatible units, or are not linear
 
 ###### Differences from BoneJ1
 * Only supports binary images
@@ -72,3 +72,5 @@ A helper class to pass threshold values as one input
 * _Help_-button that opens the help page at bonej.org (write the page for the modern version)
   - Where to put if there's no setup dialog?
 * What to do about extra spatial dimensions? Ignore, or process hyperslices like with channels and frames?
+* Usage reporter
+* BoneJ2 user documentation
