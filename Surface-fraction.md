@@ -40,7 +40,7 @@ A helper class to pass threshold values as one input
 * If image is not binary
   - Show an error dialog 
   - Abort the run
-* If image doesn't have three spatial dimensions
+* If the input image doesn't have exactly three spatial dimensions
   - Show an error dialog 
   - Abort the run
 * If the calibration of the image cannot be determined*
@@ -69,8 +69,7 @@ A helper class to pass threshold values as one input
   - Change widgets based on image type, i.e. decimal numbers if we have a floating point image
 * Resampling option (possibly). There's no resampling parameter in the `DefaultMarchingCubes` Op yet
   - An alternative is to use a smoothing op on the surface
-* _Help_-button that opens the help page at bonej.org (write the page for the modern version)
+* _Help_-button
   - Where to put if there's no setup dialog?
-* What to do about extra spatial dimensions? Ignore, or process hyperslices like with channels and frames?
 * Usage reporter
 * BoneJ2 user documentation
