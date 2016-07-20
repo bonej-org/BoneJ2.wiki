@@ -27,7 +27,7 @@ The `ElementFraction` Op counts the number of elements between the thresholds an
 * If the calibration of the image cannot be determined*
   - Show a warning dialog
 
-*Calibration is unknown if spatial axes have incompatible units or are not linear. No calibration is a valid calibration (none of the axes have units).
+*Calibration is unknown if spatial axes have incompatible units, have incompatible units, or are not linear
 
 ###### Results
 * The results of the Op shall be displayed as "Bone volume", "Total volume" (`elements`) and "Volume ratio" (`ratio`). These will be "area" if the image is 2D.
@@ -52,3 +52,5 @@ The `ElementFraction` Op counts the number of elements between the thresholds an
 * _Help_-button that opens the help page at bonej.org (write the page for the modern version)
   - If no dialog, where to put _Help_-button?
 * Op can handle any dimensionality, but how to explain the results to the user with weird dimensions?
+* Usage reporter
+* BoneJ2 user documentation
