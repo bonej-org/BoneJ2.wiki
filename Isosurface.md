@@ -12,7 +12,7 @@ This is the technical specification for the BoneJ2 version of the `IsoSurface` p
 * If there's no image open
   - Show an error dialog 
   - Abort the run
-* If the input image has less than three spatial dimensions
+* If the input image doesn't have exactly three spatial dimensions
   - Show an error dialog 
   - Abort the run
 * If the input image is not binary colour
@@ -31,6 +31,7 @@ This is the technical specification for the BoneJ2 version of the `IsoSurface` p
 ######Differences from BoneJ1
 * Supports hyper stacks, i.e. 3D images with channels and/or time frames
 * Results differ because of different implementations of the algorithms used
+* Supports only binary images
 
 ***
 ####Future
@@ -42,5 +43,5 @@ This is the technical specification for the BoneJ2 version of the `IsoSurface` p
 * Save STL file
 * Marching cubes resampling / Surface smoothing option
 * Where to put _Help_ if there's no setup dialog
-* How to show area in calibration units? Especially if axes have different calibrations?
+* Doesn't show correct results if axes calibrations differ
   - Create an Op that calculates the area of a DefaultMesh by calculating the calibrated areas of all their triangular facets. Apply formula 1/2|u x v| where (x,y,z) components of u,v have been multiplied by corresponding axes calibrations?
