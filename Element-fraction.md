@@ -27,7 +27,7 @@ The `ElementFraction` Op counts the number of elements between the thresholds an
 * If the calibration of the image cannot be determined*
   - Show a warning dialog
 
-*Calibration is unknown if spatial axes have incompatible units, have incompatible units, or are not linear
+*Calibration is unknown if spatial axes have no units, have incompatible units, or are not linear
 
 ###### Results
 * The results of the Op shall be displayed as "Bone volume", "Total volume" (`elements`) and "Volume ratio" (`ratio`). These will be "area" if the image is 2D.
