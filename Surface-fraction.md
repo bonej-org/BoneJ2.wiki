@@ -73,3 +73,4 @@ A helper class to pass threshold values as one input
   - Where to put if there's no setup dialog?
 * Usage reporter
 * BoneJ2 user documentation
+* Drop SurfaceFraction op and SurfaceMask ops, and Thresholds class. Use existing thresholding code from `imagej-ops`
