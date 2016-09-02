@@ -56,3 +56,4 @@ The `ElementFraction` Op counts the number of elements between the thresholds an
   - If no dialog, where to put _Help_-button?
 * Usage reporter
 * BoneJ2 user documentation
+* Drop ElementFraction op and use existing thresholding code from `imagej-ops`
