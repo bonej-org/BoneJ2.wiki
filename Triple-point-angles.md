@@ -80,3 +80,4 @@ how long the edges are? Would it be better to have a relative option, i.e. "meas
 * Edge point dialog option disabled, if measurement mode is not _nth edge point_
 * Write user documentation
 * Add usage reporting
+* Generalise to Nth point angles (an option to choose, single, tuple, triple... all valences)
