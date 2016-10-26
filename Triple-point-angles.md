@@ -1,6 +1,8 @@
 This page documents the technical specifications for the `TriplePointAnglesWrapper` plugin and `TriplePointAngles`  Op. 
 
-The `TriplePointAngles` Op takes in graphs formed by `AnalyzeSkeleton_`from an image containing skeletons. It calculates the angles that form between the edges at triple points. A triple point in a graph is a vertex (node) where three edges meet (`Vertex.getBranches() == 3`). 
+First the wrapper skeletonises the input image by calling the [Skeletonize3D](http://imagej.net/Skeletonize3D) plugin. Then it feeds the result to [AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton), which creates an array of graphs from the skeletons in the image. Each graph describes one skeleton. They consist of edges and vertices (nodes). Each edge describes a branch in the skeleton and vertices the branching and end points. A vertex is made of _n_ points. It also lists the edges connected to it.
+
+The `TriplePointAngles` Op takes in the array graphs formed by `AnalyzeSkeleton_` (`getGraphs()` method). It calculates the angles that form between the edges at triple points. A triple point in a graph is a vertex (node) where three edges meet (`Vertex.getBranches() == 3`). 
 
 The angles can be measured from the opposite vertices of the edges at the triple point, or from the nth section of the edges. The measurement point can be moved, because if the edges are highly curved, measuring from the opposite vertices may give misleading results.
 
