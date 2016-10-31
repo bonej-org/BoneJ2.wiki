@@ -4,19 +4,18 @@ First the wrapper skeletonises the input image by calling the [Skeletonize3D](ht
 
 <img src="https://github.com/bonej-org/BoneJ2Wiki/blob/master/tpa2.png" width="400"/>
 
-A vertex is made of _n_ points. That is, the `Vertex` class has an `ArrayList<Point>` member. The `Point` class is 3D and also a part of the `AnalyzeSkeleton_` package. A vertex also lists the edges connected to it.
+A vertex is made of _n_ points. That is, the `Vertex` class has an `ArrayList<Point>` member. Each `Point` corresponds to a foreground voxel in the skeletonised image. The `Point` class is 3D and also a part of the `AnalyzeSkeleton_` package. In addition,  a `Vertex` lists the edges or branches connected to it. For example, a triple point `Vertex` has three branches.  
 
-The `Edge` class contains two vertices: it's starting and end point. Between these points it has segments that are called _"slabs"_. This is to emphasise that these segments have neighbours - they are not the end points of skeleton branches. The slabs of an `Edge` is an `ArrayList<Point>`. Please note that a very short `Edge` may not have any slabs, i.e. the `ArrayList` may be `null`. Such an `Edge` has only the end points. Another special case is a circular `Edge` where the start and end point is the same `Vertex`.
+The `Edge` class contains two vertices: it's starting and end point. Between these points it has segments that are called _"slabs"_. They are voxels that have exactly two neighbours in their 27-neighbourhood. The slabs of an `Edge` are stored in an `ArrayList<Point>`. Please note that a very short `Edge` may not have any slabs, i.e. the `ArrayList` may be `null`. Such an `Edge` has only the end points. Another special case is a circular `Edge` where the start and end point is the same `Vertex`.
 
-Once `AnalyzeSkeleton_`
-The `TriplePointAngles` Op takes in the array graphs formed by . This array can be accessed by the  It calculates the angles that form between the edges at triple points. A triple point in a graph is a vertex (node) where three edges meet (`Vertex.getBranches() == 3`). 
+Once `AnalyzeSkeleton_` has formed the graphs, the wrapper passes them to the `TriplePointAngles` op. It selects every triple point `Vertex` from every skeleton, and calculates the angles between their branches. Triple point vertices can be selected with the conditional `Vertex.getBranches() == 3`. The angles are measured at the meeting point of the branches, i.e. the triple point vertex. The problem here is that a `Vertex` consists of multiple points - which one should be used? We use an approach where we calculate the centroid of the points, i.e. their geometrical centre point. Unfortunately this may lead to small measurement errors, since the centroid can have non-integer co-ordinates. Actual `Point` objects (voxels) always have integer coordinates, because they are on the "voxel grid". 
 
-The angles can be measured from the opposite vertices of the edges at the triple point, or from the nth section of the edges. The measurement point can be moved, because if the edges are highly curved, measuring from the opposite vertices may give misleading results.
-
-The `Vertex` objects used in this Op consists of three points. When measuring triple point angles, we use the centroids of vertices, i.e. the geometrical centre of these three points. Often the centroids don't align with the edges, which leads to errors when measuring from the nth edge point. This implementation - unlike BoneJ1 - aligns the centroids with the edges (by rounding each coordinate), which eliminates these errors. 
+The `TriplePointAngles` op supports two different methods of measuring the angles: "opposite vertex" or "nth edge point". The former measures the angle between the centroids of the end vertices of edges at the centroid of the start vertex. The latter measures the angle between the _nth_ slabs of edges. It may give more accurate results if the edges are highly curved. If an edge has less than _n_ slabs, the last one is used. In the case it has none, the end vertex is used.
 
 * [BoneJ1 source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/bonej/SkeletonAngles.java)
 * [BoneJ1 documentation](http://bonej.org/triplepointangles)
+
+***
 
 #### TriplePointAngles Op
 * A binary function Op (`Graph[]`, `Integer` -\> `List<List<TriplePoint>>`)
@@ -33,6 +32,9 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
 * Menu path: _Plugins>BoneJ>Triple point angles_
 * Duplicates the input image so that Skeletonize3D doesn't overwrite it
 * Runs the duplicate through the [Skeletonize3D](http://imagej.net/Skeletonize3D) and [AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton) plugins, and feeds the result to the Op
+
+###### Dependencies
+* The `sc.fiji.AnalyzeSkeleton_` and `sc.fiji.Skeletonize3D_` packages
 
 ###### Setup dialog
 * Options
@@ -83,10 +85,11 @@ The `Vertex` objects used in this Op consists of three points. When measuring tr
   + Shows an error if the image contained no skeletons
 
 ***
+
 #### Future
 * Do we want to show the nth point option as an absolute int (measure 97th point), because we don't know 
 how long the edges are? Would it be better to have a relative option, i.e. "measure from 10% along the length of the edge"?
 * Edge point dialog option disabled, if measurement mode is not _nth edge point_
 * Write user documentation
 * Add usage reporting
-* Generalise to Nth point angles (an option to choose, single, tuple, triple... all valences)
+* Generalise to Nth point angles (an option to choose double, triple, quadruple... n points). If a `Vertex` has _n_ angles then the number of calculations needed for determining the angles is [_n(n-1)/2_](http://mathworld.wolfram.com/CompleteGraph.html)
