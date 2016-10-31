@@ -4,7 +4,7 @@ First the wrapper skeletonises the input image by calling the [Skeletonize3D](ht
 
 <img src="https://github.com/bonej-org/BoneJ2Wiki/blob/master/tpa2.png" width="400"/>
 
-A vertex is made of _n_ points. That is, the `Vertex` class has an `ArrayList<Point>` member. Each `Point` corresponds to a foreground voxel in the skeletonised image. The `Point` class is 3D and also a part of the `AnalyzeSkeleton_` package. In addition,  a `Vertex` lists the edges or branches connected to it. For example, a triple point `Vertex` has three branches.  
+A vertex is made of _n_ points. That is, the `Vertex` class has an `ArrayList<Point>` member. Each 3D `Point` corresponds to a foreground voxel in the skeletonised image. In addition,  a `Vertex` lists the edges or branches connected to it. For example, a triple point `Vertex` has three branches.  
 
 The `Edge` class contains two vertices: it's starting and end point. Between these points it has segments that are called _"slabs"_. They are voxels that have exactly two neighbours in their 27-neighbourhood. The slabs of an `Edge` are stored in an `ArrayList<Point>`. Please note that a very short `Edge` may not have any slabs, i.e. the `ArrayList` may be `null`. Such an `Edge` has only the end points. Another special case is a circular `Edge` where the start and end point is the same `Vertex`.
 
