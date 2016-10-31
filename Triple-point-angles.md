@@ -2,13 +2,14 @@ This page documents the technical specifications for the `TriplePointAnglesWrapp
 
 First the wrapper skeletonises the input image by calling the [Skeletonize3D](http://imagej.net/Skeletonize3D) plugin. Then it feeds the result to [AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton), which creates an array of graphs from the skeletons in the image. Each graph describes one skeleton. They consist of edges and vertices (or nodes). Each edge describes a branch in the skeleton and vertices the branching and end points. 
 
-<img src="https://github.com/bonej-org/BoneJ2Wiki/blob/master/tpa.png" width="400"/>
+<img src="https://github.com/bonej-org/BoneJ2Wiki/blob/master/tpa2.png" width="400"/>
 
-A vertex is made of _n_ points. That is, the `Vertex` class has an `ArrayList<Point>` member. The `Point` class is 3D and also a part of the `Skeletonize3D_` package. A vertex also lists the edges connected to it.
+A vertex is made of _n_ points. That is, the `Vertex` class has an `ArrayList<Point>` member. The `Point` class is 3D and also a part of the `AnalyzeSkeleton_` package. A vertex also lists the edges connected to it.
 
 The `Edge` class contains two vertices: it's starting and end point. Between these points it has segments that are called _"slabs"_. This is to emphasise that these segments have neighbours - they are not the end points of skeleton branches. The slabs of an `Edge` is an `ArrayList<Point>`. Please note that a very short `Edge` may not have any slabs, i.e. the `ArrayList` may be `null`. Such an `Edge` has only the end points. Another special case is a circular `Edge` where the start and end point is the same `Vertex`.
 
-The `TriplePointAngles` Op takes in the array graphs formed by `AnalyzeSkeleton_`. This array can be accessed by the  It calculates the angles that form between the edges at triple points. A triple point in a graph is a vertex (node) where three edges meet (`Vertex.getBranches() == 3`). 
+Once `AnalyzeSkeleton_`
+The `TriplePointAngles` Op takes in the array graphs formed by . This array can be accessed by the  It calculates the angles that form between the edges at triple points. A triple point in a graph is a vertex (node) where three edges meet (`Vertex.getBranches() == 3`). 
 
 The angles can be measured from the opposite vertices of the edges at the triple point, or from the nth section of the edges. The measurement point can be moved, because if the edges are highly curved, measuring from the opposite vertices may give misleading results.
 
