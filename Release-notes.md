@@ -16,12 +16,12 @@
 
 #### boneJ-legacy-plugins
 ##### 2.0.0
+* `MeasureSurface` deprecated and removed from plugins.config
 * `Connectivity` deprecated and removed from plugins.config
 * `AnalyzeSkeleton` deleted
 * `Skeletonise` deleted
 * `SkeletonAngles` deleted
-* `VolumeFraction` deprecated
-* `VolumeFraction` removed from plugins.config
+* `VolumeFraction` deprecated and removed from plugins.config
 
 
 ##### 1.1.0
@@ -109,6 +109,7 @@
 * Adds `WrapperUtils` utility class for other wrappers
 * Adds `ElementFractionWrapper`
 * Adds `SurfaceFractionWrapper`
+* Adds `IsosurfaceWrapper`
 
 ##### 0.1.0
 * Adds AnalyseSkeletonWrapper
