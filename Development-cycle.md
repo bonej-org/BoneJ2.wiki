@@ -12,9 +12,9 @@ Repeat for each plugin:
 4. Create a new branch in the repository for the plugin
 5. Implement code and write unit and regression tests
   - In principle as much testing should be automated as possible. Regression tests are larger automated unit tests that may be too heavy to be run every time. They can be used to check that a (whole) plugin functions correctly, and produces correct results.
-  - This phase is not complete until `mvn install` passes
+  - This phase is not complete until `mvn package` passes
 6. Perform integration tests (PINT)
-  - The tests shall be performed in an actual ImageJ environment. That is, plugins are added as packaged _jar_-files in the local ImageJ installation. 
+  - The tests shall be performed in an actual ImageJ environment. That is, plugins are added as packaged _jar_-files in the local ImageJ installation. This is easiest to do with `mvn install`.
 7. Hide the corresponding BoneJ1 plugin if the new plugin is ready to supersede
   - ImageJ1 plugins can be hid by changing `plugins.config`
 8. Delete code marked `@Deprecated` in the previous cycle
@@ -30,6 +30,7 @@ Repeat for each plugin:
 The ops often get developed together with the wrapper, because it's easier to design the API and test functionality that way. After the ops mature they can be added to `imagej-ops` via pull requests. This two stage coding method may sometimes create a bit of additional work. Once the pull requests get accepted the ops can be removed from `bonej-ops`. BoneJ can start using them straight away by declaring a dependency on the SNAPSHOT version of `imagej-ops`. However, new versions of the affected BoneJ artefacts cannot be released until this dependency can be removed. Thus you have to wait for a new release of `imagej-ops`. If you are developing features that are not directly connected to the wrappers, say a support for file format to `scifio`, you can develop the component straight away without adding the code to BoneJ. 
 
 The cycle for adding functionality from BoneJ to other components
+
 1. [Fork](http://imagej.net/How_to_contribute_to_an_existing_plugin_or_library) the desired component and create a topic branch
 2. Implement and unit test (or move already implemented functionality)
 3. Check that `mvn package` succeeds
