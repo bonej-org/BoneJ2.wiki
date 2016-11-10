@@ -25,8 +25,6 @@ Repeat for each plugin:
 12. Check that Jenkins build succeeds
 13. Write and publish a release notes
 
-\*_Code may become obsolete either because it's reimplemented from BoneJ1 (Legacy module) to BoneJ2, or because it's migrated from BoneJ2 to core libraries like `imagej-ops`, `scifio` or `scijava-common`_
-
 The ops often get developed together with the wrapper, because it's easier to design the API and test functionality that way. After the ops mature they can be added to `imagej-ops` via pull requests. This two stage coding method may sometimes create a bit of additional work. Once the pull requests get accepted the ops can be removed from `bonej-ops`. BoneJ can start using them straight away by declaring a dependency on the SNAPSHOT version of `imagej-ops`. However, new versions of the affected BoneJ artefacts cannot be released until this dependency can be removed. Thus you have to wait for a new release of `imagej-ops`. If you are developing features that are not directly connected to the wrappers, say a support for file format to `scifio`, you can develop the component straight away without adding the code to BoneJ. 
 
 The cycle for adding functionality from BoneJ to other components
@@ -41,6 +39,11 @@ The cycle for adding functionality from BoneJ to other components
 5. Tidy up commit history
    - The fewer and tidier commits the better. Must have descriptive messages.
 6. Create a pull request
+
+
+***
+
+\*_Code may become obsolete either because it's reimplemented from BoneJ1 (Legacy module) to BoneJ2, or because it's migrated from BoneJ2 to core libraries like `imagej-ops`, `scifio` or `scijava-common`_
 
 
 
