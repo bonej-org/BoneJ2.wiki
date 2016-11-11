@@ -2,7 +2,7 @@ This page documents the wrapper class of the [`LocalThickness`](http://imagej.ne
   1. Place it under the _Plugins>BoneJ_ menu entry
   2. Provide custom functionality
 
-The wrapper will call the LocalThickness plugin even though it still is very much in the ImageJ1 world. This will lead into some differences in the implementation of this wrapper from the others. Details below. In the ideal case we would have the time to convert the plugin into an Op (or rather each step into an individual Op).
+The wrapper will call the LocalThickness plugin even though it still is very much in the ImageJ1 world. In the ideal case we would have the time to convert the plugin into an Op (or rather each step into an individual Op).
 The original developer has withdrawn from maintaining the plugin.
   * [BoneJ1 documentation](http://bonej.org/thickness)
   * [BoneJ1 source code](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/bonej/Thickness.java)
