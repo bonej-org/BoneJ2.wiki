@@ -78,4 +78,4 @@ The original developer has withdrawn from maintaining the plugin.
 * Enable _Crop to ROIs_ option only if there's a manager with ROIs present
 
 ##### Notes
-* Submitted a pull requests[[1]](https://github.com/fiji/LocalThickness/pull/1) [[2]]https://github.com/fiji/LocalThickness/pull/2 to the LocalThickness plugin to add settings persistence, fix bugs etc.
+* Submitted a pull requests[\[1\]](https://github.com/fiji/LocalThickness/pull/1) [\[2\]](https://github.com/fiji/LocalThickness/pull/2) to the LocalThickness plugin to add settings persistence, fix bugs etc.
