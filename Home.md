@@ -4,11 +4,11 @@ Welcome to the BoneJ2 GitHub wiki!
 
 This wiki documents high level technical details of BoneJ2 relevant for developers. It explains the design choices, reports specifications, and helps you to get started with contributing to the project. 
 
-### Key sites
+### Wiki index
+* Architecture and project description
 * [Code style guidelines](https://github.com/bonej-org/BoneJ2/wiki/Code-style-guidelines)
 * [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
-* Getting started
+* Developer guides
 * [Release notes](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
 * [Release strategy](https://github.com/bonej-org/BoneJ2/wiki/Release-strategy)
-* The roadmap 
-* [Technical specification](https://github.com/bonej-org/BoneJ2/wiki/Technical-specifications)
+* [Plugin technical specifications](https://github.com/bonej-org/BoneJ2/wiki/Plugin-technical-specifications)
