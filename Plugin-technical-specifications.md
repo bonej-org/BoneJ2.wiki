@@ -1,13 +1,13 @@
 This is the main page for the technical specifications for the plugins in BoneJ2. The specifications list the principles of the implementation and explain the differences to BoneJ1.
 
-### Plugins & Tools
-This is a list plugins and tools created in the BoneJ2 project. Note that the implementation of a tool may consist of several classes, or have been moved to `imagej-ops` or other such external artefact.
+### Wrappers & Tools
+This is a list plugins and tools in the BoneJ2 project. Note that the implementation of a tool may consist of several classes. The BoneJ2 plugins in the menus visible to the user are just simple wrappers that call code from elsewhere. We hope to offload as much code as possible to core artefacts such as `imagej-ops` and `scifio`. 
 
-**General rules**
+**General rules for wrappers**
 * Calibration is assumed linear ([`CalibratedAxis.averageScale()`](http://javadoc.imagej.net/ImageJ/net/imagej/axis/CalibratedAxis.html#averageScale-double-double-) does not vary)
-* All settings persist between sessions unless otherwise specified
-* Report calibrated values
-* Plugins in the ImageJ menus are just simple wrappers that call code from other artefacts
+* Settings persist between sessions unless otherwise specified
+* Results are in calibrated units
+* Wrappers are ImageJ2 [commands](http://imagej.net/Writing_plugins#Commands)  
 * Must not show message dialogs when run in headless mode (no GUI) or batch mode
 * Must log errors/exceptions using ImageJ `LogService`
 * Must gather usage data, but only if the user has opted in
@@ -35,18 +35,19 @@ This is a list plugins and tools created in the BoneJ2 project. Note that the im
 
 **Test Images**
 * Menu path: _Plugins>BoneJ>Test Images_
-* Ops recreated from the methods in the [`TestDataMaker`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java) class
+* These ops are recreated from the methods in the [`TestDataMaker`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java) class
 * Produce `ImgPlus<BitType>` images which are binary images
 * Option for adding calibration
 * Option for deliberately creating bad calibration
-* A tool to create images that cannot be converted to `ImagePlus`
-* A tool to create images with unusual dimensions (4D / 1D...) 
+* Can create "hyperstacks", i.e. images with channels and/or time frames
 
 [**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/ThicknessWrapper)
 
 [**TriplePointAngles**](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles)
 
 ### Utilities
+A list of utilities used by the wrappers and other classes in the BoneJ2
+
 [**ResultsInserter**](https://github.com/bonej-org/BoneJ2/wiki/ResultsInserter)
 
 ### The Legacy and Modern modules
@@ -65,8 +66,9 @@ The unaltered starting point, the complete _Legacy_ module with all the mavenize
 ***
 #### Challenges and future developments
 * Duplicate plugins: Due to the way Maven builds the artefacts, some plugins have more than one menu path. For example the Thickness plugin can be found under _Plugins>BoneJ>Thickness_ and _Analyze>Local Thickness_. These paths still ultimately point to the same implementation, but there may be some differences in user experience.
-* Some BoneJ1 features are unavailable in the ImageJ2 API: For example, there’s no equivalent for the ROI manager. Plugins need to written either in the style of ImageJ1 or ImageJ2. You can’t really mix and match the best of both worlds, or write “transitive” versions of the plugins, where only part of the functionality is written in the new way. This is because backwards compatibility in ImageJ2 is very complicated.
-* BoneJ2 and macros: ImageJ2 is moving away from the ImageJ macro language. Have to learn one of the scripting languages ImageJ2 supports, and figure out how macros are supposed to work with BoneJ2. Are macros supposed to call Ops?
+* Plugins need to written either in the style of ImageJ1 or ImageJ2. You can’t really mix and match the best of both worlds, or write “transitive” versions of the plugins, where only part of the functionality is written in the new way. This is because backwards compatibility in ImageJ2 is very complicated.
+* BoneJ2 and macros: ImageJ2 is moving away from the ImageJ macro language. Have to learn one of the scripting languages ImageJ2 supports, and figure out how macros are supposed to work with BoneJ2.
 * Gathering usage data: Apparently ImageJ2 offers a `UsageService` class, but the community reacted negatively to it. Should BoneJ2 use a modified version of the [`UsageReporter`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/UsageReporter.java) class from BoneJ1, or utilize `UsageService` once its issues have been solved?
 * Should BoneJ2 have a bug reporting mechanism integrated to ImageJ2? For example, by somehow using the [Report a Bug plugin](http://imagej.net/Report_a_Bug)?
-* Should the run-time help for BoneJ2 inform how users should cite it or its plugins? (Should be coded as a mechanism in ImageJ2) 
+* Should the run-time help for BoneJ2 inform how users should cite it or its plugins? (Should be coded as a mechanism in ImageJ2)
+* Headless mode
