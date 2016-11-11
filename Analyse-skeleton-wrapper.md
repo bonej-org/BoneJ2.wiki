@@ -2,17 +2,15 @@ This page documents the BoneJ2 wrapper plugin of the [AnalyzeSkeleton](http://im
   1. Place _AnalyseSkeleton_ under the _Plugins>BoneJ_ menu entry
   2. Provide custom functionality
 
-The wrapper will call the AnalyzeSkeleton plugin even though it still is very much in the ImageJ1 world. In the ideal case we would help @iarganda to convert the plugin into an Op, but currently we do not have the resources. This will lead into some differences in the implementation of this wrapper from the others. Details below.
+The wrapper will call the AnalyzeSkeleton plugin even though it still is very much in the ImageJ1 world. In the ideal case we would help @iarganda to convert the plugin into an Op, but currently we do not have the resources.
 
 [BoneJ1 documentation](http://bonej.org/analyseskeleton)
 
 #### AnalyseSkeletonWrapper
 * Menu path: _Plugins>BoneJ>Analyse Skeleton_
-* Has a `@Parameter Dataset` for the input image because using an ImageJ1 class like `ImagePlus` is likely to cause problems. Also there are pre-existing tools for converting from `Dataset` to an `ImagePlus`.
-* The AnalyzeSkeleton plugin will take care of showing the setup dialog for its options
 
-###### Dependencies
-* The `sc.fiji.AnalyzeSkeleton_` package
+###### Setup dialog
+* The AnalyzeSkeleton plugin will take care of showing the dialog for its options
 
 ###### Messages
 * If there is no image open
@@ -43,4 +41,4 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 * Write user documentation
 
 ##### Notes
-1. I added a pull request to the underlying AnalyzeSkeleton plugin so that its settings now persist between sessions
+* Added a [pull request](https://github.com/fiji/AnalyzeSkeleton/pull/5) to add settings persistence to `AnalyzeSkeleton_`
