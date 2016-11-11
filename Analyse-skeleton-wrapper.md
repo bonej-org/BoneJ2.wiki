@@ -31,7 +31,7 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 * The AnalyzeSkeleton plugin will take care of showing the results
 
 ###### Differences from BoneJ1
-* AnalyzeSkeleton is included via Maven instead of packaging it in `org.bonej.*`
+* `AnalyzeSkeleton_` is included via Maven instead of packaging it in `org.bonej.*`
 * Settings persist
 * Modern AnalyzeSkeleton_ provides more options
 * Doesn't expect a skeletonised image any more. Any 8-bit binary will do
