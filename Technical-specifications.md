@@ -1,22 +1,16 @@
-In BoneJ2 the plugins from BoneJ1 are divided into two parts: wrapper plugins and [Ops](http://imagej.net/ImageJ_Ops). Additionally BoneJ2 will have some utility code that the wrappers and Ops share. 
-The wrappers populate the ImageJ menu, handle user interaction and call the underlying Ops. The Ops concentrate on just image processing. Ultimately the goal is to integrate the Ops and the utility code into `scijava-common`, `imagej-ops` or other such core module.
-
-**General principles**
-* Assume that axis calibration is linear ([`CalibratedAxis.averageScale()`](http://javadoc.imagej.net/ImageJ/net/imagej/axis/CalibratedAxis.html#averageScale-double-double-) does not vary)
-* All settings for plugins persist between sessions unless otherwise specified
-* Use calibration functions held in the Calibration object to handle calibrated pixel values (_TODO: ImageJ1 specific?_)
-* "Use the lowest level functionality possible". This way you can avoid having too many dependencies. Also, results will likely be more consistent with other implementations in the ImageJ ecosystem.
-* BoneJ Ops use helper classes to pass multiple related inputs and outputs, because this way they can be passed type safely. We don't use arrays or collections because it's all to easy to leave them empty or forget their length. TL;DR use `new MyInputParams(1, 2, 3)` instead of `new int[]{1, 2, 3}`. 
+This is the main page for the technical specifications for the plugins in BoneJ2. The specifications list the principles of the implementation and explain the differences to BoneJ1.
 
 ### Plugins & Tools
 This is a list plugins and tools created in the BoneJ2 project. Note that the implementation of a tool may consist of several classes, or have been moved to `imagej-ops` or other such external artefact.
 
 **General rules**
+* Calibration is assumed linear ([`CalibratedAxis.averageScale()`](http://javadoc.imagej.net/ImageJ/net/imagej/axis/CalibratedAxis.html#averageScale-double-double-) does not vary)
+* All settings persist between sessions unless otherwise specified
+* Report calibrated values
+* Plugins in the ImageJ menus are just simple wrappers that call code from other artefacts
 * Must not show message dialogs when run in headless mode (no GUI) or batch mode
 * Must log errors/exceptions using ImageJ `LogService`
-* The menu paths shall follow the naming in _BoneJ1_ (i.e. _Plugins>BoneJ_)
 * Must gather usage data, but only if the user has opted in
-* All settings must persist between runs unless otherwise specified
 
 [**Analyse skeleton**](https://github.com/bonej-org/BoneJ2/wiki/Analyse-skeleton-wrapper)
 
@@ -25,13 +19,15 @@ This is a list plugins and tools created in the BoneJ2 project. Note that the im
 [**ElementFraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction) 
 
 **Erode/Dilate**
-* Use Erode/Dilate ops from vanilla ImageJ2
+* Use Erode/Dilate commands from vanilla ImageJ2, no need to implement
 
 **Help**
 * Menu path: _Help>About Plugins>BoneJ2_
 * Uses `PlatformService` to open the bundled HTML user documentation in the default browser (doesn't use Java window like in BoneJ1)
 
 [**Isosurface**](https://github.com/bonej-org/BoneJ2/wiki/Isosurface)
+
+[**Kontron IMG**](https://github.com/bonej-org/BoneJ2/wiki/KontronIMG)
 
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
