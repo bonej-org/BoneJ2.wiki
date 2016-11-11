@@ -6,11 +6,10 @@ This wiki documents high level technical details of BoneJ2 relevant for develope
 
 ### Wiki index
 * [Architecture and project description](https://github.com/bonej-org/BoneJ2/wiki/Architecture-and-project-description)
-* [Code style guidelines](https://github.com/bonej-org/BoneJ2/wiki/Code-style-guidelines)
 * [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
 * How to cite
 * How to develop
-* Licences
+* Licensing
 * [Release notes](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
 * [Release strategy](https://github.com/bonej-org/BoneJ2/wiki/Release-strategy)
 * [Technical specifications](https://github.com/bonej-org/BoneJ2/wiki/Plugin-technical-specifications)
