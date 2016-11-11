@@ -17,24 +17,10 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
 
 ***
 
-#### TriplePointAngles Op
-* A binary function Op (`Graph[]`, `Integer` -\> `List<List<TriplePoint>>`)
-* The second input stands for the measurement mode (opposite vertex or nth edge point)
-* Returns a list of graphs (skeletons) each containing a list of vertices (triple points) each containing its angles
-* `TriplePoint` is an inner helper class of the Op
-* Angles are in radians
-
-###### Dependencies
-* The `sc.fiji.AnalyzeSkeleton_` package via Maven. Contains `Graph`, `Vertex`, `Edge` etc.
-
-
-#### TriplePointAnglesWrapper plugin
+#### TriplePointAnglesWrapper
 * Menu path: _Plugins>BoneJ>Triple point angles_
 * Duplicates the input image so that Skeletonize3D doesn't overwrite it
 * Runs the duplicate through the [Skeletonize3D](http://imagej.net/Skeletonize3D) and [AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton) plugins, and feeds the result to the Op
-
-###### Dependencies
-* The `sc.fiji.AnalyzeSkeleton_` and `sc.fiji.Skeletonize3D_` packages
 
 ###### Setup dialog
 * Options
@@ -83,6 +69,16 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
 * Doesn't expect a skeletonised image any more. Any 8-bit binary will do
   + Shows an info dialog if input image was skeletonised
   + Shows an error if the image contained no skeletons
+
+#### TriplePointAngles Op
+* A binary function Op
+* Inputs
+  - `Graph[] graphs` - an array of graphs from `AnalyzeSkeleton_`
+  - `Integer measurementPoint` - the measurement mode (see above)
+* Outputs
+  - `List<List<TriplePoint>>` - the angles of triple points. `TriplePoint` is an inner helper class of the Op.
+* Calculates angles in radians
+* Location [`org.bonej.ops`](https://github.com/bonej-org/BoneJ2/tree/master/Modern/ops/src/main/java/org/bonej/ops)
 
 ***
 
