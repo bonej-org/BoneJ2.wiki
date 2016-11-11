@@ -8,9 +8,12 @@ The wrappers populate the ImageJ menu, handle user interaction and call the unde
 * "Use the lowest level functionality possible". This way you can avoid having too many dependencies. Also, results will likely be more consistent with other implementations in the ImageJ ecosystem.
 * BoneJ Ops use helper classes to pass multiple related inputs and outputs, because this way they can be passed type safely. We don't use arrays or collections because it's all to easy to leave them empty or forget their length. TL;DR use `new MyInputParams(1, 2, 3)` instead of `new int[]{1, 2, 3}`. 
 
-### Plugins
+### Plugins & Tools
+This is a list plugins and tools created in the BoneJ2 project. Note that the implementation of a tool may consist of several classes, or have been moved to `imagej-ops` or other such external artefact.
+
+**General rules**
 * Must not show message dialogs when run in headless mode (no GUI) or batch mode
-* Must log warning and errors using ImageJ `LogService`
+* Must log errors/exceptions using ImageJ `LogService`
 * The menu paths shall follow the naming in _BoneJ1_ (i.e. _Plugins>BoneJ_)
 * Must gather usage data, but only if the user has opted in
 * All settings must persist between runs unless otherwise specified
