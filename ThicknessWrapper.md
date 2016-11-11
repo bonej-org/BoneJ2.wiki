@@ -1,11 +1,11 @@
 This page documents the wrapper class of the [`LocalThickness`](http://imagej.net/Local_Thickness) plugin in BoneJ2. The plugin is used trough a wrapper instead of called directly to:
-1) Place it under the _Plugins>BoneJ_ menu entry
-2) Provide custom functionality
+  1. Place it under the _Plugins>BoneJ_ menu entry
+  2. Provide custom functionality
 
 The wrapper will call the LocalThickness plugin even though it still is very much in the ImageJ1 world. This will lead into some differences in the implementation of this wrapper from the others. Details below. In the ideal case we would have the time to convert the plugin into an Op (or rather each step into an individual Op).
 The original developer has withdrawn from maintaining the plugin.
-
-[BoneJ1 documentation](http://bonej.org/thickness)
+  * [BoneJ1 documentation](http://bonej.org/thickness)
+  * [BoneJ1 source code](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/bonej/Thickness.java)
 
 #### ThicknessWrapper
 * Menu path: _Plugins>BoneJ>Thickness_
@@ -69,6 +69,7 @@ The original developer has withdrawn from maintaining the plugin.
 
 ###### Differences from BoneJ1
 * Settings persist
+* LocalThickness is included via Maven instead of packaging it in org.bonej.*
 
 ***
 ##### Future
@@ -77,4 +78,4 @@ The original developer has withdrawn from maintaining the plugin.
 * Enable _Crop to ROIs_ option only if there's a manager with ROIs present
 
 ##### Notes
-* The underlying plugin was modified so that BoneJ2 could use it through a wrapper. The pull request has been submitted, and the code published in the ImageJ Maven repository.
+* Submitted a pull requests[[1]](https://github.com/fiji/LocalThickness/pull/1) [[2]]https://github.com/fiji/LocalThickness/pull/2 to the LocalThickness plugin to add settings persistence, fix bugs etc.
