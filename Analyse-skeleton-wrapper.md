@@ -4,7 +4,10 @@ This page documents the BoneJ2 wrapper plugin of the [AnalyzeSkeleton](http://im
 
 The wrapper will call the AnalyzeSkeleton plugin even though it still is very much in the ImageJ1 world. In the ideal case we would help @iarganda to convert the plugin into an Op, but currently we do not have the resources.
 
-[BoneJ1 documentation](http://bonej.org/analyseskeleton)
+* [BoneJ1 source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/skeleton/AnalyzeSkeleton.java)
+* [BoneJ1 documentation](http://bonej.org/analyseskeleton)
+
+***
 
 #### AnalyseSkeletonWrapper
 * Menu path: _Plugins>BoneJ>Analyse Skeleton_
