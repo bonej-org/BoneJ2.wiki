@@ -101,3 +101,4 @@ how long the edges are? Would it be better to have a relative option, i.e. "meas
 * Write user documentation
 * Add usage reporting
 * Generalise to Nth point angles (an option to choose double, triple, quadruple... n points). If a `Vertex` has _n_ angles then the number of calculations needed for determining the angles is [_n(n-1)/2_](http://mathworld.wolfram.com/CompleteGraph.html)
+- Make the `TriplePoint` lists an output `@Parameter`
