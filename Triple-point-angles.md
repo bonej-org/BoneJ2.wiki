@@ -19,8 +19,17 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
 
 #### TriplePointAnglesWrapper
 * Menu path: _Plugins>BoneJ>Triple point angles_
-* Duplicates the input image so that Skeletonize3D doesn't overwrite it
-* Runs the duplicate through the [Skeletonize3D](http://imagej.net/Skeletonize3D) and [AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton) plugins, and feeds the result to the Op
+* Duplicates the input image so that it doesn't get overwritten
+* Input
+  - `ImagePlus inputImage` the image to be analyzed
+  - `String measurementMode` how to measure angles
+  - `int edgePoint` measurement point in the nth point mode
+* Output
+  - None
+* Calls
+  - `Skeletonize3D_` in `sc.fiji.skeletonize3D`
+  - `AnalyzeSkeleton_` in `sc.fiji.analyzeSkeleton`
+  - `TriplePointAngles` in `org.bonej.ops`
 
 ###### Setup dialog
 * Options
@@ -28,10 +37,11 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
      - Label: _Measurement mode_
      - Tooltip: _Where to measure the triple point angles_
      - Widget: Vertical radio button group: (_Opposite vertex, Edge point_)
-  + Edge point (int, min = 0, persist = false)
+  + Edge point (int)
      - Label: _Edge point #_
      - Tooltip: _Ordinal of the edge point used for measuring_
      - Widget: Slider
+     - Setting doesn't persist
 * Other
   + _Help_-button
      - Tooltip: _Open help web page_
@@ -69,12 +79,14 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
 * Doesn't expect a skeletonised image any more. Any 8-bit binary will do
   + Shows an info dialog if input image was skeletonised
   + Shows an error if the image contained no skeletons
+* `AnalyzeSkeleton_` and `Skeletonize3D_` are included via Maven instead of packaging them in `org.bonej.*`
 
 #### TriplePointAngles Op
+* Location: `org.bonej.ops`
 * A binary function Op
 * Inputs
   - `Graph[] graphs` - an array of graphs from `AnalyzeSkeleton_`
-  - `Integer measurementPoint` - the measurement mode (see above)
+  - `Integer measurementPoint` - if `-1` use vertex-to-vertex, else use the value for nth point measurement mode
 * Outputs
   - `List<List<TriplePoint>>` - the angles of triple points. `TriplePoint` is an inner helper class of the Op.
 * Calculates angles in radians
