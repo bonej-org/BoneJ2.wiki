@@ -21,7 +21,7 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
 * Menu path: _Plugins>BoneJ>Triple point angles_
 * Duplicates the input image so that it doesn't get overwritten
 * Input
-  - `ImagePlus inputImage` the image to be analyzed
+  - `ImagePlus inputImage` the image to be measured
   - `String measurementMode` how to measure angles
   - `int edgePoint` measurement point in the nth point mode
 * Output
