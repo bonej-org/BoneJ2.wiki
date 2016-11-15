@@ -11,6 +11,9 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 
 #### AnalyseSkeletonWrapper
 * Menu path: _Plugins>BoneJ>Analyse Skeleton_
+* Calls
+  - `Skeletonize3D_` in `sc.fiji.skeletonize3D`
+  - `AnalyzeSkeleton_` in `sc.fiji.analyzeSkeleton`
 
 ###### Setup dialog
 * The AnalyzeSkeleton plugin will take care of showing the dialog for its options
