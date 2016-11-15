@@ -64,7 +64,7 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
   + show an error dialog 
   + log an error message
 
-###### Results table
+###### Results
 * Show all three angles of each triple point in each skeleton 
 * Column headers "Skeleton #", "Triple point #", "α (rad)", "β (rad)", "γ (rad)"
 
@@ -82,7 +82,7 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
 * `AnalyzeSkeleton_` and `Skeletonize3D_` are included via Maven instead of packaging them in `org.bonej.*`
 
 ### TriplePointAngles Op
-* Location: `org.bonej.ops`
+* Location [`org.bonej.ops`](https://github.com/bonej-org/BoneJ2/tree/master/Modern/ops/src/main/java/org/bonej/ops)
 * A binary function Op
 * Inputs
   - `Graph[] graphs` - an array of graphs from `AnalyzeSkeleton_`
@@ -90,7 +90,6 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
 * Outputs
   - `List<List<TriplePoint>>` - the angles of triple points. `TriplePoint` is an inner helper class of the Op.
 * Calculates angles in radians
-* Location [`org.bonej.ops`](https://github.com/bonej-org/BoneJ2/tree/master/Modern/ops/src/main/java/org/bonej/ops)
 
 ***
 
