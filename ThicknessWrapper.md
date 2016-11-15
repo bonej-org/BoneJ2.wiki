@@ -7,9 +7,21 @@ The original developer has withdrawn from maintaining the plugin.
   * [BoneJ1 documentation](http://bonej.org/thickness)
   * [BoneJ1 source code](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/bonej/Thickness.java)
 
-#### ThicknessWrapper
+LocalThickness calculates the local thickness values of a binary 3D image. More specifically it determines _"the diameter of the largest sphere that fits inside the object and contains the point”_ for each point i.e. foreground voxel in the image. The LocalThickness plugin consists of several processing steps. The wrapper calls them all in succession. In BoneJ2 it's assumed that the tool is used for analysing the thickness of trabecular bone samples. Thus foreground voxels correspond to bone and background to the space between the trabeculae.
+
+### ThicknessWrapper
 * Menu path: _Plugins>BoneJ>Thickness_
-* Performs all the steps in the _Local Thickness_ plugin
+* Input
+  - `ImagePlus inputImage` the image to be processed
+  - `String maps` which thickness values to calculate (foreground or background voxels)
+  - `boolean showMaps` display thickness images
+  - `boolean maskArtefacts` remove artificial voxels from the thickness images
+  - `boolean cropToRois` calculate thickness only for voxels in the the ROIs
+* Output
+  - `ImagePlus thicknessMap` an image showing the thickness values of foreground voxels. May be `null`.
+  - `ImagePlus spacingMap` an image showing the thickness values of background voxels. May be `null`.
+* Calls
+  - `LocalThicknessWrapper` in `sc.fiji.localThickness`
 
 ###### Setup dialog
 * Options
@@ -70,12 +82,14 @@ The original developer has withdrawn from maintaining the plugin.
 ###### Differences from BoneJ1
 * Settings persist
 * LocalThickness is included via Maven instead of packaging it in org.bonej.*
+* Thickness value for voxels outside the analyzed object is `NaN` instead of `0` 
 
 ***
 ##### Future
 * Usage reporting
 * User documentation
 * Enable _Crop to ROIs_ option only if there's a manager with ROIs present
+* Make thickness statistics outputs
 
 ##### Notes
-* Submitted a pull requests[\[1\]](https://github.com/fiji/LocalThickness/pull/1) [\[2\]](https://github.com/fiji/LocalThickness/pull/2) to the LocalThickness plugin to add settings persistence, fix bugs etc.
+* Submitted a pull requests[\[1\]](https://github.com/fiji/LocalThickness/pull/1) [\[2\]](https://github.com/fiji/LocalThickness/pull/2) to the LocalThickness plugin to add settings persistence, fix bugs and create a more robust way of calling all the steps in the thickness process.
