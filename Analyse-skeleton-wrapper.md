@@ -4,13 +4,19 @@ This page documents the BoneJ2 wrapper plugin of the [AnalyzeSkeleton](http://im
 
 The wrapper will call the AnalyzeSkeleton plugin even though it still is very much in the ImageJ1 world. In the ideal case we would help @iarganda to convert the plugin into an Op, but currently we do not have the resources.
 
+AnalyzeSkeleton analyses binary skeleton images. It counts the skeletons' junctions, triple and quadruple points and branches. It also measures the average and maximum length of the branches. Furthermore it creates an array of graphs which describe the structure of each skeleton in the image. See [Triple point angles](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles) for more details.
+
 * [BoneJ1 source](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/skeleton/AnalyzeSkeleton.java)
 * [BoneJ1 documentation](http://bonej.org/analyseskeleton)
 
 ***
 
-#### AnalyseSkeletonWrapper
+### AnalyseSkeletonWrapper
 * Menu path: _Plugins>BoneJ>Analyse Skeleton_
+* Inputs
+  - `ImagePlus inputImage` the image to be analysed
+* Outputs
+  - None
 * Calls
   - `Skeletonize3D_` in `sc.fiji.skeletonize3D`
   - `AnalyzeSkeleton_` in `sc.fiji.analyzeSkeleton`
@@ -45,6 +51,7 @@ The wrapper will call the AnalyzeSkeleton plugin even though it still is very mu
 ##### Future
 * Add usage reporting
 * Write user documentation
+* Make the `Graphs[]` an output `@Parameter`
 
 ##### Notes
 * Added a [pull request](https://github.com/fiji/AnalyzeSkeleton/pull/5) to add settings persistence to `AnalyzeSkeleton_`
