@@ -1,21 +1,19 @@
-This is the technical specification for the BoneJ2 version of the voxel based volume fraction plugin. In BoneJ2 the _Volume Fraction_ tool was split in two tools: voxel and surface mesh based. The split was made because the voxel based version could be generalised to work with any dimensionality whereas the surface based version only works with 3D images. Furthermore most of the settings in the setup dialog are only applicable to the latter. The voxel and surface based methods are now conceptually quite different, and it would be confusing to have them under the same menu entry.
+In BoneJ1 the volume fraction plugin offered methods of calculating : voxels and surface mesh. In BoneJ2 the voxel based version was generalised to work in any dimensionality, so the plugin was split into two tools. The surface based version only works with 3D images, and it would be quite confusing to have them under one menu. Because the voxel tool now works with any dimensionality, it's called element fraction instead of volume fraction.
 
-The voxel based volume algorithm was generalised into an Op called `ElementFraction`. Instead of voxels in a three dimensional image it can operate on any collection of elements, as long as they impelement `Comparable` with each other.
+Element fraction calculates the fraction of a bone in a sample by comparing the number of elements in a set _E_ to the total number of image elements in the sample. All the elements in set _E_ have values between certain predetermined thresholds. These thresholds should be optimised so that set _E_ only contains elements which correspond to bone in the original image. At the moment the tool only supports binary images, so _E_ should consist of all the foreground elements. If the image is 3D then the plugin calculates the fraction of bone volume of the total sample volume. If it's 2D, it calculates fraction of bone area etc.
 
 * [BoneJ1 documentation](http://bonej.org/volumefraction)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
 
-#### ElementFraction Op
-The `ElementFraction` Op counts the number of elements between the thresholds and the total number of elements. Then it calculates the fraction (foregroundElements / totalElements).
-
-* A binary function `Op` (`IterableInterval<T>`, `Settings<S>` -> `Results`)
-* `S` and `T` are generic types where `T extends Comparable<S>`
-* `Settings` and `Results` are inner helper classes of the `ElementFraction`
-* `Settings` contains: `S minThreshold` and `S maxThreshold`
-* `Results` contains: `long thresholdElements`, `long elements` and `double ratio`
-
-#### ElementFractionWrapper
+### ElementFractionWrapper
 * Menu path: _Plugins>BoneJ>Fraction>Area/Volume fraction_
+* Inputs
+  - `ImgPlus<T> inputImage (T extends RealType<T> & NativeType<T>)`
+* Outputs
+  - None
+
+###### Setup dialog
+* No setup dialog
 
 ###### Messages
 * If no image is open
@@ -40,8 +38,20 @@ The `ElementFraction` Op counts the number of elements between the thresholds an
 * If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit)
 
 ###### Differences from BoneJ1
-* Can also handle 2D images
+* Can also handle 2D images and hyper stacks 
 * Accepts only binary images
+
+### ElementFraction Op
+_This op is redundant and will be removed_
+
+Counts the number of elements between the thresholds and the total number of elements. Then it calculates the fraction (foregroundElements / totalElements).
+
+* Location `org.bonej.ops`
+* A binary function `Op` (`IterableInterval<T>`, `Settings<S>` -> `Results`)
+* `S` and `T` are generic types where `T extends Comparable<S>`
+* `Settings` and `Results` are inner helper classes of the `ElementFraction`
+* `Settings` contains: `S minThreshold` and `S maxThreshold`
+* `Results` contains: `long thresholdElements`, `long elements` and `double ratio`
 
 ***
 #### Future developments
@@ -56,4 +66,6 @@ The `ElementFraction` Op counts the number of elements between the thresholds an
   - If no dialog, where to put _Help_-button?
 * Usage reporter
 * BoneJ2 user documentation
+* How to handle images with weird number of spatial dimensions? (<2 or >3)
 * Drop ElementFraction op and use existing thresholding code from `imagej-ops`
+* Make the results output `@Parameters`
