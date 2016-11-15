@@ -9,6 +9,9 @@ The wrapper will call the Skeletonize3D plugin even though it still is very much
 
 #### Skeletonise wrapper
 * Menu path: _Plugins>BoneJ>Skeletonise_
+* Calls `Skeletonize3D_` in `sc.fiji.skeletonize3D`
+
+###### No setup dialog
 * No setup dialog
 
 ###### Messages
