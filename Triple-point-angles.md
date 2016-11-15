@@ -17,7 +17,7 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
 
 ***
 
-#### TriplePointAnglesWrapper
+### TriplePointAnglesWrapper
 * Menu path: _Plugins>BoneJ>Triple point angles_
 * Duplicates the input image so that it doesn't get overwritten
 * Input
@@ -81,7 +81,7 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
   + Shows an error if the image contained no skeletons
 * `AnalyzeSkeleton_` and `Skeletonize3D_` are included via Maven instead of packaging them in `org.bonej.*`
 
-#### TriplePointAngles Op
+### TriplePointAngles Op
 * Location: `org.bonej.ops`
 * A binary function Op
 * Inputs
