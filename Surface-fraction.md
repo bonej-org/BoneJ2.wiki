@@ -11,6 +11,8 @@ Surface fraction calculates the fraction of bone in a sample by comparing surfac
   - `ImgPlus<T> inputImage (T extends RealType<T> & NativeType<T>)`
 * Outputs
   - No outputs
+* Calls
+  - `SurfaceFraction` in `org.bonej.ops`
 
 ###### Setup dialog
 * No setup dialog (yet)
