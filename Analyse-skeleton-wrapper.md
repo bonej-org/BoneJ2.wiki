@@ -46,6 +46,7 @@ AnalyzeSkeleton analyses binary skeleton images. It counts the skeletons' juncti
 * Doesn't expect a skeletonised image any more. Any 8-bit binary will do
   + Shows an info dialog if input image was skeletonised
   + Shows an error if the image contained no skeletons
+* Supports hyper stacks
 
 ***
 ##### Future
