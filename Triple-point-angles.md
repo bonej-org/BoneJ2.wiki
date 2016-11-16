@@ -80,6 +80,7 @@ The `TriplePointAngles` op supports two different methods of measuring the angle
   + Shows an info dialog if input image was skeletonised
   + Shows an error if the image contained no skeletons
 * `AnalyzeSkeleton_` and `Skeletonize3D_` are included via Maven instead of packaging them in `org.bonej.*`
+* Supports hyper stacks
 
 ### TriplePointAngles Op
 * Location [`org.bonej.ops`](https://github.com/bonej-org/BoneJ2/tree/master/Modern/ops/src/main/java/org/bonej/ops)
