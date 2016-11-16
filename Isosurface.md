@@ -1,12 +1,19 @@
-This is the technical specification for the BoneJ2 version of the `IsoSurface` plugin.
+Isosurface creates a surface mesh from the given 3D binary image, and then calculates its area. First it selects all the foreground voxels, and feeds them to a [marching cubes](https://en.wikipedia.org/wiki/Marching_cubes) op. The marching cubes op outputs a `Mesh` object, which offers a method to calculate its surface area. Isosurface wrapper also offers to option to save this mesh as an STL file.
 
 * [BoneJ1 documentation](http://bonej.org/isosurface)
 * [BoneJ1 source](https://github.com/bonej-org/bonej/blob/master/src/org/doube/bonej/MeasureSurface.java)
 
-####IsoSurfaceWrapper
+###IsosurfaceWrapper
 * Menu path: _Plugins>BoneJ>Isosurface_
-* Runs marching cubes and surface area ops, and displays the results in the default results table. These ops are already available in `imagej-ops`
-
+* Inputs
+  - `ImgPlus<T extends RealType<T> & NativeType<T>> inputImage`
+  - `boolean exportSTL` if true then save the STL file
+* Outputs
+  - None
+* Calls
+  - `SurfaceMask` in `org.bonej.ops` (will be replaced by ops in `imagej-ops`)
+  - `DefaultMarchingCubes` in `net.imagej.ops`
+  
 ######Setup dialog
 * Options
   - exportSTL (boolean)
@@ -34,7 +41,7 @@ This is the technical specification for the BoneJ2 version of the `IsoSurface` p
   - Show a warning about incorrect results (surface area incorrectly scaled)
 * If exporting STL files
   - Show a file dialog
-  - Canceling file dialog must stop plugin
+  - Cancelling file dialog must stop plugin
 * If the writing of one or more STL files fails
   - Show an error dialog which lists each failure
 
@@ -66,3 +73,4 @@ This is the technical specification for the BoneJ2 version of the `IsoSurface` p
 * Doesn't show correct results if axes calibrations differ
   - Create an Op that calculates the area of a DefaultMesh by calculating the calibrated areas of all their triangular facets. Apply formula 1/2|u x v| where (x,y,z) components of u,v have been multiplied by corresponding axes calibrations?
 * Warn if STL files have bad extension (!= .stl)
+* When [pull request](https://github.com/scijava/scijava-common/pull/247) to `scijava-common` goes through, use STL saving from there and remove implementation from wrapper
