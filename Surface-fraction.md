@@ -1,37 +1,19 @@
-This is the technical specification for the BoneJ2 version of the surface mesh based volume fraction plugin. In BoneJ2 the Volume Fraction tool was split in two tools: voxel and surface mesh based. The split was made because the voxel based version could be generalised to work with any dimensionality whereas the surface based version only works with 3D images. Furthermore most of the settings in the setup dialog are only applicable to the latter. The voxel and surface based methods are now conceptually quite different, and it would be confusing to have them under the same menu entry.
+In BoneJ1 the volume fraction plugin offered two methods of calculating the fraction: voxels and surface mesh. In BoneJ2 the voxel method was generalised to work in any dimensionality, so the plugin was split into two tools. The surface method only works with 3D images, and it would be quite confusing to have both under one menu.
 
-The tool first creates a mask of all the elements in the image that fall within the thresholds. Then it creates a surface from this mask with the marching cubes algorithm. It also creates a surface from the whole image. Finally it calculates the volumes of these surfaces, and the ratio of these volumes.
+Surface fraction calculates the fraction of bone in a sample by comparing surface meshes created from the bone voxels and the whole sample. First it selects all the voxels that have values between certain thresholds. These thresholds should be optimised so that the voxels correspond to bone in the original image. At the moment the tool only supports binary images, so bone corresponds to foreground elements. Then the thresholded voxels and all sample voxels are both fed to a [marching cubes](https://en.wikipedia.org/wiki/Marching_cubes) algorithm, which creates surface meshes from them. Finally the fraction of bone in the sample is determined by comparing the volumes of these meshes. ImageJ also provides the op for this.
 
 * [BoneJ1 documentation](http://bonej.org/volumefraction)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/VolumeFraction.java)
 
-#### SurfaceFraction Op
-`SurfaceFraction` first creates two surface meshes: one from the foreground elements (value between thresholds) and one from all the elements in the interval. Then it calculates the volumes of these surfaces, and the ratio of the volumes.
-
-* A binary function Op (`RandomAccessibleInterval<T>, Thresholds<T> -> Results`)
-* T is a generic type `extends NativeType<T> & RealType<T>`
-* `Results` is an inner helper class of the Op
-* `Results` contains: `Mesh thresholdSurface`, `Mesh totalSurface` `double thresholdSurfaceVolume`, `long totalSurfaceVolume` and `double ratio`
-* Uses the `SurfaceMask` op to create a mask for the marching cubes op
-* Uses the `DefaultMarchingCubes` op to create surface meshes. Results differ from BoneJ1
-* Uses the `DefaultVolume` op to calculate the volumes of the surface meshes.
-* Fails Op matching if `RandomAccessibleInterval` doesn't have three dimensions, because `DefaultMarchingCubes` requires a RAI like this
-
-#### SurfaceMask Op
-Creates a binary mask from elements in the given image within threshold. The mask can be used to create a `Mesh` with a marching cubes op.
-
-* A binary function Op (`RandomAccessibleInterval<T>, Thresholds<T> -> Img<BitType>`)
-* T is a generic type `extends NativeType<T> & RealType<T>`
-* Fails Op matching if `RandomAccessibleInterval` doesn't have at least three dimensions
-
-#### Thresholds<T>
-A helper class to pass threshold values as one input
-* T is a generic type `extends NativeType<T> & RealType<T>`
-* Contains `T min` and `T max`. They are generic so that they are comparable with the elements in the image the thresholds are used with.
- 
-
-#### SurfaceFractionWrapper
+### SurfaceFractionWrapper
 * Menu path: _Plugins>BoneJ>Fraction>Surface fraction_
+* Inputs
+  - `ImgPlus<T> inputImage (T extends RealType<T> & NativeType<T>)`
+* Outputs
+  - No outputs
+
+###### Setup dialog
+* No setup dialog (yet)
 
 ###### Messages
 * If no image is open
@@ -48,15 +30,48 @@ A helper class to pass threshold values as one input
 
 *Calibration is unknown if spatial axes have no units, have incompatible units, or are not linear
 
-###### Differences from BoneJ1
-* Only supports binary images
-* Results differ, because marching cubes implementation is different 
-
 ###### Results
-* The results of the Op shall be displayed as "Bone volume" (`thresholdMeshVolume`), "Total volume" (`totalMeshVolume`) and "Volume ratio" (`volumeRatio`)
+* The results of the Op shall be displayed as "Bone volume", "Total volume" and "Volume ratio"
 * The results must be displayed in actual units, i.e. the outputs of the Op must be multiplied by the calibrated size of an element in the input image
 * The column headers in the results table must show units (e.g. mm^3)
 * If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit)
+
+###### Differences from BoneJ1
+* Supports hyper stacks
+* Only supports binary images
+* Results differ, because marching cubes implementation is different 
+
+### SurfaceFraction Op
+_This op is redundant and will be removed. The same task can be achieved with pre-existing plugins in imagej-ops_
+
+`SurfaceFraction` first creates two surface meshes: one from the foreground elements (value between thresholds) and one from all the elements in the interval. Then it calculates the volumes of these surfaces, and the ratio of the volumes.
+
+* Location `org.bonej.ops`
+* A binary function Op (`RandomAccessibleInterval<T>, Thresholds<T> -> Results`)
+* T is a generic type `extends NativeType<T> & RealType<T>`
+* `Results` is an inner helper class of the Op
+* `Results` contains: `Mesh thresholdSurface`, `Mesh totalSurface` `double thresholdSurfaceVolume`, `long totalSurfaceVolume` and `double ratio`
+* Uses the `SurfaceMask` op to create a mask for the marching cubes op
+* Uses the `DefaultMarchingCubes` op to create surface meshes. Results differ from BoneJ1
+* Uses the `DefaultVolume` op to calculate the volumes of the surface meshes.
+* Fails Op matching if `RandomAccessibleInterval` doesn't have three dimensions, because `DefaultMarchingCubes` requires a RAI like this
+
+### SurfaceMask Op
+_This op is redundant and will be removed. The same task can be achieved with pre-existing plugins in imagej-ops_
+
+Creates a binary mask from elements in the given image within threshold. The mask can be used to create a `Mesh` with a marching cubes op.
+
+* Location `org.bonej.ops`
+* A binary function Op (`RandomAccessibleInterval<T>, Thresholds<T> -> Img<BitType>`)
+* T is a generic type `extends NativeType<T> & RealType<T>`
+* Fails Op matching if `RandomAccessibleInterval` doesn't have at least three dimensions
+
+### Thresholds<T>
+_This class is redundant and will be removed_
+
+A helper class to pass threshold values as one input
+* T is a generic type `extends NativeType<T> & RealType<T>`
+* Contains `T min` and `T max`. They are generic so that they are comparable with the elements in the image the thresholds are used with.
 
 ***
 #### Future developments
@@ -67,10 +82,10 @@ A helper class to pass threshold values as one input
   - Setup dialog for threshold values (values depend on image type)
   - Enable support for all greyscale images? How to check if an image is greyscale?
   - Change widgets based on image type, i.e. decimal numbers if we have a floating point image
-* Resampling option (possibly). There's no resampling parameter in the `DefaultMarchingCubes` Op yet
-  - An alternative is to use a smoothing op on the surface
+* The surface created by marching cubes is blocky. Should use a smoothing op, or resampling in marching cubes.
 * _Help_-button
   - Where to put if there's no setup dialog?
 * Usage reporter
 * BoneJ2 user documentation
 * Drop SurfaceFraction op and SurfaceMask ops, and Thresholds class. Use existing thresholding code from `imagej-ops`
+* Make the result stats and meshes output @Parameters
