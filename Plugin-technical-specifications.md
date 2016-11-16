@@ -27,7 +27,7 @@ This is a list plugins and tools in the BoneJ2 project. Note that the implementa
 
 [**Isosurface**](https://github.com/bonej-org/BoneJ2/wiki/Isosurface)
 
-[**Kontron IMG**](https://github.com/bonej-org/BoneJ2/wiki/KontronIMG)
+**Kontron IMG**
 * The BoneJ1 plugin that offered support for the Kontron IMG has been reimplemented as [a part of SCIFIO](https://github.com/scifio/scifio/pull/335). Thus vanilla ImageJ now supports the format.
 * Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
 
