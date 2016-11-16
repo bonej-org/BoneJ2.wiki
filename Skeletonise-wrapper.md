@@ -38,7 +38,8 @@ Skeletonize3D creates a [topological skeleton](https://en.wikipedia.org/wiki/Top
 
 ####### Differences from BoneJ1
 * `Skeletonize3D_` is included via Maven instead of packaging it in org.bonej.*
-* Renamed from _Skeletonise 3D_ in BoneJ1, because the plugin can be used for 2D images as well.
+* Renamed from _Skeletonise 3D_ in BoneJ1, because the plugin can be used for 2D images as well
+* Supports hyper stacks
 
 ***
 #### Future
