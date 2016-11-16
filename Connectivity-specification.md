@@ -5,26 +5,17 @@ The _Euler characteristic (χ)_ and the edge correction for it will be calculate
 * [BoneJ1 documentation](http://bonej.org/connectivity)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/Connectivity.java)
 
-####Euler characteristic (χ) Op
-* A unary hybrid computer/function `Op` (`ImgPlus<BitType>` -> `DoubleType`)
-* Returns `DoubleType` instead of `Double` since the latter is mutable, and can thus be chained with other ops
-* Calculates χ of the binary image. χ describes a topological space's shape or structure. 
-* The BoneJ2 version of the op calculates χ as if the image was floating in space, i.e. voxels touching the edges of the stack do not affect the result
-* Implements the same triangulation algorithm by [Toriwaki & Yonekura](http://www.scipress.org/journals/forma/abstract/1703/17030183.html) as in BoneJ1
-* Fails Op matching if input `ImgPlus` doesn't have three dimensions because the algorithm is only defined for 3D binary images.
-* Op migrated to [`imagej-ops`](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/eulerCharacteristic/EulerCharacteristic26NFloating.java) (since version `0.31.1`)
-
-####Euler correction Op
-* A unary hybrid computer/function `Op` (`ImgPlus<BitType>` -> `DoubleType`)
-* Returns `DoubleType` instead of `Double` since the latter is mutable, and can thus be chained with other ops
-* Calculates the correction c for Δχ = χ + c. Δχ gives the sample's contribution to the Euler characteristic of the whole object it was connected to.
-* Based on [Odgaard & Gundersen's](http://dx.doi.org/10.1016/8756-3282(93)90245-6) publication
-* Fails Op matching if input `ImgPlus` doesn't have three dimensions because the algorithm is only defined for 3D binary images.
-* Op migrated to [`imagej-ops`](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/eulerCharacteristic/EulerCorrection.java) (since version `0.31.1`)
-
-####Connectivity wrapper
+###Connectivity wrapper
 * Menu path: _Plugins>BoneJ>Connectivity_
-* Runs Euler characteristic and correction Ops, calculates connectivity and connectivity density, and displays the results in the default results table.
+* Inputs
+  - ImgPlus<UnsignedByteType> inputImage
+* Outputs
+  - None
+* Calls
+  - `EulerCharacteristic26NFloating` in `net.imagej.ops.topology`
+  - `EulerCorrection` in `net.imagej.ops.topology`
+  
+######Setup dialog
 * No setup dialog
 
 ######Messages
@@ -51,6 +42,23 @@ The _Euler characteristic (χ)_ and the edge correction for it will be calculate
 
 ######Differences from BoneJ1
 * Supports hyper stacks, i.e. 3D images with channels and/or time frames
+
+###Euler characteristic (χ) Op
+* A unary hybrid computer/function `Op` (`ImgPlus<BitType>` -> `DoubleType`)
+* Returns `DoubleType` instead of `Double` since the latter is mutable, and can thus be chained with other ops
+* Calculates χ of the binary image. χ describes a topological space's shape or structure. 
+* The BoneJ2 version of the op calculates χ as if the image was floating in space, i.e. voxels touching the edges of the stack do not affect the result
+* Implements the same triangulation algorithm by [Toriwaki & Yonekura](http://www.scipress.org/journals/forma/abstract/1703/17030183.html) as in BoneJ1
+* Fails Op matching if input `ImgPlus` doesn't have three dimensions because the algorithm is only defined for 3D binary images.
+* Op created in the BoneJ2 project, now in [`imagej-ops`](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/eulerCharacteristic/EulerCharacteristic26NFloating.java)
+
+###Euler correction Op
+* A unary hybrid computer/function `Op` (`ImgPlus<BitType>` -> `DoubleType`)
+* Returns `DoubleType` instead of `Double` since the latter is mutable, and can thus be chained with other ops
+* Calculates the correction c for Δχ = χ + c. Δχ gives the sample's contribution to the Euler characteristic of the whole object it was connected to.
+* Based on [Odgaard & Gundersen's](http://dx.doi.org/10.1016/8756-3282(93)90245-6) publication
+* Fails Op matching if input `ImgPlus` doesn't have three dimensions because the algorithm is only defined for 3D binary images.
+* Op created in the BoneJ2 project, now in [`imagej-ops`](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/eulerCharacteristic/EulerCorrection.java)
 
 ***
 ####Future
