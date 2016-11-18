@@ -1,7 +1,7 @@
-This is the main page for the technical specifications for the plugins in BoneJ2. The specifications list the principles of the implementation and explain the differences to BoneJ1.
+This is the main page of the technical specification for BoneJ2 - a collection of plugins for [Fiji](http://imagej.net/Fiji)/[ImageJ2](http://imagej.net/ImageJ2). Most of the project's code reimplement functionality from [BoneJ1](https://github.com/bonej-org/bonej). However the code has been heavily refactored to improve quality among other things. A lot of it has been moved away from the BoneJ packages to other components such as [`net.imagej.ops`](https://github.com/imagej/imagej-ops/tree/master/src/main/java/net/imagej/ops) and [`org.scijava`](https://github.com/scijava/scijava-common).
 
-## Wrappers & Tools
-This is a list plugins and tools in the BoneJ2 project. Note that the implementation of a tool may consist of several classes. The BoneJ2 plugins in the menus visible to the user are just simple wrappers that call code from elsewhere. We hope to offload as much code as possible to core artefacts such as `imagej-ops` and `scifio`. 
+## Ops and wrapper plugins
+This is the list plugins in BoneJ2. The plugins in the menus visible to the user are just simple wrappers that call [ops](http://imagej.net/ImageJ_Ops) from elsewhere. The role of the wrappers is just to present the results of the ops in a familiar manner to skeletal biologists. We wanted to offload code in this way to make BoneJ2 lightweight, and to make the generally applicable algorithms available for all ImageJ users and developers.
 
 ### General rules for wrappers
 * Calibration is assumed linear ([`CalibratedAxis.averageScale()`](http://javadoc.imagej.net/ImageJ/net/imagej/axis/CalibratedAxis.html#averageScale-double-double-) does not vary)
@@ -19,16 +19,16 @@ This is a list plugins and tools in the BoneJ2 project. Note that the implementa
 [**ElementFraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction) 
 
 **Erode/Dilate**
-* Use Erode/Dilate commands from vanilla ImageJ2, no need to implement
+* Use Erode/Dilate commands from vanilla ImageJ2, no wrappers or implementation needed
 
 **Help**
 * Menu path: _Help>About Plugins>BoneJ2_
-* Uses `PlatformService` to open the bundled HTML user documentation in the default browser (doesn't use Java window like in BoneJ1)
+* Uses `PlatformService` to open HTML user documentation in the default browser (doesn't use Java window like in BoneJ1)
 
 [**Isosurface**](https://github.com/bonej-org/BoneJ2/wiki/Isosurface)
 
 **Kontron IMG**
-* The BoneJ1 plugin that offered support for the Kontron IMG has been reimplemented as [a part of SCIFIO](https://github.com/scifio/scifio/pull/335). Thus vanilla ImageJ now supports the format.
+* The BoneJ1 plugin that offered support for the Kontron IMG files has been reimplemented as [a part of SCIFIO](https://github.com/scifio/scifio/pull/335). Thus vanilla ImageJ now supports the format, and these files can be opened just like any other.
 * Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
 
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
@@ -36,8 +36,9 @@ This is a list plugins and tools in the BoneJ2 project. Note that the implementa
 [**SurfaceFraction**](https://github.com/bonej-org/BoneJ2/wiki/Surface-fraction)
 
 **Test Images**
-* A set of tools for creating test images for integration tests 
 * Menu path: _Plugins>BoneJ>Test Images_
+* A set of tools for creating test images for integration tests 
+* Forms its own Maven artefact, which won't be deployed in BoneJ2 user releases
 * Based on the methods in the [`TestDataMaker`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java) class
 * Produce `ImgPlus<BitType>` images which are binary images
 * Option for adding calibration
@@ -49,7 +50,7 @@ This is a list plugins and tools in the BoneJ2 project. Note that the implementa
 [**TriplePointAngles**](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles)
 
 ## Utilities
-A list of utilities used by the wrappers and other classes in the BoneJ2
+A list of utilities used by the wrappers and other classes in BoneJ2
 
 [**ResultsInserter**](https://github.com/bonej-org/BoneJ2/wiki/ResultsInserter)
 
