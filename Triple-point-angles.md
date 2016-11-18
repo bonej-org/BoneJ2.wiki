@@ -1,4 +1,4 @@
-This page documents the technical specifications for the `TriplePointAnglesWrapper` plugin and `TriplePointAngles`  Op. 
+This page documents the technical specifications for the `TriplePointAnglesWrapper` plugin and `TriplePointAngles`  op. For example, the tool can be used to analyse the geometry of trabecular bone samples.
 
 First the wrapper skeletonises the input image by calling the [Skeletonize3D](http://imagej.net/Skeletonize3D) plugin. Then it feeds the result to [AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton), which creates an array of graphs from the skeletons in the image. Each graph describes one skeleton. They consist of edges and vertices (or nodes). Each edge describes a branch in the skeleton and vertices the branching and end points. 
 
