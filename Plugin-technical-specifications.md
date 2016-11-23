@@ -3,15 +3,6 @@ This is the main page of the technical specification for BoneJ2 - a collection o
 ## Ops and wrapper plugins
 This is the list plugins in BoneJ2. The plugins in the menus visible to the user are just simple wrappers that call [ops](http://imagej.net/ImageJ_Ops) from elsewhere. The role of the wrappers is just to present the results of the ops in a familiar manner to skeletal biologists. We wanted to offload code in this way to make BoneJ2 lightweight, and to make the generally applicable algorithms available for all ImageJ users and developers.
 
-### General rules for wrappers
-* Calibration is assumed linear ([`CalibratedAxis.averageScale()`](http://javadoc.imagej.net/ImageJ/net/imagej/axis/CalibratedAxis.html#averageScale-double-double-) does not vary)
-* Settings persist between sessions unless otherwise specified
-* Results are in calibrated units
-* Wrappers are ImageJ2 [commands](http://imagej.net/Writing_plugins#Commands)  
-* Must not show message dialogs when run in headless mode (no GUI) or batch mode
-* Must log errors/exceptions using ImageJ `LogService`
-* Must gather usage data, but only if the user has opted in
-
 [**Analyse skeleton**](https://github.com/bonej-org/BoneJ2/wiki/Analyse-skeleton-wrapper)
 
 [**Connectivity**](https://github.com/bonej-org/BoneJ2/wiki/Connectivity-specification)
@@ -60,6 +51,8 @@ A list of utilities used by the wrappers and other classes in BoneJ2
 * Plugins need to written either in the style of ImageJ1 or ImageJ2. You can’t really mix and match the best of both worlds, or write “transitive” versions of the plugins, where only part of the functionality is written in the new way. This is because backwards compatibility in ImageJ2 is very complicated.
 * BoneJ2 and macros: ImageJ2 is moving away from the ImageJ macro language. Have to learn one of the scripting languages ImageJ2 supports, and figure out how macros are supposed to work with BoneJ2.
 * Gathering usage data: Apparently ImageJ2 offers a `UsageService` class, but the community reacted negatively to it. Should BoneJ2 use a modified version of the [`UsageReporter`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/UsageReporter.java) class from BoneJ1, or utilize `UsageService` once its issues have been solved?
-* Should BoneJ2 have a bug reporting mechanism integrated to ImageJ2? For example, by somehow using the [Report a Bug plugin](http://imagej.net/Report_a_Bug)?
+* Bug reporting mechanism 
+  - [Report a Bug plugin](http://imagej.net/Report_a_Bug)?
+  - Error logging with `LogService`
 * Should the run-time help for BoneJ2 inform how users should cite it or its plugins? (Should be coded as a mechanism in ImageJ2)
 * Headless mode
