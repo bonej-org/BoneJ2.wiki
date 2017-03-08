@@ -25,6 +25,13 @@ This is the list plugins in BoneJ2. The plugins in the menus visible to the user
 * Can open images by dragging and dropping
 * Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
 
+**Scanco ISQ**
+* The BoneJ1 plugin that offered support for the Scanco ISQ files has been reimplemented as [a part of SCIFIO](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
+* Works in ImageJ "out-of-the-box" when [SCIFIO is enabled](http://imagej.net/SCIFIO)
+* Supports arbitrarily large images
+* Can open images by dragging and dropping
+* Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
+
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
 **Stratec pQCT**
@@ -67,3 +74,7 @@ A list of utilities used by the wrappers and other classes in BoneJ2
   - Error logging with `LogService`
 * Should the run-time help for BoneJ2 inform how users should cite it or its plugins? (Should be coded as a mechanism in ImageJ2)
 * Headless mode
+* How to deal with UI inconsistencies (output parameters should open automatically, but don't)
+* ImageJ status messages in ImageJ2?
+* ResultsTable in ImageJ2?
+* Interoperation with other tools in the [ecosystem](http://imagej.net/SciJava)
