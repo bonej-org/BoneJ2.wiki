@@ -1,17 +1,18 @@
 This page lists various guides for people who want to contributing code to BoneJ2, and write ImageJ2 ops and plugins.
 
-* Installing ImageJ
-* Java 8, streams, and lambdas
+* Java 8
+* Git
 * Maven
 * ImageJ2 plugins & ops
 * Developing with your favourite IDE
 * BoneJ2 code design
 * [Code style guidelines for contributors](https://github.com/bonej-org/BoneJ2/wiki/Code-style-guidelines)
-* How to contribute with Git
-* Hacks and workarounds in BoneJ2
+* How to contribute
+* [Testing your plugins in an ImageJ installation](https://github.com/bonej-org/BoneJ2/wiki/Testing-plugins-in-ImageJ)
 
 ## Advanced topics
-* Contributing to `imagej-ops`
-* Contributing image formats
+* Adding Ops to `imagej-ops`
+* Adding image formats to SCIFIO
+* Adding file formats to SciJava
 
 
