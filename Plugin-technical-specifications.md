@@ -19,10 +19,21 @@ This is the list plugins in BoneJ2. The plugins in the menus visible to the user
 [**Isosurface**](https://github.com/bonej-org/BoneJ2/wiki/Isosurface)
 
 **Kontron IMG**
-* The BoneJ1 plugin that offered support for the Kontron IMG files has been reimplemented as [a part of SCIFIO](https://github.com/scifio/scifio/pull/335). Thus vanilla ImageJ now supports the format, and these files can be opened just like any other.
+* The BoneJ1 plugin that offered support for the Kontron IMG files has been reimplemented as [a part of SCIFIO](https://github.com/scifio/scifio/pull/335)
+* Works in ImageJ "out-of-the-box" when [SCIFIO is enabled](http://imagej.net/SCIFIO)
+* Supports arbitrarily large images
+* Can open images by dragging and dropping
 * Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
 
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
+
+**Stratec pQCT**
+* The BoneJ1 plugin that offered support for the Stratec pQCT files has been reimplemented as [a part of SCIFIO](https://github.com/scifio/scifio/pull/338)
+* Works in ImageJ "out-of-the-box" when [SCIFIO is enabled](http://imagej.net/SCIFIO)
+* Supports arbitrarily large images
+* Can open images by dragging and dropping
+* When using [legacy UI](http://imagej.net/Compatibility#The_ImageJ_legacy_UI), doesn't work with ```ij-1.50e.jar``` or older. Tested successfully with ```ij-1.51g.jar```.
+* Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
 
 [**SurfaceFraction**](https://github.com/bonej-org/BoneJ2/wiki/Surface-fraction)
 
