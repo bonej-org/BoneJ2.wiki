@@ -12,9 +12,10 @@ Install Maven with your favourite package management tool such as [Synaptic](htt
  * Verify your installation by typing ```mvn -version```
 
 #### Windows
-I recommend installing [Chocolatey](https://chocolatey.org/), since they make installing and updating Maven much easier
+I recommend installing [Chocolatey](https://chocolatey.org/), since it'll make installing and updating Maven much easier
 * Open command line in [administrator mode](https://www.howtogeek.com/194041/how-to-open-the-command-prompt-as-administrator-in-windows-8.1/)
 * Type ```choco install maven```
+* If you don't want to use Chocolatey...
 
 #### Mac
 Please refer to this [guide](https://www.mkyong.com/maven/install-maven-on-mac-osx/)
