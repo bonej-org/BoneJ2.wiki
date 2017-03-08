@@ -2,7 +2,7 @@ This page lists various guides for people who want to contributing code to BoneJ
 
 * Java 8
 * Git
-* Maven
+* [Maven](https://github.com/bonej-org/BoneJ2/wiki/Maven)
 * ImageJ2 plugins & ops
 * Developing with your favourite IDE
 * BoneJ2 code design
