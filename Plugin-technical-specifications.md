@@ -12,6 +12,8 @@ This is the list plugins in BoneJ2. The plugins in the menus visible to the user
 **Erode/Dilate**
 * Use Erode/Dilate commands from vanilla ImageJ2, no wrappers or implementation needed
 
+**Fractal Count**
+
 **Help**
 * Menu path: _Help>About Plugins>BoneJ2_
 * Uses `PlatformService` to open HTML user documentation in the default browser (doesn't use Java window like in BoneJ1)
