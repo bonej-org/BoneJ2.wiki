@@ -3,6 +3,7 @@ Installing your plugin on a local copy of ImageJ is the ultimate test for your s
   2. Ensuring that your code can be built reproducibly
   3. Checking that your code can be built quickly and automatically
   4. Figuring out which exact dependencies you need
+
 Before completing this guide, you need to know how to install [ImageJ](http://imagej.net/Downloads#Installation), and how to use [Maven](https://github.com/bonej-org/BoneJ2/wiki/Maven).
 
 It's recommended to have a separate copy of [plain ImageJ](http://downloads.imagej.net/ImageJ2-20160205.zip) (not Fiji) for testing purposes. Firstly because having less plugins makes it easier to solve potential issues, and secondly because your plugin might have overriding dependencies that corrupt the installation.
