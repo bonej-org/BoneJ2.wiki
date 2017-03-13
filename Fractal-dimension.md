@@ -33,8 +33,8 @@ This plugin estimates the fractal dimension of a binary image by applying the in
 ###FractalsDimensionsOp
 * A unary function op
 * Inputs
-  * RandomAccessibleInterval<B extends BooleanType<B>>
-* Outputs List<ValuePair<Double, Double>>
+  * ```RandomAccessibleInterval<B extends BooleanType<B>>```
+* Outputs ```List<ValuePair<Double, Double>>```
 
 ####Future
 * User documentation
