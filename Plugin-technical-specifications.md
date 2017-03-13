@@ -7,7 +7,7 @@ This is the list plugins in BoneJ2. The plugins in the menus visible to the user
 
 [**Connectivity**](https://github.com/bonej-org/BoneJ2/wiki/Connectivity-specification)
 
-[**ElementFraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction) 
+[**Element fraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction) 
 
 **Erode/Dilate**
 * Use Erode/Dilate commands from vanilla ImageJ2, no wrappers or implementation needed
@@ -44,7 +44,7 @@ This is the list plugins in BoneJ2. The plugins in the menus visible to the user
 * When using [legacy UI](http://imagej.net/Compatibility#The_ImageJ_legacy_UI), doesn't work with ```ij-1.50e.jar``` or older. Tested successfully with ```ij-1.51g.jar```.
 * Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
 
-[**SurfaceFraction**](https://github.com/bonej-org/BoneJ2/wiki/Surface-fraction)
+[**Surface fraction**](https://github.com/bonej-org/BoneJ2/wiki/Surface-fraction)
 
 **Test Images**
 * Menu path: _Plugins>BoneJ>Test Images_
@@ -58,7 +58,7 @@ This is the list plugins in BoneJ2. The plugins in the menus visible to the user
 
 [**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/ThicknessWrapper)
 
-[**TriplePointAngles**](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles)
+[**Triple point angles**](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles)
 
 ## Utilities
 A list of utilities used by the wrappers and other classes in BoneJ2
