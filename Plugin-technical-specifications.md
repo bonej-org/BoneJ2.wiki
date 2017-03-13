@@ -12,7 +12,7 @@ This is the list plugins in BoneJ2. The plugins in the menus visible to the user
 **Erode/Dilate**
 * Use Erode/Dilate commands from vanilla ImageJ2, no wrappers or implementation needed
 
-**Fractal Count**
+[**Fractal count**](https://github.com/bonej-org/BoneJ2/wiki/Fractal-count)
 
 **Help**
 * Menu path: _Help>About Plugins>BoneJ2_
@@ -77,6 +77,6 @@ A list of utilities used by the wrappers and other classes in BoneJ2
 * Should the run-time help for BoneJ2 inform how users should cite it or its plugins? (Should be coded as a mechanism in ImageJ2)
 * Headless mode
 * How to deal with UI inconsistencies (output parameters should open automatically, but don't)
-* ImageJ status messages in ImageJ2?
+* ImageJ status messages with ```StatusService```
 * ResultsTable in ImageJ2?
 * Interoperation with other tools in the [ecosystem](http://imagej.net/SciJava)
