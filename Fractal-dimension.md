@@ -40,5 +40,5 @@ This plugin estimates the fractal dimension of a binary image by applying the in
 * User documentation
 * Usage reporting
 * Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
-* Library for finding linear regression line of _log(n) / log(m)_, i.e. fractal dimension. Use ```ij.measure.CurveFitter``` still, or maybe new Op?
+* [Library](http://commons.apache.org/proper/commons-math/userguide/fitting.html) for finding linear regression line of _log(n) / log(m)_, i.e. fractal dimension. Use ```ij.measure.CurveFitter``` still, or maybe new Op?
 * Plotting graphs from results
