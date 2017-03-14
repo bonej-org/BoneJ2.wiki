@@ -76,7 +76,8 @@ A list of utilities used by the wrappers and other classes in BoneJ2
   - Error logging with `LogService`
 * Should the run-time help for BoneJ2 inform how users should cite it or its plugins? (Should be coded as a mechanism in ImageJ2)
 * Headless mode
-* How to deal with UI inconsistencies (output parameters should open automatically, but don't)
+* How to deal with inconsistencies between UIs?
+* SciJava UI: populating ImagePlus @Paremeters, or resolving conversion issues between composite ImagePlus / Dataset
 * ImageJ status messages with ```StatusService```
-* ResultsTable in ImageJ2?
+* Replacing calls to ResultsTable in ImageJ2?
 * Interoperation with other tools in the [ecosystem](http://imagej.net/SciJava)
