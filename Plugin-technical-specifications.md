@@ -81,3 +81,6 @@ A list of utilities used by the wrappers and other classes in BoneJ2
 * ImageJ status messages with ```StatusService```
 * Replacing calls to ResultsTable in ImageJ2?
 * Interoperation with other tools in the [ecosystem](http://imagej.net/SciJava)
+* Display full SCIFIO image metadata to user
+  - E.g. from Scanco ISQ, Kontron, Stratec pCQT...
+  - Either follow up developments in ImageJ2 UI, or create a purpose built command
