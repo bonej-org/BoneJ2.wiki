@@ -1,6 +1,6 @@
 This page lists various guides for people who want to contributing code to BoneJ2, and write ImageJ2 ops and plugins.
 
-* Chocolatey & Windows[https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-and-Windows]
+* [Chocolatey & Windows](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-and-Windows)
 * Java 8
 * Git
 * [Maven](https://github.com/bonej-org/BoneJ2/wiki/Maven)
