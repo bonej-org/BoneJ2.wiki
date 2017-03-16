@@ -3,7 +3,7 @@ Isosurface creates a surface mesh from the given 3D binary image, and then calcu
 * [BoneJ1 documentation](http://bonej.org/isosurface)
 * [BoneJ1 source](https://github.com/bonej-org/bonej/blob/master/src/org/doube/bonej/MeasureSurface.java)
 
-###IsosurfaceWrapper
+### IsosurfaceWrapper
 * Menu path: _Plugins>BoneJ>Isosurface_
 * Inputs
   - `ImgPlus<T extends RealType<T> & NativeType<T>> inputImage`
@@ -14,7 +14,7 @@ Isosurface creates a surface mesh from the given 3D binary image, and then calcu
   - `SurfaceMask` in `org.bonej.ops` (will be replaced by ops in `imagej-ops`)
   - `DefaultMarchingCubes` in `net.imagej.ops`
   
-######Setup dialog
+###### Setup dialog
 * Options
   - exportSTL (boolean)
     + Label: _Export STL file(s)_
@@ -25,7 +25,7 @@ Isosurface creates a surface mesh from the given 3D binary image, and then calcu
     + Tooltip: _Open help web page_
     + Widget: _Button_
 
-######Messages
+###### Messages
 * If there's no image open
   - Show an error dialog 
   - Abort the run
@@ -47,12 +47,12 @@ Isosurface creates a surface mesh from the given 3D binary image, and then calcu
 
 *Calibration is unknown if spatial axes have incompatible units, have no units, or are not linear
 
-######Results table
+###### Results table
 * Column headers: _Surface area_ 
 * Must show the unit of the area (mm^2) in the results table. If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit)
 * Shows results for each channel / frame in the hyperstack image on its own row. For example, a hyperstack with 3 channels and 5 frames produces 3 * 5 = 15 results.
 
-######STL files
+###### STL files
 * Saves surface meshes in binary STL format
 * Saves a file for each 3D surface in a hyperstack, e.g. 2 frames and 2 channels creates 4 `.stl` files
 * Files are saved in little endian order
@@ -63,7 +63,7 @@ Isosurface creates a surface mesh from the given 3D binary image, and then calcu
 * Supports only binary images
 
 ***
-####Future
+#### Future
 * User documentation for BoneJ2
 * Usage reporting
 * Support for other than binary images
