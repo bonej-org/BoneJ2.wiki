@@ -9,7 +9,7 @@ Both Euler characteristic and correction were implemented as independent ops. Ca
 * [BoneJ1 documentation](http://bonej.org/connectivity)
 * [BoneJ1 source](https://github.com/rimadoma/bonej/blob/testing/src/org/doube/bonej/Connectivity.java)
 
-###Connectivity wrapper
+### Connectivity wrapper
 * Menu path: _Plugins>BoneJ>Connectivity_
 * Inputs
   - ImgPlus<UnsignedByteType> inputImage
@@ -19,10 +19,10 @@ Both Euler characteristic and correction were implemented as independent ops. Ca
   - [`EulerCharacteristic26NFloating`](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/eulerCharacteristic/EulerCharacteristic26NFloating.java) in `net.imagej.ops.topology`
   - [`EulerCorrection`](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/eulerCharacteristic/EulerCorrection.java) in `net.imagej.ops.topology`
   
-######Setup dialog
+###### Setup dialog
 * No setup dialog
 
-######Messages
+###### Messages
 * If there's no image open
   - Show an error dialog 
   - Abort the run
@@ -39,15 +39,15 @@ Both Euler characteristic and correction were implemented as independent ops. Ca
 
 *Calibration is unknown if spatial axes have no units, have incompatible units, or are not linear
 
-######Results table
+###### Results table
 * Column headers: _Euler char. (χ)_, _Corrected Euler (χ + Δχ)_, _Connectivity_, _Conn. density_  
 * Must show the unit of the connectivity density (mm^3) in the results table. If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit).
 * Shows results for each channel / frame in the hyperstack image on its own row. For example, a hyperstack with 3 channels and 5 frames produces 3 * 5 = 15 results.
 
-######Differences from BoneJ1
+###### Differences from BoneJ1
 * Supports hyper stacks, i.e. 3D images with channels and/or time frames
 
-###Euler characteristic (χ) op
+### Euler characteristic (χ) op
 * Location: `net.imagej.ops.topology.eulerCharacteristic`
 * A unary hybrid computer/function op
 * Inputs
@@ -60,7 +60,7 @@ Both Euler characteristic and correction were implemented as independent ops. Ca
 * Implements the same algorithm by [Toriwaki & Yonekura](http://www.scipress.org/journals/forma/abstract/1703/17030183.html) as in BoneJ1
 * Fails op matching if the input image doesn't have three dimensions
 
-###Euler correction (Δχ) op
+### Euler correction (Δχ) op
 * Location: `net.imagej.ops.topology.eulerCharacteristic`
 * A unary hybrid computer/function op
 * Inputs
@@ -72,7 +72,7 @@ Both Euler characteristic and correction were implemented as independent ops. Ca
 * Fails op matching if input `ImgPlus` doesn't have three dimensions because the algorithm is only defined for 3D binary images.
 
 ***
-####Future
+#### Future
 * User documentation
 * Usage reporting
 * Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
