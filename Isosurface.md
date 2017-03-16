@@ -57,7 +57,7 @@ Isosurface creates a surface mesh from the given 3D binary image, and then calcu
 * Saves a file for each 3D surface in a hyperstack, e.g. 2 frames and 2 channels creates 4 `.stl` files
 * Files are saved in little endian order
 
-######Differences from BoneJ1
+###### Differences from BoneJ1
 * Supports hyper stacks, i.e. 3D images with channels and/or time frames
 * Results differ because of different implementations of the algorithms used
 * Supports only binary images
