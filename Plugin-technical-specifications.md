@@ -12,7 +12,7 @@ This is the list plugins in BoneJ2. The plugins in the menus visible to the user
 **Erode/Dilate**
 * Use Erode/Dilate commands from vanilla ImageJ2, no wrappers or implementation needed
 
-[**Fractal count**](https://github.com/bonej-org/BoneJ2/wiki/Fractal-count)
+[**Fractal dimension**](https://github.com/bonej-org/BoneJ2/wiki/Fractal-dimension)
 
 **Help**
 * Menu path: _Help>About Plugins>BoneJ2_
