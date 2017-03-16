@@ -36,7 +36,7 @@ Skeletonize3D creates a [topological skeleton](https://en.wikipedia.org/wiki/Top
 * The title of the output image is "Skeleton of _\<title of input image\>_" 
 * If input image has an inverted LUT (background white, foreground black), the LUT of the output image must be inverted
 
-####### Differences from BoneJ1
+###### Differences from BoneJ1
 * `Skeletonize3D_` is included via Maven instead of packaging it in org.bonej.*
 * Renamed from _Skeletonise 3D_ in BoneJ1, because the plugin can be used for 2D images as well
 * Supports hyper stacks
