@@ -6,9 +6,8 @@ This page lists various guides for people who want to contributing code to BoneJ
 * [Maven](https://github.com/bonej-org/BoneJ2/wiki/Maven)
 * ImageJ2 plugins & ops
 * Developing with your favourite IDE
-* BoneJ2 code design
-* [Code style guidelines for contributors](https://github.com/bonej-org/BoneJ2/wiki/Code-style-guidelines)
-* How to contribute
+* BoneJ2 design
+* (How to contribute)[https://github.com/bonej-org/BoneJ2/wiki/Contribution-guide]
 * [Testing your plugins in an ImageJ installation](https://github.com/bonej-org/BoneJ2/wiki/Testing-plugins-in-ImageJ)
 
 ## Advanced topics
