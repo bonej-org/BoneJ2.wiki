@@ -84,3 +84,4 @@ A list of utilities used by the wrappers and other classes in BoneJ2
 * Display full SCIFIO image metadata to user
   - E.g. from Scanco ISQ, Kontron, Stratec pCQT...
   - Either follow up developments in ImageJ2 UI, or create a purpose built command
+* Rename wrapperPlugins artefact / package to DPL (domain presentation layer)
