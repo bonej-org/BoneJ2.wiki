@@ -1,4 +1,5 @@
-This plugin estimates the fractal dimension of a binary image by applying the interval-counting algorithm. Intervals of diminishing size are scanned over the image and the number of intervals of each size containing foreground is counted. As the interval size decreases, the proportion of foreground increases in a fractal structure.
+This plugin estimates the fractal dimension of the surface or outline a binary image by applying an interval-counting algorithm. The outline of the image is created by removing all the elements whose each neighbour
+is foreground (a neighbourhood in 2D is 8-connected and 3D 26-connected). In the counting algorithm intervals of diminishing size are scanned over the image and the number of intervals of each size containing foreground is counted. As the interval size decreases, the proportion of foreground increases in a fractal structure.
 
 * [BoneJ1 documentation](http://bonej.org/fractal)
 * [BoneJ1 source](https://github.com/bonej-org/bonej/blob/master/src/org/doube/bonej/FractalBoxCounter.java)
@@ -60,13 +61,23 @@ This plugin estimates the fractal dimension of a binary image by applying the in
 ###### Differences from BoneJ1
 * Supports hyper-stacks (channels and frames processed as 3D sub-spaces)
 
-### ForegroundBoxCountingOp
-* A unary function op
-* Scans boxes of diminishing size are over the interval and the number of boxes of each size containing foreground is counted. As the box size decreases, the proportion of boxes containing foreground increases in a fractal structure. Can be used to estimate fractal dimension.
+### OutlineOp
+* Reduces the image to it's outline, i.e. it removes the elements which have only foreground neighbours
+* A [UnaryHybridCFI](http://javadoc.imagej.net/ImageJ/net/imagej/ops/special/hybrid/UnaryHybridCFI.html) op
 * Inputs
-  - ```RandomAccessibleInterval<B extends BooleanType<B>> inputImage```
+  - `RandomAccessibleInterval<B extends BooleanType<B>> interval`
+* Outputs 
+  - `RandomAccessibleInterval<BitType> outline`
+
+### ForegroundIntervalCountingOp
+* Scans intervals of diminishing size over the given space. Counts the number of intervals of each size containing foreground. As the size decreases, the proportion of intervals containing foreground increases in a fractal structure. Can be used to estimate fractal dimension.
+* Inputs
+  - ```RandomAccessibleInterval<B extends BooleanType<B>> space```
+  - `Integer minIntervalSize`
+  - `Integer maxIntervalSize`
+  - `Double scalingFactor`
 * Outputs ```List<ValuePair<DoubleType, DoubleType>>```
-  - A list of _(log(n), -log(m))_ value pairs, where _n = number of boxes sampled before foreground was found_, and _m = minimum size of the boxes reached_
+  - A list of _(log(n), -log(m))_ value pairs, where _n = number of intervals sampled before foreground was found_, and _m = minimum size of the intervals reached_
 * Returns a ```DoubleType``` ```Pair``` instead of ```Double``` since the former is mutable, and can thus be chained with other ops
 
 #### Future
