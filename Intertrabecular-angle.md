@@ -52,6 +52,7 @@ This page documents the technical specifications for the `IntertrabecularAngleWr
 * If the input image is not 8-bit binary colour
   + show an error dialog
   + abort the run
+  + this check is necessary as skeletonise crashes if condition is not met
 * If the image was skeletonised
   + show an info dialog
 * If the image couldn't be skeletonised (`Graph[]` == null)
@@ -59,13 +60,10 @@ This page documents the technical specifications for the `IntertrabecularAngleWr
   + abort the run
 * If the skeleton contains triple points with circular edges
   + show a warning dialog
-* If _PlatformService_ cannot open the help page
-  + show an error dialog 
-  + log an error message
+  + this warning helps explain any Inf values found in the results
 
 ###### Results
-* Show all three angles of each triple point in each skeleton 
-* Column headers "Skeleton #", "Triple point #", "α (rad)", "β (rad)", "γ (rad)"
+* A table with the valence as a heading followed by all angles around vertices with that valence. Appropriate for export via copy-paste or to csv for further analysis.
 
 ###### Differences from BoneJ1
 * Did not exist in BoneJ1
@@ -93,3 +91,4 @@ This page documents the technical specifications for the `IntertrabecularAngleWr
 
 ### NPoint class
 
+`NPoint` is a helper class for the [`NPointAngles Op`](https://github.com/bonej-org/BoneJ2/wiki/Intertrabecular-angle#npointangles-op). It contains a vertex from an `AnalyzeSkeleton_` graph and a list of `VectorsAngle`s. `VectorAngle` is a small helper class containing two vectors and the angle between them, keeping them consistent at all times.
