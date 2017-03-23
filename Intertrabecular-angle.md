@@ -87,7 +87,7 @@ This page documents the technical specifications for the `IntertrabecularAngleWr
   - `Map<Integer, List<Vertex>>>` - a map from a key (the valence) to the list of vertices with that valence.
   - `Integer measurementPoint` - if `-1` use vertex-to-vertex, else use the value for nth point measurement mode
 * Outputs
-  - `Map<List<NPoint>>` - a map from a key (the valence) to a list of NPoints (See below). 
+  - `Map<List<NPoint>>` - a map from a key (the valence) to a list of NPoints (See [below](https://github.com/bonej-org/BoneJ2/wiki/Intertrabecular-angle#npoint-class)). 
 * Calculates angles in radians
 
 
