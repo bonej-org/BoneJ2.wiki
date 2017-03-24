@@ -61,24 +61,38 @@ is foreground (a neighbourhood in 2D is 8-connected and 3D 26-connected). In the
 ###### Differences from BoneJ1
 * Supports hyper-stacks (channels and frames processed as 3D sub-spaces)
 
-### OutlineOp
-* Reduces the image to it's outline, i.e. it removes the elements which have only foreground neighbours
-* A [UnaryHybridCFI](http://javadoc.imagej.net/ImageJ/net/imagej/ops/special/hybrid/UnaryHybridCFI.html) op
-* Inputs
-  - `RandomAccessibleInterval<B extends BooleanType<B>> interval`
+### Hollow Op
+* Hollows out all the objects in an image. Only those elements that have at least one background neighbour are copied to the output
+* The image can have any number of dimensions
+* A [UnaryHybridCF](http://javadoc.imagej.net/ImageJ/net/imagej/ops/special/hybrid/UnaryHybridCF.html) op
+* Input
+  - [`RandomAccessibleInterval`](http://javadoc.imagej.net/ImgLib2/net/imglib2/RandomAccessibleInterval.html)[`<BitType>`](http://javadoc.imagej.net/ImgLib2/net/imglib2/type/logic/BitType.html) `input`
+* Other input @Parameters
+  - `boolean excludeEdges`
+    + Controls whether elements on stack edges are considered kept or not 
+    + `required: false`
 * Outputs 
-  - `RandomAccessibleInterval<BitType> outline`
+  - `RandomAccessibleInterval<BitType> output`
 
-### ForegroundIntervalCountingOp
+### BoxCount Op
 * Scans intervals of diminishing size over the given space. Counts the number of intervals of each size containing foreground. As the size decreases, the proportion of intervals containing foreground increases in a fractal structure. Can be used to estimate fractal dimension.
-* Inputs
-  - ```RandomAccessibleInterval<B extends BooleanType<B>> space```
+* The interval can have any number of dimensions
+* A [UnaryFunctionOp](http://javadoc.imagej.net/ImageJ/net/imagej/ops/special/function/UnaryFunctionOp.html)
+* Input
+  - [`RandomAccessibleInterval`](http://javadoc.imagej.net/ImgLib2/net/imglib2/RandomAccessibleInterval.html)
+[`<BitType>`](http://javadoc.imagej.net/ImgLib2/net/imglib2/type/logic/BitType.html) `space`
+* Other input @Parameters
   - `Integer minIntervalSize`
+    + minimum size of interval in pixels before counting is stopped
+    + `required: false`
   - `Integer maxIntervalSize`
+    + starting size of interval in pixels
   - `Double scalingFactor`
-* Outputs ```List<ValuePair<DoubleType, DoubleType>>```
-  - A list of _(log(n), -log(m))_ value pairs, where _n = number of intervals sampled before foreground was found_, and _m = minimum size of the intervals reached_
-* Returns a ```DoubleType``` ```Pair``` instead of ```Double``` since the former is mutable, and can thus be chained with other ops
+    + the constant used to scale the interval after each iteration
+* Output 
+  - `List<ValuePair<DoubleType, DoubleType>> points`
+    + A list of _(log(n), -log(m))_ value pairs, where _n = number of intervals sampled before foreground was found_, and _m = minimum size of the intervals reached_
+* Returns a [`DoubleType`](http://javadoc.imagej.net/ImgLib2/net/imglib2/type/numeric/real/DoubleType.html) [`ValuePair`](http://javadoc.imagej.net/ImgLib2/net/imglib2/util/ValuePair.html) instead of `Double` since the former is mutable, and can thus be chained with other ops
 
 #### Future
 * User documentation
