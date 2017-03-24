@@ -60,6 +60,7 @@ is foreground (a neighbourhood in 2D is 8-connected and 3D 26-connected). In the
 
 ###### Differences from BoneJ1
 * Supports hyper-stacks (channels and frames processed as 3D sub-spaces)
+* If your image has an inverted LUT, flip it back to normal. Otherwise foreground is interpreted as background!
 
 ### Hollow Op
 * Hollows out all the objects in an image. Only those elements that have at least one background neighbour are copied to the output
@@ -91,7 +92,7 @@ is foreground (a neighbourhood in 2D is 8-connected and 3D 26-connected). In the
     + the constant used to scale the interval after each iteration
 * Output 
   - `List<ValuePair<DoubleType, DoubleType>> points`
-    + A list of _(log(n), -log(m))_ value pairs, where _n = number of intervals sampled before foreground was found_, and _m = minimum size of the intervals reached_
+    + A list of _(log(n), -log(m))_ value pairs, where _n = number of intervals with foreground_, and _m = intervals size_
 * Returns a [`DoubleType`](http://javadoc.imagej.net/ImgLib2/net/imglib2/type/numeric/real/DoubleType.html) [`ValuePair`](http://javadoc.imagej.net/ImgLib2/net/imglib2/util/ValuePair.html) instead of `Double` since the former is mutable, and can thus be chained with other ops
 
 #### Future
