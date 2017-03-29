@@ -39,7 +39,7 @@ This page documents the technical specifications for the `IntertrabecularAngleWr
   + Edge point (int)
      - Label: _Edge point #_
      - Tooltip: _Ordinal of the edge point used for measuring_
-     - Widget: Slider
+     - Widget: Slider, min:1, default 1_
      - Setting doesn't persist
 * Other
   + _Help_-button
