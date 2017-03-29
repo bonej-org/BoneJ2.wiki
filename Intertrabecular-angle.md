@@ -66,7 +66,8 @@ This page documents the technical specifications for the `IntertrabecularAngleWr
 * A table with the valence as a heading followed by all angles around vertices with that valence. Appropriate for export via copy-paste or to csv for further analysis.
 
 ###### Differences from BoneJ1
-* Did not exist in BoneJ1
+* Did not exist per se in BoneJ1, but is a generalisation of TriplePointAngles
+* If measurementMode exceeds number of slabs in an edge, it now takes the opposite or end vertex (and not the last slab, as previously in TriplePointAngles).
 
 ### VertexValenceSorter Op
 * Location [`org.bonej.ops`](https://github.com/bonej-org/BoneJ2/tree/master/Modern/ops/src/main/java/org/bonej/ops)
