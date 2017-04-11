@@ -73,4 +73,4 @@ Isosurface creates a surface mesh from the given 3D binary image, and then calcu
 * Doesn't show correct results if axes calibrations differ
   - Create an Op that calculates the area of a DefaultMesh by calculating the calibrated areas of all their triangular facets. Apply formula 1/2|u x v| where (x,y,z) components of u,v have been multiplied by corresponding axes calibrations?
 * Warn if STL files have bad extension (!= .stl)
-* When [pull request](https://github.com/scijava/scijava-common/pull/247) to `scijava-common` goes through, use STL saving from there and remove implementation from wrapper
+* Follow developments in `imagej-mesh` and `ThreeDViewer`, and remove binary STL saving when provided by these tools
