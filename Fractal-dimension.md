@@ -1,6 +1,10 @@
-This plugin estimates the fractal dimension of the surface or outline a binary image by applying an interval-counting algorithm. The outline of the image is created by removing all the elements whose each neighbour
-is foreground (a neighbourhood in 2D is 8-connected and 3D 26-connected). In the counting algorithm intervals of diminishing size are scanned over the image and the number of intervals of each size containing foreground is counted. As the interval size decreases, the proportion of foreground increases in a fractal structure.
+This plugin estimates the fractal dimension of the outline of a binary image by applying a box-counting algorithm. The outline of the image is created by copying all the elements, which have at least one background neighbour (a neighbourhood in 2D is 8-connected and 3D 26-connected). 
 
+In the counting algorithm box grids of diminishing size are scanned over the image, and the number of boxes containing foreground is counted at each step. As the box size decreases and the grid becomes finer, the proportion of foreground boxes increases in a fractal structure. There's also an option to move the grid of boxes to find the best fitting one. The best fitting grid covers the objects in the image with least amount of boxes.
+
+The box counting algorithm a set of _(log(n), -log(m))_ points, where _n = number of boxes with foreground_, and _m = box size_. The points are then passed into a curve-fitting algorithm, which returns the slope of the linear function which describes them (regression fit). The slope is the fractal dimension. 
+
+* Original authors: [Per Christian Henden & Jens Bache-Wiig](http://www.pvv.org/~perchrh/imagej/fractal.html)
 * [BoneJ1 documentation](http://bonej.org/fractal)
 * [BoneJ1 source](https://github.com/bonej-org/bonej/blob/master/src/org/doube/bonej/FractalBoxCounter.java)
 
@@ -11,36 +15,36 @@ is foreground (a neighbourhood in 2D is 8-connected and 3D 26-connected). In the
 * Output parameters
   - none
 * Calls 
-  - FractalDimensionsOp
+  - [`Outline`](https://github.com/imagej/imagej-ops/pull/496) in `net.imagej.ops.morphology.outline`
+  - [`BoxCount`](https://github.com/imagej/imagej-ops/pull/494) in `net.imagej.ops.morphology.net.imagej.ops.topology` 
 
 ###### Setup dialog
 * Input parameters
   - ```boolean autoParameters```
     + Label: _Automatic parameters_
     + Tool tip: _Let the computer decide box sizes and scaling_
-    + Callback to show parameter values in ```autovalues```
-  - ```String autovalues```
-    + visibility = ItemVisibility.MESSAGE
-  - ```double startBoxSize```*
-    + Label: _Starting box size_
-    + Tool tip: _The relative size of the sampling box in the first iteration_
-    + Widget: _Slider, min: 0.0, max: 1.0, step: 1.0_
+    + Callback to set `startBoxSize`, `smallestBoxSize` and `scaleFactor` to automatic values
+    + If true, box sizes and scale factor are set to predetermined values
+  - ```long startBoxSize```
+    + Label: _Starting box size (px)_
+    + Tool tip: _The size of the sampling box in pixels in the first iteration_
+    + Widget: _Spin box, min: 1, step: 1_
     + Callback to check that ```smallestBoxSize <= startBoxSize```
-  - ```double smallestBoxSize```*
-    + Label: _Smallest box size_
-    + Tool tip: _Sampling box size where algorithm stops if no foreground is found_
-    + Widget: _Slider, min: 0.0, max: 1.0, step: 1.0_
+  - ```long smallestBoxSize```
+    + Label: _Smallest box size (px)_
+    + Tool tip: _Sampling box size in pixels where algorithm stops_
+    + Widget: _Spin box, min: 1, step: 1_
     + Callback to check that ```smallestBoxSize <= startBoxSize```
   - ```double scaleFactor```
-    + Label: _Box scale factor_
-    + Tool tip: _The factor used to multiply box on each iteration_
-    + Widget: _Slider, min: 0.0, max: 1.0, step: 0.01_
+    + Label: _Box scaling factor_
+    + Tool tip: _The scale down factor of the box size after each step_
+    + Widget: _Spin box, min: 1.001, step: 0.01_
   - ```int translations```
-    + Label: _Box translations_
-    + Tool tip: _How many times sampling box is moved and applied before scaling down_
-    + Widget: _Slider, min: 0.0, step: 1_
-
-\* Using relative values, because it's easier than setting slider max values to image dimensions. Also, this way values can be saved
+    + Label: _Grid translations_
+    + Tool tip: _How many times box grid is moved to find the best fit_
+    + Widget: _Slider, min: 0, step: 1_
+* Output parameters
+  - none
 * Other
   - _Help_
     + Tooltip: _Open help web page_
@@ -55,41 +59,47 @@ is foreground (a neighbourhood in 2D is 8-connected and 3D 26-connected). In the
   - Abort the run
 
 ###### Results
-* Prints the output of ```FractalDimensionsOp``` in the ResultTable
+* Prints the fractal dimension in the results table
   - Each channel / frame of a hyperstack is reported separately
 
 ###### Differences from BoneJ1
-* Supports hyper-stacks (channels and frames processed as 3D sub-spaces)
+* Option to set box sizes and scaling
+* Option to find the best fitting grid
+* Supports any n-dimensional image (hyperspace - e.g. channels and frames - processed as 3D sub-spaces)
 * If your image has an inverted LUT, flip it back to normal. Otherwise foreground is interpreted as background!
 
-### Hollow Op
-* Hollows out all the objects in an image. Only those elements that have at least one background neighbour are copied to the output
+### Outline Op
+* Location: `net.imagej.ops.morphology.outline`
+* "Hollows" all the objects in an image. Only those elements that have at least one background neighbour are copied to the output
 * The image can have any number of dimensions
-* A [UnaryHybridCF](http://javadoc.imagej.net/ImageJ/net/imagej/ops/special/hybrid/UnaryHybridCF.html) op
+* A [BinaryHybridCF](http://javadoc.imagej.net/ImageJ/net/imagej/ops/special/hybrid/BinaryHybridCF.html) op
 * Input
-  - [`RandomAccessibleInterval`](http://javadoc.imagej.net/ImgLib2/net/imglib2/RandomAccessibleInterval.html)[`<BitType>`](http://javadoc.imagej.net/ImgLib2/net/imglib2/type/logic/BitType.html) `input`
-* Other input @Parameters
-  - `boolean excludeEdges`
-    + Controls whether elements on stack edges are considered kept or not 
-    + `required: false`
+  - [`RandomAccessibleInterval<B>`](http://javadoc.imagej.net/ImgLib2/net/imglib2/RandomAccessibleInterval.html) input
+    + `<B>` is a generic type `<B extends BooleanType<B>>` (see [`BooleanType`](http://javadoc.imagej.net/ImgLib2/net/imglib2/type/BooleanType.html))
+  - `Boolean excludeEdges`
+    + Controls whether elements (with no background neighbours) on stack edges are considered kept or not
 * Outputs 
   - `RandomAccessibleInterval<BitType> output`
+     + The outlines of the objects in the input
+     + See [`BitType`](http://javadoc.imagej.net/ImgLib2/net/imglib2/type/BitType.html)
 
 ### BoxCount Op
-* Scans intervals of diminishing size over the given space. Counts the number of intervals of each size containing foreground. As the size decreases, the proportion of intervals containing foreground increases in a fractal structure. Can be used to estimate fractal dimension.
-* The interval can have any number of dimensions
+* Location `net.imagej.ops.morphology.net.imagej.ops.topology`
+* Applies the box counting algorithm on the given image (see intro)
+* The image can have any number of dimensions
 * A [UnaryFunctionOp](http://javadoc.imagej.net/ImageJ/net/imagej/ops/special/function/UnaryFunctionOp.html)
-* Input
-  - [`RandomAccessibleInterval`](http://javadoc.imagej.net/ImgLib2/net/imglib2/RandomAccessibleInterval.html)
-[`<BitType>`](http://javadoc.imagej.net/ImgLib2/net/imglib2/type/logic/BitType.html) `space`
-* Other input @Parameters
-  - `Integer minIntervalSize`
-    + minimum size of interval in pixels before counting is stopped
-    + `required: false`
-  - `Integer maxIntervalSize`
-    + starting size of interval in pixels
+* Inputs
+  - [`RandomAccessibleInterval<B>`](http://javadoc.imagej.net/ImgLib2/net/imglib2/RandomAccessibleInterval.html) input
+    + `<B>` is a generic type `<B extends BooleanType<B>>` (see [`BooleanType`](http://javadoc.imagej.net/ImgLib2/net/imglib2/type/BooleanType.html))
+* Other optional input @Parameters
+  - `Long minSize`
+    + minimum size of the obxes in pixels before counting is stopped
+  - `Long maxSize`
+    + starting size of the boxes in pixels
   - `Double scalingFactor`
     + the constant used to scale the interval after each iteration
+  - `Long gridMoves`
+    + number of times box grids are moved to find the best fit
 * Output 
   - `List<ValuePair<DoubleType, DoubleType>> points`
     + A list of _(log(n), -log(m))_ value pairs, where _n = number of intervals with foreground_, and _m = intervals size_
@@ -98,6 +108,5 @@ is foreground (a neighbourhood in 2D is 8-connected and 3D 26-connected). In the
 #### Future
 * User documentation
 * Usage reporting
-* Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
-* [Library](http://commons.apache.org/proper/commons-math/userguide/fitting.html) for finding linear regression line of _log(n) / log(m)_, i.e. fractal dimension. Use ```ij.measure.CurveFitter``` still, or maybe new Op?
 * Plotting graphs from results
+* Show _log(n) / log(m)_ as CSV text
