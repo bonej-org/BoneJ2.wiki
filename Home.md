@@ -6,6 +6,7 @@ This wiki documents high level technical details of BoneJ2 relevant for develope
 
 ### Wiki index
 * [Architecture and project description](https://github.com/bonej-org/BoneJ2/wiki/Architecture-and-project-description)
+* [Backlog](https://github.com/bonej-org/BoneJ2/wiki/Backlog)
 * [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
 * How to cite
 * [How to develop](https://github.com/bonej-org/BoneJ2/wiki/How-to-develop)
