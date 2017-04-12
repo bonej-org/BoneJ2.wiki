@@ -20,11 +20,6 @@ The box counting algorithm a set of _(log(n), -log(m))_ points, where _n = numbe
 
 ###### Setup dialog
 * Input parameters
-  - ```boolean autoParameters```
-    + Label: _Automatic parameters_
-    + Tool tip: _Let the computer decide box sizes and scaling_
-    + Callback to set `startBoxSize`, `smallestBoxSize` and `scaleFactor` to automatic values
-    + If true, box sizes and scale factor are set to predetermined values
   - ```long startBoxSize```
     + Label: _Starting box size (px)_
     + Tool tip: _The size of the sampling box in pixels in the first iteration_
@@ -43,6 +38,12 @@ The box counting algorithm a set of _(log(n), -log(m))_ points, where _n = numbe
     + Label: _Grid translations_
     + Tool tip: _How many times box grid is moved to find the best fit_
     + Widget: _Slider, min: 0, step: 1_
+  - ```boolean autoParameters```
+    + Label: _Automatic parameters_
+    + Tool tip: _Let the computer decide box sizes and scaling_
+    + Callback to set `startBoxSize`, `smallestBoxSize` and `scaleFactor` to automatic values
+    + If true, box sizes and scale factor are set to predetermined values based on image size.
+    + `persist: false` - there's no way the enforce automatic values on the saved parameters. This is because parameter initializers happen too early: the saved parameter values are loaded after them. Validaters happen too late: after the dialogue has been closed. Thus we make the user click the checkbox, which activates a callback that sets the parameters to the autovalues in the dialogue.
 * Output parameters
   - none
 * Other
