@@ -3,7 +3,7 @@
 #### boneJ-legacy
 ##### 3.0.0
 * Update to boneJ-legacy-plugins 2.0.0
-* Update to boneJ-legacy-util x.x.x
+* Update to boneJ-legacy-pqct 1.1.0
 
 ##### 2.0.0
 * Update to boneJ-legacy-plugins 1.1.0
@@ -16,13 +16,16 @@
 
 #### boneJ-legacy-plugins
 ##### 2.0.0
-* `MeasureSurface` deprecated and removed from plugins.config
-* `Connectivity` deprecated and removed from plugins.config
 * `AnalyzeSkeleton` deleted
-* `Skeletonise` deleted
+* `Connectivity` deprecated and removed from plugins.config
+* `FractalBoxCounter` deprecated and removed from plugins.config
+* `Help` deleted
+* `ISQReader` deprecated and removed from plugins.config
+* `KontronIMGReader` deprecated and removed from plugins.config
+* `MeasureSurface` deprecated and removed from plugins.config
 * `SkeletonAngles` deleted
+* `Skeletonise` deleted
 * `VolumeFraction` deprecated and removed from plugins.config
-
 
 ##### 1.1.0
 * `LocalThickness` deprecated
@@ -44,12 +47,16 @@
 * Erode/Dilate called from the [VIB](http://imagej.net/3D_Binary_Filters) plugin
 
 #### bonej-legacy-pqct
+##### 1.1.0
+* `Read_Stratec_File` deprecated and removed from plugins.config
+
 ##### 1.0.0
 * Packages restructured
 
 #### bonej-legacy-util
-##### x.x.x
-* Deprecate various unused classes and methods
+##### 2.0.1
+* `ArrayHelper` deprecated
+* `EigenCalculator` deprecated
 
 ##### 2.0.0
 * Move `TestDataMaker` to package `org.bonej.util`
