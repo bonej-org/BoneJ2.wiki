@@ -5,6 +5,7 @@ This page catalogues the items that need to be implemented in the BoneJ2 project
 
 ## New features
 * `MetadataViewer` tool for SCIFIO formats such as Kontron IMG (or wait ImageJ2/Fiji to implement support)
+* Tools to control the shared BoneJ result table, e.g. "BoneJ>Results>Clear"
 
 ## Refactoring
 * Add URL as a `@Parameter` in the `Help` plugin. Remove the static `openHelpPage` method.
