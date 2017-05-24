@@ -1,9 +1,13 @@
 This page catalogues the items that need to be implemented in the BoneJ2 project
 
+## Community
+* Write tutorial on how to traverse n-dimensions in different ways
+
 ## Enhancements
 * Credits to authors of Skeletonize / AnalyzeSkeleton / Thickness in the wrappers? BoneJ not responsible, just wrapping in ImageJ2
 * Implement dynamic setup dialogs by extending `DynamicCommand`?
 * Change `uiService.showDialog` to `statusService.showStatus` in case of warnings? Latter doesn't interrupt the plugin, but can that behaviour be relied on?
+* Add to Readme.md
 
 ## Fixes
 * `@Parameter ImagePlus` don't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
