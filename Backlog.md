@@ -6,7 +6,9 @@ This page catalogues the items that need to be implemented in the BoneJ2 project
 * Change `uiService.showDialog` to `statusService.showStatus` in case of warnings? Latter doesn't interrupt the plugin, but can that behaviour be relied on?
 
 ## Fixes
-* `@Parameter ImagePlus` don't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?). 
+* `@Parameter ImagePlus` don't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
+* Solve persistence issues (parameters stop remembering their changed values)
+* Take in `ImgPlus / Dataset`, split to 3D and then convert to `ImagePlus` (solves input resolving issues without legacy UI)
 
 ## New features
 * `MetadataViewer` tool for SCIFIO formats such as Kontron IMG (or wait ImageJ2/Fiji to implement support)
