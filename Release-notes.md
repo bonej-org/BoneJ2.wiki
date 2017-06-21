@@ -73,7 +73,6 @@
 * Update to org.bonej.ops 0.2.0
 * Update to org.bonej.utilities 0.2.0
 * Update to org.bonej.wrapperPlugins 0.2.0
-* Adds org.bonej.testImgs 0.1.0
 
 ##### 0.1.0
 * Update to org.bonej.ops 0.1.0
@@ -81,12 +80,14 @@
 * Update to org.bonej.wrapperPlugins 0.1.0
 
 #### org.bonej.ops
+##### 0.3.0
+* Adds `Anisotropy` ops
+
 ##### 0.2.0
-* Adds method to `TriplePointAngles` to check for circular edges
-* Removes centroid rounding from `TriplePointAngles`
-* Adds `ElementFraction` op
-* Adds `SurfaceFraction` op
-* Adds `SurfaceMask` op
+* Adds `CleanShortEdges` op
+* Adds `NPointAngles` op
+* Adds `VertexValenceSorter` op
+* Removes `TriplePointAngles` op
 
 ##### 0.1.0
 * Adds `CentroidLinAlg3d op 
@@ -97,26 +98,37 @@
 * Adds `Cuboid`, `HollowCuboid` and `WireFrameCuboid`
 
 #### org.bonej.utilities
+##### 0.3.0
+* TBD
+
 ##### 0.2.0
 * Adds methods for inspecting image axes and elements
 * Adds methods for inspecting `ImagePlus` images
-* Adds `ResultsInserter` class for showing result data
+* Adds methods for `Graph`
+* Adds `SharedTable` class for showing result data
 * Adds `RoiManagerUtil` class for cropping `ImagePlus` based on ROIs
 
 ##### 0.1.0
 * Utilities for the first wrapper plugins 
 
 #### org.bonej.wrapperPlugins
+##### 0.3.0
+* Adds `AnisotropyWrapper`
+
 ##### 0.2.0
 * Adds `ThicknessWrapper`
-* Fixed issues with hyperstacks
-* Added LUT inversion to `SkeletoniseWrapper`
-* Fixed issues with circular edges in `TriplePointAnglesWrapper`
+* Adds `IntertrabecularAngleWrapper`
 * Adds `ConnectivityWrapper`
 * Adds `WrapperUtils` utility class for other wrappers
 * Adds `ElementFractionWrapper`
 * Adds `SurfaceFractionWrapper`
 * Adds `IsosurfaceWrapper`
+* Adds `FractalDimensionWrapper`
+* Modernise `AnalyseSkeletonWrapper` and `SkeletoniseWrapper`
+* Adds utilities for wrappers
+* Adds n-dimensional splitting
+* Adds tools for managing the BoneJ results table
+* Remove `TriplePointAnglesWrapper`
 
 ##### 0.1.0
 * Adds AnalyseSkeletonWrapper
