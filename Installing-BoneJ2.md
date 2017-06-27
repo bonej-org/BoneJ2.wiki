@@ -1,3 +1,6 @@
+## !!! WARNING !!!
+_BoneJ2 is pre-release software that is not ready for general use and may break your system.  
+**Proceed with caution. Do not use for critical analysis**._
 ### On ImageJ2
 1. [Download](http://downloads.imagej.net/ImageJ2-20160205.zip) the latest version of vanilla ImageJ2
 2. Launch the program 
