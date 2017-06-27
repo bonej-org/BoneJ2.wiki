@@ -10,6 +10,7 @@ This wiki documents high level technical details of BoneJ2 relevant for develope
 * [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
 * How to cite
 * [How to develop](https://github.com/bonej-org/BoneJ2/wiki/How-to-develop)
+* [Installing BoneJ2](https://github.com/bonej-org/BoneJ2/wiki/Installing-BoneJ2)
 * Licensing
 * [Release notes](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
 * [Release strategy](https://github.com/bonej-org/BoneJ2/wiki/Release-strategy)
