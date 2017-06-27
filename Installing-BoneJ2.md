@@ -1,4 +1,4 @@
-### ImageJ2
+### On ImageJ2
 1. [Download](http://downloads.imagej.net/ImageJ2-20160205.zip) the latest version of vanilla ImageJ2
 2. Launch the program 
 3. Go to _Help > Update..._
@@ -15,7 +15,7 @@
 14. Click "Apply changes"
 15. After the downloads have finished, close and restart ImageJ2
 
-### Fiji
+### On Fiji
 1. [Download](http://imagej.net/Fiji/Downloads) the latest version of Fiji for your operating system
 2. Launch the program 
 3. Go to _Help > Update..._
