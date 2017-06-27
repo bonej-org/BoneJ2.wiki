@@ -1,0 +1,34 @@
+ImageJ2
+-------
+1. [Download](http://downloads.imagej.net/ImageJ2-20160205.zip) the latest version of vanilla ImageJ2
+2. Launch the program 
+3. Go to _Help > Update..._
+4. Click _"Apply changes"_ to apply any pending updates
+5. Close and restart ImageJ2
+6. Navigate back to _Help > Update..._
+7. Click _"Manage update sites"_
+8. Check _"Java8"_
+9. Click "Add update site"
+10. Scroll to the bottom of the list, and find the row with _"New"_
+11. Add the URL [http://sites.imagej.net/Rdom/](http://sites.imagej.net/Rdom/)
+12. Rename _"New"_ to _"BoneJ2-experimental"_
+13. Click "Close"
+14. Click "Apply changes"
+15. After the downloads have finished, close and restart ImageJ2
+
+Fiji
+----
+1. [Download](http://imagej.net/Fiji/Downloads) the latest version of Fiji for your operating system
+2. Launch the program 
+3. Go to _Help > Update..._
+4. Click _"Apply changes"_ to apply any pending updates
+5. If any updates were applied, close and restart Fiji
+6. Navigate to _Help > Update..._
+7. Click _"Manage update sites"_
+8. Click "Add update site"
+9. Scroll to the bottom of the list, and find the row with _"New"_
+10. Add the URL [http://sites.imagej.net/Rdom/](http://sites.imagej.net/Rdom/)
+11. Rename _"New"_ to _"BoneJ2-experimental"_
+12. Click "Close"
+13. Click "Apply changes"
+14. After the downloads have finished, close and restart Fiji
