@@ -16,7 +16,7 @@
 15. After the downloads have finished, close and restart ImageJ2
 
 ### On Fiji
-Prerequisite: A Java 8 version of Fiji
+Prerequisite: a Java 8 version of Fiji
 
 1. [Download](http://imagej.net/Fiji/Downloads) the latest version of Fiji for your operating system
 2. Launch the program 
