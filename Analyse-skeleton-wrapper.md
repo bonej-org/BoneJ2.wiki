@@ -14,15 +14,34 @@ AnalyzeSkeleton analyses binary skeleton images. It counts the skeletons' juncti
 ### AnalyseSkeletonWrapper
 * Menu path: _Plugins>BoneJ>Analyse Skeleton_
 * Inputs
-  - `ImagePlus inputImage` the image to be analysed
+  - `ImagePlus inputImage`
 * Outputs
-  - None
+  - `Table<DefaultColumn<String>, String> resultsTable`
+    + Label: _BoneJ results_
+  - `DefaultGenericTable verboseTable`
+    + Label: _Branch information_
+  - `ImagePlus labelledSkeleton`
+  - `ImagePlus shortestPaths`
 * Calls
   - `Skeletonize3D_` in `sc.fiji.skeletonize3D`
   - `AnalyzeSkeleton_` in `sc.fiji.analyzeSkeleton`
 
 ###### Setup dialog
-* The AnalyzeSkeleton plugin will take care of showing the dialog for its options
+* Input parameters
+  - `String pruneCycleMethod`
+    + Which method is used to prune cycles in the skeleton
+    + Label: _Prune cycle method_
+    + Widget: _Drop-down list_
+  - `boolean pruneEnds`
+    + Prune very short edges with no slabs
+    + Label: _Prune ends_
+    + Widget: _Check box_
+  - `boolean excludeRoi`
+    + Exclude supplied ROI from pruning or not
+    + Label: _Exclude ROI from pruning_
+    + Widget: _Check box_
+  - `boolean calculateShortestPath`
+    + Label: _Calculate largest shortest path_
 
 ###### Messages
 * If there is no image open
