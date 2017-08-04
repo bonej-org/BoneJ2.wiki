@@ -1,6 +1,9 @@
 ### Legacy
 
 #### boneJ-legacy
+##### 4.0.0
+* Update to bonej-legacy-plugins 3.0.0
+
 ##### 3.0.0
 * Update to boneJ-legacy-plugins 2.0.0
 * Update to boneJ-legacy-pqct 1.1.0
@@ -15,6 +18,12 @@
 * Update to boneJ-legacy-util 1.0.0
 
 #### boneJ-legacy-plugins
+##### 3.0.0
+* `FractalBoxCounter` deleted
+* `ISQReader` deleted
+* `KontronIMGReader` deleted
+* `VolumeFraction` deleted
+
 ##### 2.0.0
 * `AnalyzeSkeleton` deleted
 * `Connectivity` deprecated and removed from plugins.config
