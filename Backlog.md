@@ -9,6 +9,7 @@ This page catalogues the items that need to be implemented in the BoneJ2 project
 * Change `uiService.showDialog` to `statusService.showStatus` in case of warnings? Latter doesn't interrupt the plugin, but can that behaviour be relied on?
 * Add to Readme.md
 * When messages for [contingency checks](http://javadoc.imagej.net/ImageJ/net/imagej/ops/Contingent.html) become possible, add explanations to Ops why matchings fail
+* List in POM description, which plugins BoneJ2 populates to the ImageJ menus.
 
 ## Fixes
 * `@Parameter ImagePlus` don't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
