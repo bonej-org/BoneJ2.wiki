@@ -1,7 +1,7 @@
 This is the main page of the technical specification for BoneJ2 - a collection of plugins for [Fiji](http://imagej.net/Fiji)/[ImageJ2](http://imagej.net/ImageJ2). Most of the project's code reimplement functionality from [BoneJ1](https://github.com/bonej-org/bonej). However the code has been heavily refactored to improve quality among other things. A lot of it has been moved away from the BoneJ packages to other components such as [`net.imagej.ops`](https://github.com/imagej/imagej-ops/tree/master/src/main/java/net/imagej/ops) and [`org.scijava`](https://github.com/scijava/scijava-common).
 
 ## Ops and wrapper plugins
-This is the list plugins in BoneJ2. The plugins in the menus visible to the user are just simple wrappers that call [ops](http://imagej.net/ImageJ_Ops) from elsewhere. The role of the wrappers is just to present the results of the ops in a familiar manner to skeletal biologists. We wanted to offload code in this way to make BoneJ2 lightweight, and to make the generally applicable algorithms available for all ImageJ users and developers.
+This is the list of plugins in BoneJ2. The plugins listed in the UI menus are just simple wrappers that call [ops](http://imagej.net/ImageJ_Ops) from elsewhere. The wrappers is present the results in a manner familiar to skeletal biologists. This section also tells how tools from BoneJ1 are implemented in the new version.
 
 [**Analyse skeleton**](https://github.com/bonej-org/BoneJ2/wiki/Analyse-skeleton-wrapper)
 
@@ -10,7 +10,7 @@ This is the list plugins in BoneJ2. The plugins in the menus visible to the user
 [**Element fraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction) 
 
 **Erode/Dilate**
-* Use Erode/Dilate commands from vanilla ImageJ2, no wrappers or implementation needed
+* BoneJ2 uses Erode/Dilate commands from vanilla ImageJ2, no implementation needed
 
 [**Fractal dimension**](https://github.com/bonej-org/BoneJ2/wiki/Fractal-dimension)
 
