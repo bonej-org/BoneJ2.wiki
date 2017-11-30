@@ -14,6 +14,8 @@ This is the list plugins in BoneJ2. The plugins in the menus visible to the user
 
 [**Fractal dimension**](https://github.com/bonej-org/BoneJ2/wiki/Fractal-dimension)
 
+[**Fit ellipsoid**](https://github.com/bonej-org/BoneJ2/wiki/Fit-ellipsoid)
+
 **Help**
 * Menu path: _Help>About Plugins>BoneJ2_
 * Uses `PlatformService` to open HTML user documentation in the default browser (doesn't use Java window like in BoneJ1)
