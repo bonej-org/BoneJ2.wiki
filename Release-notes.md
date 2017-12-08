@@ -20,6 +20,7 @@
 
 #### boneJ-legacy-plugins
 ##### 4.0.0
+* All plugins moved under menu _Plugins>BoneJ Legacy>_
 * `StackCropper` deleted
 * `EllipsoidFitter` deprecated and removed from plugins.config
 * `MeasureSurface` deprecated and removed from plugins.config
