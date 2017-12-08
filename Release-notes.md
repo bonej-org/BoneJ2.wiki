@@ -2,7 +2,8 @@
 
 #### boneJ-legacy
 ##### 4.0.0
-* Update to bonej-legacy-plugins 3.0.0
+* Update to bonej-legacy-plugins 4.0.0
+* Update to bonej-legacy-utils 3.0.0
 
 ##### 3.0.0
 * Update to boneJ-legacy-plugins 2.0.0
@@ -18,6 +19,14 @@
 * Update to boneJ-legacy-util 1.0.0
 
 #### boneJ-legacy-plugins
+##### 4.0.0
+* `StackCropper` deleted
+* `EllipsoidFitter` deprecated and removed from plugins.config
+* `MeasureSurface` deprecated and removed from plugins.config
+* `NeckShaftAngle` deprecated and removed from plugins.config
+* `RoiInterpolator` deprecated and removed from plugins.config
+* `StructureModelIndex` deprecated and removed from plugins.config
+
 ##### 3.0.0
 * `FractalBoxCounter` deleted
 * `ISQReader` deleted
@@ -63,6 +72,11 @@
 * Packages restructured
 
 #### bonej-legacy-util
+##### 3.0.0
+* `ArrayHelper` deleted
+* `EigenCalculator` deleted
+* `FitCircle` deprecated 
+
 ##### 2.0.1
 * `ArrayHelper` deprecated
 * `EigenCalculator` deprecated
