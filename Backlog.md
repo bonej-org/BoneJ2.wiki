@@ -11,6 +11,7 @@ This page catalogues the items that need to be implemented in the BoneJ2 project
 * When messages for [contingency checks](http://javadoc.imagej.net/ImageJ/net/imagej/ops/Contingent.html) become possible, add explanations to Ops why matchings fail
 * List in POM description, which plugins BoneJ2 populates to the ImageJ menus.
 * Take in `ImgPlus / Dataset`, split to 3D and then convert to `ImagePlus` (solves input resolving issues without legacy UI)
+* Add unit tests for LocalThickness from legacy BoneJ to sc.fiji.LocalThickness_
 
 ## Fixes
 * `@Parameter ImagePlus` doesn't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
