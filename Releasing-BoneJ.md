@@ -1,0 +1,31 @@
+This is a check list of things to do before releasing a new version(s) of the BoneJ Maven artefacts.
+
+1. Code that has become obsolete has been `@Deprecated`
+2. `@Deprecated` code carried over from previous versions has been removed
+3. TODOs minimized.
+1. Update all dependencies with explicit version numbers if needed
+   + Make necessary changes, or mark for resolving later (e.g. newly deprecated code)
+2. Check that code compiles and test pass (`mvn clean package`)
+   + Run slow tests for `wrapperPlugins` too (`mvn test -P allTests`). They may fail due time outs. Check that they don't fail repeatedly.
+3. Check that dependencies are correctly marked (`mvn dependency:analyze` shows no warnings)
+4. Check Javadoc is OK (`mvn javadoc:javadoc`)
+5. Carefully initiate the ["double push"](https://github.com/bonej-org/BoneJ2/commit/2655c5b29adfe945a1c19a6025fe42cb355c495f)
+   + Update artefact versions to stable according to [semantic versioning](http://semver.org/)
+   + Comment out modules that don't get released
+   + Also update the parent artefacts
+   + Double check that parents list correct module numbers, and affected modules the correct parents
+   + `git push` to  master
+6. Check that Travis build passes
+7. Complete the "double push"
+   + Update affected artefacts to next `SNAPSHOT` versions
+   + Activate modules previously commented out
+   + Also update pom parents to next `SNAPSHOT`
+   + Double check artefact numbers
+
+Additionally if you want to make this a new user release
+
+1. [Tag](https://help.github.com/articles/working-with-tags/) the commit where artefact(s) were released
+2. Upload new artefact(s) to the update site.
+
+
+
