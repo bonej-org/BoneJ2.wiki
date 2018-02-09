@@ -12,6 +12,8 @@ This page catalogues the items that need to be implemented in the BoneJ2 project
 * List in POM description, which plugins BoneJ2 populates to the ImageJ menus.
 * Take in `ImgPlus / Dataset`, split to 3D and then convert to `ImagePlus` (solves input resolving issues without legacy UI)
 * Add unit tests for LocalThickness from legacy BoneJ to sc.fiji.LocalThickness_
+* Remove remaining dependencies to ImageJ3D from the Legacy module
+* Fix `ImageCheck.checkEnvironment()` in Legacy. Only check for ImageJ3D where necessary
 
 ## Fixes
 * `@Parameter ImagePlus` doesn't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
@@ -21,6 +23,7 @@ This page catalogues the items that need to be implemented in the BoneJ2 project
 * `MetadataViewer` tool for SCIFIO formats such as Kontron IMG (or wait ImageJ2/Fiji to implement support)
 * Add goodness of fit measure to evaluate results from `SolveQuadricEq`
 * An additional step to filter outlier points before calling `SolveQuadricEq`
+* Anisotropy 2D ops (and wrapper plugin if combining 2D / 3D becomes too bulky)
 
 ## Refactoring
 * Add URL as a `@Parameter` in the `Help` plugin. Remove the static `openHelpPage` method.
