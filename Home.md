@@ -13,5 +13,5 @@ This wiki documents high level technical details of BoneJ2 relevant for develope
 * [Installing BoneJ2](https://github.com/bonej-org/BoneJ2/wiki/Installing-BoneJ2)
 * Licensing
 * [Release notes](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
-* [Release strategy](https://github.com/bonej-org/BoneJ2/wiki/Release-strategy)
+* [Releasing BoneJ](https://github.com/bonej-org/BoneJ2/wiki/Releasing-BoneJ)
 * [Technical specifications](https://github.com/bonej-org/BoneJ2/wiki/Technical-specifications)
