@@ -12,7 +12,7 @@ Install Maven with your favourite package management tool such as [Synaptic](htt
  * Verify your installation by typing ```mvn -version```
 
 #### Windows
-If you have Chocolatey, installed:
+If you have [Chocolatey](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-&-Windows), installed:
 * Open command line in [administrator mode](https://www.howtogeek.com/194041/how-to-open-the-command-prompt-as-administrator-in-windows-8.1/)
 * Type ```choco install maven```
 
