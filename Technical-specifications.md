@@ -1,24 +1,30 @@
 This is the main page of the technical specification for BoneJ2 - a collection of plugins for [Fiji](http://imagej.net/Fiji)/[ImageJ2](http://imagej.net/ImageJ2). Most of the project's code reimplement functionality from [BoneJ1](https://github.com/bonej-org/bonej). However the code has been heavily refactored to improve quality among other things. A lot of it has been moved away from the BoneJ packages to other components such as [`net.imagej.ops`](https://github.com/imagej/imagej-ops/tree/master/src/main/java/net/imagej/ops) and [`org.scijava`](https://github.com/scijava/scijava-common).
 
-## Ops and wrapper plugins
-This is the list of plugins in BoneJ2. The plugins listed in the UI menus are just simple wrappers that call [ops](http://imagej.net/ImageJ_Ops) from elsewhere. The wrappers is present the results in a manner familiar to skeletal biologists. This section also tells how tools from BoneJ1 are implemented in the new version.
+## Plug-ins in BoneJ2
+This list details the status of the legacy plug-ins in the new BoneJ2. Compare with list at [bonej.org](http://bonej.org). Missing entries have not been implemented yet. Entries link to individual technical documentation.
 
 [**Analyse skeleton**](https://github.com/bonej-org/BoneJ2/wiki/Analyse-skeleton-wrapper)
 
 [**Connectivity**](https://github.com/bonej-org/BoneJ2/wiki/Connectivity-specification)
 
-[**Element fraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction) 
+**Dilate**
+* Dilate command already present in ImageJ2, no implementation needed
 
-**Erode/Dilate**
-* BoneJ2 uses Erode/Dilate commands from vanilla ImageJ2, no implementation needed
+[**Element fraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction)
+* Re-implemented
+
+**Erode**
+* Erode command already present in ImageJ2, no implementation needed
 
 [**Fractal dimension**](https://github.com/bonej-org/BoneJ2/wiki/Fractal-dimension)
 
 [**Fit ellipsoid**](https://github.com/bonej-org/BoneJ2/wiki/Fit-ellipsoid)
 
 **Help**
-* Menu path: _Help>About Plugins>BoneJ2_
-* Uses `PlatformService` to open HTML user documentation in the default browser (doesn't use Java window like in BoneJ1)
+* Won't implement. Modern ImageJ has a search bar that finds help from wiki.imagej.net and forum.imagej.net. Documentation will move there.
+
+**Interpolate ROIs**
+* Won't implement. Not relevant anymore.
 
 [**Isosurface**](https://github.com/bonej-org/BoneJ2/wiki/Isosurface)
 
@@ -28,6 +34,9 @@ This is the list of plugins in BoneJ2. The plugins listed in the UI menus are ju
 * Supports arbitrarily large images
 * Can open images by dragging and dropping
 * Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
+
+**Neck shaft angle**
+* Won't implement. Not relevant anymore.
 
 **Scanco ISQ**
 * The BoneJ1 plugin that offered support for the Scanco ISQ files has been reimplemented as [a part of SCIFIO](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
@@ -45,27 +54,18 @@ This is the list of plugins in BoneJ2. The plugins listed in the UI menus are ju
 * Can open images by dragging and dropping
 * When using [legacy UI](http://imagej.net/Compatibility#The_ImageJ_legacy_UI), doesn't work with ```ij-1.50e.jar``` or older. Tested successfully with ```ij-1.51g.jar```.
 * Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
+* Without SCIFIO, use _Read Stratec File_ [`sc.fiji.pQCT_`](http://imagej.net/PQCT)
+
+**Structural model index**
+* Won't implement. Will be replaced by modern Ellipsoid factor.
 
 [**Surface fraction**](https://github.com/bonej-org/BoneJ2/wiki/Surface-fraction)
 
-**Test Images**
-* Menu path: _Plugins>BoneJ>Test Images_
-* A set of tools for creating test images for integration tests 
-* Forms its own Maven artefact, which won't be deployed in BoneJ2 user releases
-* Based on the methods in the [`TestDataMaker`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/test/org/doube/geometry/TestDataMaker.java) class
-* Produce `ImgPlus<BitType>` images which are binary images
-* Option for adding calibration
-* Option for deliberately creating bad calibration
-* Can create "hyperstacks", i.e. images with channels and/or time frames
-
 [**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/ThicknessWrapper)
 
-[**Triple point angles**](https://github.com/bonej-org/BoneJ2/wiki/Triple-point-angles)
-
-## Utilities
-A list of utilities used by the wrappers and other classes in BoneJ2
-
-[**ResultsInserter**](https://github.com/bonej-org/BoneJ2/wiki/ResultsInserter)
+[**Triple point angles**](https://github.com/bonej-org/BoneJ2/wiki/Intertrabecular-angle)
+* Replaced by "Intertrabecular angles", which isn't limited to just triple points,
+  but user adjustable n--m -points
 
 ***
 #### Challenges and future developments
@@ -86,4 +86,3 @@ A list of utilities used by the wrappers and other classes in BoneJ2
 * Display full SCIFIO image metadata to user
   - E.g. from Scanco ISQ, Kontron, Stratec pCQT...
   - Either follow up developments in ImageJ2 UI, or create a purpose built command
-* Rename wrapperPlugins artefact / package to DPL (domain presentation layer)
