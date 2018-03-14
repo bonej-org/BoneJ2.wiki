@@ -5,28 +5,35 @@ This list details the status of the legacy plug-ins in the new BoneJ2. Compare w
 
 [**Analyse skeleton**](https://github.com/bonej-org/BoneJ2/wiki/Analyse-skeleton-wrapper)
 
+[**Anisotropy**](https://github.com/bonej-org/BoneJ2/wiki/Anisotropy)
+
 [**Connectivity**](https://github.com/bonej-org/BoneJ2/wiki/Connectivity-specification)
+
+**Density distribution**
+* All pQCT related tools have been moved to [Fiji/PQCT](https://github.com/Fiji/PQCT/). They have their own update site, and can be [installed](http://imagej.net/PQCT) without BoneJ.
 
 **Dilate**
 * Dilate command already present in ImageJ2, no implementation needed
 
 [**Element fraction**](https://github.com/bonej-org/BoneJ2/wiki/Element-fraction)
-* Re-implemented
+* Re-implemented from _Volume Fraction_
 
 **Erode**
 * Erode command already present in ImageJ2, no implementation needed
 
-[**Fractal dimension**](https://github.com/bonej-org/BoneJ2/wiki/Fractal-dimension)
-
 [**Fit ellipsoid**](https://github.com/bonej-org/BoneJ2/wiki/Fit-ellipsoid)
+
+[**Fractal dimension**](https://github.com/bonej-org/BoneJ2/wiki/Fractal-dimension)
 
 **Help**
 * Won't implement. Modern ImageJ has a search bar that finds help from wiki.imagej.net and forum.imagej.net. Documentation will move there.
 
 **Interpolate ROIs**
-* Won't implement. Not relevant anymore.
+* Won't implement. Not relevant any more.
 
-[**Isosurface**](https://github.com/bonej-org/BoneJ2/wiki/Isosurface)
+[**Intertrabecular angles**](https://github.com/bonej-org/BoneJ2/wiki/Intertrabecular-angle)
+* Replaces _Triple point angles_. Isn't limited to just triple points,
+  but user adjustable n--m -points.
 
 **Kontron IMG**
 * The BoneJ1 plugin that offered support for the Kontron IMG files has been reimplemented as [a part of SCIFIO](https://github.com/scifio/scifio/pull/335)
@@ -54,18 +61,18 @@ This list details the status of the legacy plug-ins in the new BoneJ2. Compare w
 * Can open images by dragging and dropping
 * When using [legacy UI](http://imagej.net/Compatibility#The_ImageJ_legacy_UI), doesn't work with ```ij-1.50e.jar``` or older. Tested successfully with ```ij-1.51g.jar```.
 * Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
-* Without SCIFIO, use _Read Stratec File_ [`sc.fiji.pQCT_`](http://imagej.net/PQCT)
+* Without SCIFIO, use _Read Stratec File_ from [Fiji/PQCT](http://imagej.net/PQCT)
 
 **Structural model index**
 * Won't implement. Will be replaced by modern Ellipsoid factor.
 
+[**Surface area**](https://github.com/bonej-org/BoneJ2/wiki/Isosurface)
+* Re-implemented from _Isosurface_
+
 [**Surface fraction**](https://github.com/bonej-org/BoneJ2/wiki/Surface-fraction)
+* Re-implemented from _Volume Fraction_
 
 [**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/ThicknessWrapper)
-
-[**Triple point angles**](https://github.com/bonej-org/BoneJ2/wiki/Intertrabecular-angle)
-* Replaced by "Intertrabecular angles", which isn't limited to just triple points,
-  but user adjustable n--m -points
 
 ***
 #### Challenges and future developments
