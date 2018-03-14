@@ -24,7 +24,7 @@ This page catalogues the items that need to be implemented in the BoneJ2 project
 * Add goodness of fit measure to evaluate results from `SolveQuadricEq`
 * An additional step to filter outlier points before calling `SolveQuadricEq`
 * Anisotropy 2D ops (and wrapper plugin if combining 2D / 3D becomes too bulky)
+* Use SciView for rendering like ImageJ3DViewer is used in BoneJ1
 
 ## Refactoring
-* Add URL as a `@Parameter` in the `Help` plugin. Remove the static `openHelpPage` method.
 * Throw exceptions in a consistent manner
