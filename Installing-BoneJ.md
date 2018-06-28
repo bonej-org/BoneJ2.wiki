@@ -1,6 +1,6 @@
 ## Installing BoneJ via the update site
 **WARNING** BoneJ2 is experimental software that is not ready for general use and may break your system. Any scripts you write may stop working in future versions.
-**Proceed with caution. Do not use for critical analysis**._
+**Proceed with caution. Do not use for critical analysis**.
 
 <img src="https://github.com/bonej-org/BoneJ2Wiki/blob/master/install.png" width="800"/>
 
