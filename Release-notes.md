@@ -1,6 +1,16 @@
+### Aggregator
+
+Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-org/BoneJ2) can build both `Legacy` and `Modern`. It updates only to include the latest versions of these modules.
+
 ### Legacy
 
-#### boneJ-legacy
+#### pom-bonej-legacy
+
+#### 5.0.0
+* Updates to `bonej-legacy-plugins_:5.0.0`
+* Updates to `bonej-legacy-util_:5.0.0`
+* Drops `bonej-legacy-pqct` artefact
+
 ##### 4.0.0
 * Update to bonej-legacy-plugins 4.0.0
 * Update to bonej-legacy-utils 3.0.0
@@ -18,7 +28,15 @@
 * Update to boneJ-legacy-pqct 1.0.0
 * Update to boneJ-legacy-util 1.0.0
 
-#### boneJ-legacy-plugins
+#### boneJ-legacy-plugins_
+
+#### 5.0.0
+* Artefact renamed to `boneJ-legacy-plugins_`. It wasn't recognized properly without the underscore.
+* Fixes bugs
+* Removes methods from the API
+* Removes method parameters from the API
+* Makes methods static
+
 ##### 4.0.0
 * All plugins moved under menu _Plugins>BoneJ Legacy>_
 * `StackCropper` deleted
@@ -66,6 +84,9 @@
 * Erode/Dilate called from the [VIB](http://imagej.net/3D_Binary_Filters) plugin
 
 #### bonej-legacy-pqct
+
+**Artefact discontinued. Tools now distributed [independently](https://imagej.net/PQCT)**
+
 ##### 1.1.0
 * `Read_Stratec_File` deprecated and removed from plugins.config
 
