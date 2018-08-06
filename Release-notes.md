@@ -30,14 +30,8 @@ Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-o
 
 #### boneJ-legacy-plugins_
 
-#### 5.0.0
-* Artefact renamed to `boneJ-legacy-plugins_`. It wasn't recognized properly without the underscore.
-* Fixes bugs
-* Removes methods from the API
-* Removes method parameters from the API
-* Makes methods static
-
 ##### 4.0.0
+* Artefact renamed to `boneJ-legacy-plugins_`. It wasn't recognized properly without the underscore.
 * All plugins moved under menu _Plugins>BoneJ Legacy>_
 * `StackCropper` deleted
 * `EllipsoidFitter` deprecated and removed from plugins.config
@@ -45,6 +39,10 @@ Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-o
 * `NeckShaftAngle` deprecated and removed from plugins.config
 * `RoiInterpolator` deprecated and removed from plugins.config
 * `StructureModelIndex` deprecated and removed from plugins.config
+* Fixes bugs
+* Removes methods from the API
+* Removes method parameters from the API
+* Makes methods static
 
 ##### 3.0.0
 * `FractalBoxCounter` deleted
@@ -85,7 +83,7 @@ Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-o
 
 #### bonej-legacy-pqct
 
-**Artefact discontinued. Tools now distributed [independently](https://imagej.net/PQCT)**
+_Artefact discontinued. Tools now distributed [independently](https://imagej.net/PQCT)_
 
 ##### 1.1.0
 * `Read_Stratec_File` deprecated and removed from plugins.config
@@ -94,6 +92,11 @@ Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-o
 * Packages restructured
 
 #### bonej-legacy-util
+
+##### 4.0.0
+* Artefact renamed to `boneJ-legacy-util_`. It wasn't recognized properly without the underscore.
+* Removes deprecation from incorrectly identified code.
+
 ##### 3.0.0
 * `ArrayHelper` deleted
 * `EigenCalculator` deleted
@@ -113,7 +116,19 @@ Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-o
 
 ### Modern
 
-#### org.bonej.pom-bonej2
+#### pom-bonej2
+
+##### 0.4.0
+* Update to org.bonej.bonej-ops 0.4.0
+* Update to org.bonej.bonej-utilities 0.4.0
+* Update to org.bonej.bonej-plugins 0.4.0
+* Drops testImgs module as unnecessary
+
+##### 0.3.0
+* Update to org.bonej.ops 0.3.0
+* Update to org.bonej.utilities 0.3.0
+* Update to org.bonej.wrapperPlugins 0.3.0
+
 ##### 0.2.0
 * Update to org.bonej.ops 0.2.0
 * Update to org.bonej.utilities 0.2.0
@@ -124,7 +139,16 @@ Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-o
 * Update to org.bonej.utilities 0.1.0
 * Update to org.bonej.wrapperPlugins 0.1.0
 
-#### org.bonej.ops
+#### bonej-ops
+
+##### 0.4.0
+* Artefact renamed to `bonej-ops`
+* Refactors `Anisotropy` ops - deletes old and adds new
+* Moves _"intertrabecular angles"_ related ops to `ita` package
+* Hides methods from the API
+* Adds `DistanceFromEllipsoidSurface` op
+* Changes `QuadricToEllipsoid` output type
+
 ##### 0.3.0
 * Adds `Anisotropy` ops
 
@@ -139,6 +163,9 @@ Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-o
 * Adds `TriplePointAngles` op
 
 #### org.bonej.testImgs
+
+_Module discontinued as unnecessary. All tests for the code should be repeatable with just the modules needed for running BoneJ, thus an extra module that's needed to be downloaded for testing is not great._
+
 ##### 0.1.0
 * Adds `Cuboid`, `HollowCuboid` and `WireFrameCuboid`
 
