@@ -189,9 +189,17 @@ _Module discontinued as unnecessary. All tests for the code should be repeatable
 ##### 0.1.0
 * Utilities for the first wrapper plugins 
 
-#### org.bonej.wrapperPlugins
+#### bonej-plugins
+
+##### 0.4.0
+* Artefact renamed to `bonej-plugins`
+* Adds `imagej-mesh` dependency, which slightly changes mesh results in `IsosurfaceWrapper` and `SurfaceFractionWrapper`.
+* Deletes the `Help` plug-in. Redundant now that ImageJ introduce the search bar.
+* Fixes bugs
+
 ##### 0.3.0
 * Adds `AnisotropyWrapper`
+* Adds `FitEllipsoidWrapper`
 
 ##### 0.2.0
 * Adds `ThicknessWrapper`
