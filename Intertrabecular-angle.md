@@ -1,19 +1,28 @@
-This page documents the technical specifications for the `IntertrabecularAngleWrapper` plugin and the underlying `VertexValenceSorter` and `NPointAngles` op. The functionality is based on the study by [Reznikov et al (2016)](http://dx.doi.org/10.1016/j.actbio.2016.08.040). The original code used in that study can be found [here](http://www.weizmann.ac.il/Structural_Biology/Weiner/ita-app).
+This page documents technical specifications for the `IntertrabecularAngleWrapper` plugin. The tool can be used to study the geometry and morphology of trabecular bone. The functionality is based on the study by [Reznikov et al (2016)](http://dx.doi.org/10.1016/j.actbio.2016.08.040). The original code used in that study can be found [here](http://www.weizmann.ac.il/Structural_Biology/Weiner/ita-app).
+
+First `IntertrabecularAngleWrapper` skeletonises the input image by calling the [Skeletonize3D](http://imagej.net/Skeletonize3D) plugin. Then it feeds the result to [AnalyzeSkeleton](http://imagej.net/AnalyzeSkeleton), which creates an array of graphs from the skeletons in the image. Each graph describes one skeleton. They consist of edges and vertices (or nodes). Each edge describes a branch in the skeleton and vertices the branching and end points. 
+
+<img src="https://github.com/bonej-org/BoneJ2Wiki/blob/master/tpa2.png" width="400"/>
+
+A vertex is made of _n_ points. That is, the `Vertex` class has an `ArrayList<Point>` member. Each 3D `Point` corresponds to a foreground voxel in the skeletonised image. In addition,  a `Vertex` lists the edges or branches connected to it. For example, a triple point `Vertex` has three branches.  
+
+The `Edge` class contains two vertices: it's starting and end point. Between these points it has segments that are called _"slabs"_. They are voxels that have exactly two neighbours in their 27-neighbourhood. The slabs of an `Edge` are stored in an `ArrayList<Point>`. Please note that a very short `Edge` may not have any slabs, i.e. the `ArrayList` may be `null`. Such an `Edge` has only the end points. Another special case is a circular `Edge` where the start and end point is the same `Vertex`.
+
+The wrapper chooses the largest graph returned by `AnalyzeSkeleton_` for processing. It calls... 
 
 ### IntertrabecularAngleWrapper
 * Menu path: _Plugins>BoneJ>Inter-trabecular Angle_
 * Duplicates the input image so that it doesn't get overwritten
 * Input
   - `ImagePlus inputImage` the image to be measured
-  - `String measurementMode` how to measure angles
-  - `int edgePoint` measurement point in the nth point mode
+  - `int minimumValance` minimum branches needed for a `Vertex` to be included in analysis
+  - `int maximumValance` maximum branches needed for a `Vertex` to be included in analysis
 * Output
   - None
 * Calls
-  - `Skeletonize3D_` in `sc.fiji.skeletonize3D`
-  - `AnalyzeSkeleton_` in `sc.fiji.analyzeSkeleton`
-  - `VertexValenceSorter` in `org.bonej.ops`
-  - `NPointAngles` in `org.bonej.ops`
+  - `Skeletonize3D_` in [`sc.fiji.Skeletonize3D_`](https://github.com/fiji/Skeletonize)
+  - `AnalyzeSkeleton_` in [`sc.fiji.AnalyzeSkeleton_`](https://github.com/fiji/AnalyzeSkeleton)
+  - `GraphPruning`, `VertexUtils` and `PointUtils` in [`sc.fiji.AnalyzeSkeleton_`](https://github.com/fiji/AnalyzeSkeleton) 
 
 ###### Setup dialog
 * Options
@@ -32,18 +41,6 @@ This page documents the technical specifications for the `IntertrabecularAngleWr
      - Widget: _Spinner-box, min:0, default 0_
      - Tooltip: _Edges containing less or equal number of pixels than the trabecular pruning length will be merged into one node_
      - Defaults to 0
-  + Measurement mode (String)
-     - Label: _Measurement mode_
-     - Tooltip: _Where to measure the triple point angles_
-     - Widget: Vertical radio button group: (_Opposite vertex, Edge point_)
-  + Edge point (int)
-     - Label: _Edge point #_
-     - Tooltip: _Ordinal of the edge point used for measuring_
-     - Widget: Slider, min:1, default 1_
-     - Setting doesn't persist
-* Other
-  + _Help_-button
-     - Tooltip: _Open help web page_
 
 ###### Messages
 * If the input image is null
@@ -67,29 +64,3 @@ This page documents the technical specifications for the `IntertrabecularAngleWr
 
 ###### Differences from BoneJ1
 * Did not exist per se in BoneJ1, but is a generalisation of TriplePointAngles
-* If measurementMode exceeds number of slabs in an edge, it now takes the opposite or end vertex (and not the last slab, as previously in TriplePointAngles).
-
-### VertexValenceSorter Op
-* Location [`org.bonej.ops`](https://github.com/bonej-org/BoneJ2/tree/master/Modern/ops/src/main/java/org/bonej/ops)
-* A binary function Op
-* Inputs
-  - `Graph graph` - a graph from `AnalyzeSkeleton_`
-  - `Pair<Integer, Integer>` - The range of valences of interest
-* Outputs
-  - `Map<Integer, List<Vertex>>>` - a map from a key (the valence) to the list of vertices with that valence.
-* Sorts the vertices in a graph by their valence
-
-### NPointAngles Op
-* Location [`org.bonej.ops`](https://github.com/bonej-org/BoneJ2/tree/master/Modern/ops/src/main/java/org/bonej/ops)
-* A binary function Op
-* Inputs
-  - `Map<Integer, List<Vertex>>>` - a map from a key (the valence) to the list of vertices with that valence.
-  - `Integer measurementPoint` - if `-1` use vertex-to-vertex, else use the value for nth point measurement mode
-* Outputs
-  - `Map<List<NPoint>>` - a map from a key (the valence) to a list of NPoints (See [below](https://github.com/bonej-org/BoneJ2/wiki/Intertrabecular-angle#npoint-class)). 
-* Calculates angles in radians
-
-
-### NPoint class
-
-`NPoint` is a helper class for the [`NPointAngles Op`](https://github.com/bonej-org/BoneJ2/wiki/Intertrabecular-angle#npointangles-op). It contains a vertex from an `AnalyzeSkeleton_` graph and a list of `VectorsAngle`s. `VectorAngle` is a small helper class containing two vectors and the angle between them, keeping them consistent at all times.
