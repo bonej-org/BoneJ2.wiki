@@ -169,9 +169,15 @@ _Module discontinued as unnecessary. All tests for the code should be repeatable
 ##### 0.1.0
 * Adds `Cuboid`, `HollowCuboid` and `WireFrameCuboid`
 
-#### org.bonej.utilities
+#### bonej-utilities
+
+##### 0.4.0
+* Artefact renamed to `bonej-utilities`
+* Moves & hides API methods
+ 
 ##### 0.3.0
-* TBD
+* Adds and moves API methods
+* Deletes deprecated code
 
 ##### 0.2.0
 * Adds methods for inspecting image axes and elements
