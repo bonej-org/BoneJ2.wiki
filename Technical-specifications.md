@@ -52,6 +52,9 @@ This list details the status of the legacy plug-ins in the new BoneJ2. Compare w
 * Can open images by dragging and dropping
 * Location [`io.scif.formats`](https://github.com/scifio/scifio/tree/master/src/main/java/io/scif/formats)
 
+[**Shared table**](https://github.com/bonej-org/BoneJ2/wiki/Shared-table)
+* A results table shared by the (modern) BoneJ plug-ins.
+
 [**Skeletonise**](https://github.com/bonej-org/BoneJ2/wiki/Skeletonise-wrapper)
 
 **Stratec pQCT**
