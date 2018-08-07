@@ -52,6 +52,7 @@ The wrapper chooses the largest graph returned by `AnalyzeSkeleton_` for process
      - Tooltip: _Minimum length for a trabecula to be kept from being fused into a node_
      - Defaults to 0
      - Value not saved (persist = false), because _Real length_
+     - NB measures the distance from end-point to end-point (euclidean distance). Does not sum the length of all the slabs in an `Edge`.
   + Margin (int)
      - Label: _Margin (px)_
      - Widget: _Spinner-box, min:0, default 0, step: 1_
@@ -107,7 +108,12 @@ The wrapper chooses the largest graph returned by `AnalyzeSkeleton_` for process
   + this warning helps explain any Inf values found in the results
 
 ###### Results
-* A table with the valence as a heading followed by all angles around vertices with that valence. Appropriate for export via copy-paste or to csv for further analysis.
+* Intertrabecular angles (shared table) 
+  - All the angles (rad) between branches sorted into columns _3_, _4_, _5_... by junction valence. Appropriate for export via copy-paste or to csv for further analysis.
+* Centroid table
+  - An additional table of the centroid coordinates of all the nodes processed
+* Culled edge percentages table
+  - An additional table that lists the percentages of different types of edges (loops, dead-ends...) pruned from the `Graph` in the analysis.
 
 ###### Differences from BoneJ1
-* Did not exist per se in BoneJ1, but is a generalisation of TriplePointAngles
+* Did not exist BoneJ1. This tool generalizes the idea of [TriplePointAngles](http://bonej.org/triplepointangles), and adds further tools to eliminate artefacts from the skeleton graph.
