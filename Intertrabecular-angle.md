@@ -121,3 +121,6 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
 
 ###### Differences from BoneJ1
 * Did not exist BoneJ1. This tool generalizes the idea of [TriplePointAngles](http://bonej.org/triplepointangles), and adds further tools to eliminate artefacts from the skeleton graph.
+
+#### Future
+* Usage reporting
