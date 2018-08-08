@@ -5,9 +5,9 @@ The Anisotropy plug-in is used to quantify the directionality of trabecular bone
 3. Solve the equation of an ellipsoid that best fits the point cloud
 4. Calculate the degree of anisotropy from the radii of the ellipsoid 
 
-In the first step the algorithm draws parallel lines over the input image in the direction of **v**, where **v** is a unit vector with a random orientation. Then for each line it counts the number of phase changes _p_, i.e. where the line enters from background to foreground. 
+In the first step the algorithm draws a set parallel lines _L_ over the input image in the direction of _**v**_, where **v** is a unit vector with a random orientation. Then for each line it counts the number of phase changes _p_, i.e. where the line enters from background to foreground. MIL is the sum of _||l_i|| / p_i, l ∈ L_, i.e. the lengths of the lines divided by their phase changes. The first step is repeated _n_ times, and in each a vector _**v** * MIL_ is added to a point cloud.
 
-...
+After plotting the MIL vectors...
 
 ### Fractal dimension
 * Menu path: _Plugins>BoneJ>Anisotropy_
