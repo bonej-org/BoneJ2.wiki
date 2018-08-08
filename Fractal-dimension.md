@@ -20,8 +20,8 @@ The box counting algorithm produces a set of _(log(n), -log(m))_ points, where _
   - `Table<DefaultColumn<String>, String> resultsTable`
   - `List<GenericTable> subspaceTables`
 * Calls 
-  - [`Outline`](https://github.com/imagej/imagej-ops/pull/496) in `net.imagej.ops.morphology.outline`
-  - [`BoxCount`](https://github.com/imagej/imagej-ops/pull/494) in `net.imagej.ops.morphology.net.imagej.ops.topology` 
+  - [`Outline`](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/morphology/outline/Outline.java) in `net.imagej.imagej-ops`
+  - [`BoxCount`](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/BoxCount.java) in `net.imagej.imagej-ops` 
 
 ###### Setup dialog
 * Options
@@ -70,8 +70,11 @@ The box counting algorithm produces a set of _(log(n), -log(m))_ points, where _
   - Abort the run
 
 ###### Results
-* Prints the fractal dimension in the results table
-  - Each channel / frame of a hyperstack is reported separately
+* Fractal dimension (Shared table)
+  - Lists `Fractal dimension` and (`R²`)[https://en.wikipedia.org/wiki/Coefficient_of_determination] measures for each 3D subspace of the input image.
+    + R² is the coefficient of determination of the line fitted to the _(log(n), -log(m))_ points
+* _(log(n), -log(m))_ point tables
+  - Prints (log(foreground), -log(box size)) values for each 3D subspace
 
 ###### Differences from BoneJ1
 * Option to set box sizes and scaling
