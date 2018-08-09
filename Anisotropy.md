@@ -13,7 +13,7 @@ In more detail, the lines _L_ are projected from _d * d_ a plane with normal _**
 
 After plotting the MIL vectors a nine term equation of a [quadratic surface] i.e. quadric (http://mathworld.wolfram.com/QuadraticSurface.html) is solved with [least squares fitting](https://en.wikipedia.org/wiki/Least_squares). There are no guarantees about the type of the quadric, or whether it is real or imaginary. That is, the algorithm may sometimes fail to find an ellipsoid that fits the point cloud. Generally speaking, the more repetitions there are in in step 1 the more likely it is that en ellipsoid is found.
 
-If an ellipsoid is found, then in the final step the degree of anisotropy (dA)
+If an ellipsoid is found, then the degree of anisotropy (_dA_) is given by _1.0 - a / c_, where _a_ is the shortest and _c_ the longest radius of the ellipsoid. Furthermore, the semi-axis with length _2c_ gives the direction of the anisotropy. If the ellipsoid is close to sphere (_a ≈ c_), then the image is isotropic, and dA close to _0.0_. If _c_ is much longer than _a_ then _dA ≈ 1.0_.
 
 ### Fractal dimension
 * Menu path: _Plugins>BoneJ>Anisotropy_
