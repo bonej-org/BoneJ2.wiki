@@ -107,9 +107,6 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
   + abort the run
 * If the image contains more than one skeleton (`Graph[].length > 1`)
   + show an info dialog (only largest graph is analyzed)
-* If the skeleton contains triple points with circular edges
-  + show a warning dialog
-  + this warning helps explain any Inf values found in the results
 
 ###### Results
 * Intertrabecular angles (shared table) 
