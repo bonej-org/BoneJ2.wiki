@@ -3,11 +3,17 @@ The Anisotropy plug-in is used to quantify the directionality of trabecular bone
 1. Determine mean intercept length (MIL) for _n_ vectors
 2. Plot MIL vectors into a point cloud
 3. Solve the equation of an ellipsoid that best fits the point cloud
-4. Calculate the degree of anisotropy from the radii of the ellipsoid 
+4. Calculate the degree of anisotropy from the radii of the ellipsoid
 
-In the first step the algorithm draws a set parallel lines _L_ over the input image in the direction of _**v**_, where **v** is a unit vector with a random orientation. Then for each line it counts the number of phase changes _p_, i.e. where the line enters from background to foreground. MIL is the sum of _||l_i|| / p_i, l ∈ L_, i.e. the lengths of the lines divided by their phase changes. The first step is repeated _n_ times, and in each a vector _**v** * MIL_ is added to a point cloud.
+It's important to note that method is stochastic, and does not guarantee exact results. Thus it's recommended to run it several times to establish degree of anisotropy for your image. It's also designed to analyse sections of a larger structure. That's why a "cube" of trabecular bone is a suitable image, but for example _Bat Cochlea Volume_ is not.
 
-After plotting the MIL vectors...
+In the first step the algorithm draws a set parallel lines _L_ over the input image in the direction of _**v**_, where **v** is a unit vector with a random orientation. Then for each line it counts the number of phase changes _p_, i.e. where the line enters from background to foreground. MIL is the sum of _||l_i|| / p_i, l ∈ L_, i.e. the lengths of the lines divided by their phase changes. The drawing is repeated _n_ times, every time with a new orientation _**v**_. After each repetition a vector _**v** * MIL_ is added to a point cloud. 
+
+In more detail, the lines _L_ are projected from _d * d_ a plane with normal _**v**_. The size _d = sqrt(w^2 + h^2 + d^2)_, where _w, h, d_ are the dimensions of the input image. Each line in L originates from a random point _**o**_ on the plane. The plane is divided into _m * m_ same-sized sections, where _m_ is the number of "bins" selected by the user. One origin _**o**_ is randomly located on each section. The projected lines _L_ are sampled for phase changes at each interval _i * ±t * **v** + **o**_, where _t_ is an increment selected by the user. This method of drawing the lines may seem complicated, but according to our tests it offers a fairly equal and unbiased chance for each voxel in the image to be sampled.
+
+After plotting the MIL vectors a nine term equation of a [quadratic surface] i.e. quadric (http://mathworld.wolfram.com/QuadraticSurface.html) is solved with [least squares fitting](https://en.wikipedia.org/wiki/Least_squares). There are no guarantees about the type of the quadric, or whether it is real or imaginary. That is, the algorithm may sometimes fail to find an ellipsoid that fits the point cloud. Generally speaking, the more repetitions there are in in step 1 the more likely it is that en ellipsoid is found.
+
+If an ellipsoid is found, then in the final step the degree of anisotropy (dA)
 
 ### Fractal dimension
 * Menu path: _Plugins>BoneJ>Anisotropy_
