@@ -13,7 +13,7 @@ In more detail, the lines _L_ are projected from _d * d_ a plane with normal _**
 
 After plotting the MIL vectors a nine term equation of a [quadratic surface](http://mathworld.wolfram.com/QuadraticSurface.html) i.e. quadric  is solved with [least squares fitting](https://en.wikipedia.org/wiki/Least_squares). There are no guarantees about the type of the quadric, or whether it is real or imaginary. That is, the algorithm may sometimes fail to find an ellipsoid that fits the point cloud. Generally speaking, the more repetitions there are in in step 1 the more likely it is that en ellipsoid is found.
 
-If an ellipsoid is found, then the degree of anisotropy (_dA_) is given by _1.0 - a / c_, where _a_ is the shortest and _c_ the longest radius of the ellipsoid. Furthermore, the semi-axis with length _2c_ gives the direction of the anisotropy. If the ellipsoid is close to sphere (_a ≈ c_), then the image is isotropic, and _dA_ close to _0.0_. If _c_ is much longer than _a_ then _dA ≈ 1.0_.
+If an ellipsoid is found, then the degree of anisotropy (_dA_) is given by _1.0 - a / c_, where _a_ is the shortest and _c_ the longest radius of the ellipsoid. If the ellipsoid is close to sphere (_a ≈ c_), then the image is isotropic, and _dA_ close to _0.0_. If _c_ is much longer than _a_ then _dA ≈ 1.0_.
 
 See
 * Odgaard A (1997), _Three-dimensional methods for quantification of cancellous bone architecture_, Bone 20: 315-28, [DOI: 10.1016/S8756-3282(97)00007-0](http://dx.doi.org/10.1016/S8756-3282(97)00007-0)
@@ -57,8 +57,16 @@ See
     - Tooltip: _Distance between sampling points (in voxels)_
     - Optional (required = false), defaults to _1.0_
     - Callback to enforce recommended minimum
-  + recommendedMin (Boolean)
-    - Label: __
+  + recommendedMin (boolean)
+    - Label: _Recommended minimum_
+    - Widget: _Check-box_
+    - Tooltip: _Apply minimum recommended values to directions, lines, and increment_
+    - Callback to enforce recommended minimum (default values as described above)
+    - Not saved (persist = false)
+    - Optional (required = false)
+  + printRadii (boolean)
+    - Label: _Show radii_
+* Other
 
 ###### Messages
 * If there's no image open
