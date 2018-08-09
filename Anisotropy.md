@@ -66,7 +66,13 @@ See
     - Optional (required = false)
   + printRadii (boolean)
     - Label: _Show radii_
+    - Widget: _Check-box_
+    - Tooltip: _Show the radii of the fitted ellipsoid in the results_
+    - Optional (required = false)
 * Other
+  + instruction (String)
+    - Value: _"NB parameter values can affect results significantly"_
+    - Visibility: _MESSAGE_ (non-interactive)
 
 ###### Messages
 * If there's no image open
@@ -83,7 +89,8 @@ See
   - Abort the run, if user clicks Cancel
 
 ###### Results
+* The degree of anisotropy and radii of fitted ellipsoid (if `printRadii = true`) for each sub-space in a table (SharedTable)
 
 ###### Differences from BoneJ1
-
-#### Future
+* BoneJ1 draws the MIL lines in a sphere around random seed points. We suspect this produce less uniform sampling.
+* The results of this `Anisotropy` does not stabilize, so it's not repeated automatically. However, the results vary less between runs than in BoneJ1.
