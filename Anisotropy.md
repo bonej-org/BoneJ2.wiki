@@ -87,6 +87,12 @@ See
 * If the image has anisotropic voxel size (calibration)
   - Show a warning dialog
   - Abort the run, if user clicks Cancel
+* If there are less than 9 points (minimum needed for fitting)
+  - Show an error dialog
+  - Abort the run
+* If the fitted quadric is not an ellipsoid
+  - Show an error dialog
+  - Abort the run
 
 ###### Results
 * The degree of anisotropy and radii of fitted ellipsoid (if `printRadii = true`) for each sub-space in a table (SharedTable)
