@@ -11,5 +11,11 @@ Welcome to the BoneJ2 technical wiki! For user documentation, please see [ImageJ
 The following pages are mainly meant for the BoneJ team
 * [Backlog](https://github.com/bonej-org/BoneJ2/wiki/Backlog)
 * [Chocolatey & Windows](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-&-Windows)
+* Coding practices
+* [Development cycles]()
+* Javadoc
+* [Manual testing in ImageJ/Fiji](https://github.com/bonej-org/BoneJ2/wiki/Testing-plugins-in-ImageJ)
 * [Releasing BoneJ](https://github.com/bonej-org/BoneJ2/wiki/Releasing-BoneJ)
-* [Testing in Fiji](https://github.com/bonej-org/BoneJ2/wiki/Testing-plugins-in-ImageJ)
+* Testing
+* Travis
+* Writing documentation
