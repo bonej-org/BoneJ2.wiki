@@ -19,7 +19,7 @@ See
 * Odgaard A (1997), _Three-dimensional methods for quantification of cancellous bone architecture_, Bone 20: 315-28, [DOI: 10.1016/S8756-3282(97)00007-0](http://dx.doi.org/10.1016/S8756-3282(97)00007-0)
 * Harrigan TP, Mann RW (1984), Characterization of microstructural anisotropy in orthotropic materials using a second rank tensor, J Mater Sci 19: 761-767, [DOI: 10.1007/BF00540446](http://dx.doi.org/10.1007/BF00540446)
 
-### Fractal dimension
+### Anisotropy
 * Menu path: _Plugins>BoneJ>Anisotropy_
 * Input paremeters
   - `ImgPlus<T> inputImage`
