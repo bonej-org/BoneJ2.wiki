@@ -10,8 +10,6 @@ Installing your plugin on a local copy of Fiji is the ultimate test for your sof
 To start with run [```mvn dependency:analyze```](https://maven.apache.org/plugins/maven-dependency-plugin/analyze-mojo.html) to see if the POM of your project declares any redundant dependencies, or conversely is missing declarations for dependencies it actually uses. Then run 
 >```mvn -Dimagej.app.directory=/path/to/my/Fiji.app/ -Ddelete.other.versions=true clean install```
 
-You can also use the ```IJinstall.sh``` script included in the repository to run the above command.
-
 The first option specifies the location of ImageJ/Fiji. Note that it works only if you have the [```imagej-maven-plugin```](https://github.com/imagej/imagej-maven-plugin/) configured in your project. If you use ```pom-scijava```, or other such artefact as your project's parent, the plugin is included automatically.
 
 The second option of the above command deletes all conflicting versions of dependencies - even if they are newer than your project uses. The third one cleans files from the last build. The last one downloads, compiles, tests and finally deploys all necessary components. After Maven has finished, you should be able to use your plugin when you run ImageJ. If your build is unsuccessful, resolve failing tests, and other issues, and repeat the command. Instead of typing the above command to the command line every time, you can use [the script](https://github.com/bonej-org/BoneJ2/blob/master/IJinstall.sh) provided in the BoneJ2 repository. 
