@@ -7,8 +7,8 @@ Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-o
 #### pom-bonej-legacy
 
 #### 5.0.0
-* Updates to `bonej-legacy-plugins_:5.0.0`
-* Updates to `bonej-legacy-util_:5.0.0`
+* Updates to `bonej-legacy-plugins_:4.0.0`
+* Updates to `bonej-legacy-util_:4.0.0`
 * Drops `bonej-legacy-pqct` artefact
 
 ##### 4.0.0
