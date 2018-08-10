@@ -1,17 +1,13 @@
-Welcome to the BoneJ2 GitHub wiki!
+Welcome to the BoneJ2 technical wiki! For user documentation, please see [wiki.imagej.net](ImageJ Wiki).
 
-**NB This wiki contains technical documentation only**. User documentation will be made available elsewhere.
-
-This wiki documents high level technical details of BoneJ2 relevant for developers. It explains the design choices, reports specifications, and helps you to get started with contributing to the project. 
-
-### Wiki index
+### Index
 * [Architecture and project description](https://github.com/bonej-org/BoneJ2/wiki/Architecture-and-project-description)
-* [Backlog](https://github.com/bonej-org/BoneJ2/wiki/Backlog)
-* [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
-* How to cite
-* [How to develop](https://github.com/bonej-org/BoneJ2/wiki/How-to-develop)
 * [Installing BoneJ2](https://github.com/bonej-org/BoneJ2/wiki/Installing-BoneJ)
-* Licensing
 * [Release notes](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
-* [Releasing BoneJ](https://github.com/bonej-org/BoneJ2/wiki/Releasing-BoneJ)
 * [Technical specifications](https://github.com/bonej-org/BoneJ2/wiki/Technical-specifications)
+
+### Team documentation
+The following pages are mainly meant for the BoneJ team
+* [Backlog](https://github.com/bonej-org/BoneJ2/wiki/Backlog)
+* [How to develop](https://github.com/bonej-org/BoneJ2/wiki/How-to-develop)
+* [Releasing BoneJ](https://github.com/bonej-org/BoneJ2/wiki/Releasing-BoneJ)
