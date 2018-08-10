@@ -1,1 +1,0 @@
-List of developer environment intructions
