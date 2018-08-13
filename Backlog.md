@@ -16,8 +16,12 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 * Remove remaining dependencies to ImageJ3D from the Legacy module
 * Fix `ImageCheck.checkEnvironment()` in Legacy. Only check for ImageJ3D where necessary
 * Add BoneJ1 style usage reporting to wrapper plug-ins
+* Should all the results of the wrappers be output @Parameters in case someone wants to run them headless or from scripts? 
+  - It is possible to grab results from the `SharedTable`, but it's not as handy. Also not all results are there.
+  - We don't know yet how post-processors will automatically display different types of results, i.e. a `@Parameter Double importantMeasure` could be displayed in a dialog in addition to our table. To avoid this we'd have to code a custom post-processor (a lot of work), or hack the wrapper so that it leaves output parameters `null` unless the plug-in is running headless.
+  - Someone writing a script might as well call the ops our wrappers call, even though they do calculate some simple derived results, e.g. degree of anisotropy from the radii of an ellipsoid returned by `QuadricToEllipsoid` 
 
-## Gerenal Fixes
+## General Fixes
 * `@Parameter ImagePlus` doesn't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
 * Investigate persistence issues (parameters stop remembering their changed values)
 
@@ -35,7 +39,11 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 ## Anisotropy wrapper
   * A boolean parameter to filter outlier points before calling `Quadric` op
 
+## [EulerCorrection op](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/eulerCharacteristic/EulerCorrection.java)
+  * Should Δχ be calculated by implementing χ for 2D faces, 1D edges and 0D vertices as [here](http://uk.mathworks.com/matlabcentral/fileexchange/33690-geometric-measures-in-2d-3d-images/content/imMinkowski/imEuler3d.m)? Should we add euler characteristic ops for 2D, 1D and 0D?
+
 ## Fractal dimension wrapper
+  * Plot _log(n) / log(m)_ data points
 
 ## [Quadric op](https://github.com/imagej/imagej-ops/pull/570)
   * Add goodness of fit output
