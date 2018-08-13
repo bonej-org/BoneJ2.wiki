@@ -24,6 +24,7 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 ## General Fixes
 * `@Parameter ImagePlus` doesn't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
 * Investigate persistence issues (parameters stop remembering their changed values)
+* Support for hyperstack `ImagePlus`?
 
 ## New features
 * `MetadataViewer` tool for SCIFIO formats such as Kontron IMG (or wait ImageJ2/Fiji to implement support)
@@ -49,9 +50,22 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 ## Fractal dimension wrapper
   * Plot _log(n) / log(m)_ data points
 
+## Isosurface wrapper
+* Show meshes with SciView
+* Remove the option for saving `.STL` files, and allow SciView to do it
+  - No reason to duplicate features in tools that ship with Fiji. Also, we don't want to create `.stl` files that are different from SciView's.
+* Add resampling parameter (there's no op to perform resampling yet)
+* Add support for anisotropically calibrated images - at the moment surface area is reported incorrectly for these
+
 ## [Quadric op](https://github.com/imagej/imagej-ops/pull/570)
-  * Add goodness of fit output
+* Add goodness of fit output
 
 ## SCIFIO
-  * The [pQCT file reader](https://github.com/scifio/scifio/blob/master/src/main/java/io/scif/formats/StratecPQCTFormat.java) needs to support the additional metadata in the `.typ` files
-    - See [`ExportHeader`](https://github.com/fiji/pQCT/blob/master/src/main/java/sc/fiji/pQCT/ExportHeader.java) and [`CTHeaderReader`](https://github.com/fiji/pQCT/blob/master/src/main/java/sc/fiji/pQCT/CTHeaderReader.java) in `sc.fiji.pQCT_`
+* The [pQCT file reader](https://github.com/scifio/scifio/blob/master/src/main/java/io/scif/formats/StratecPQCTFormat.java) needs to support the additional metadata in the `.typ` files
+  - See [`ExportHeader`](https://github.com/fiji/pQCT/blob/master/src/main/java/sc/fiji/pQCT/ExportHeader.java) and [`CTHeaderReader`](https://github.com/fiji/pQCT/blob/master/src/main/java/sc/fiji/pQCT/CTHeaderReader.java) in `sc.fiji.pQCT_`
+
+## Surface fraction wrapper
+* A boolean parameter to limit calculations to ROIs
+  - Wait until modern ROIs have been implemented
+* Show meshes with SciView
+* Should the mesh created by marching cubes be smoothed, or would this make the results more unrealistic?
