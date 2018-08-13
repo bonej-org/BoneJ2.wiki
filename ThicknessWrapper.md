@@ -82,14 +82,4 @@ LocalThickness calculates the local thickness values of a binary 3D image. More 
 ###### Differences from BoneJ1
 * Settings persist
 * LocalThickness is included via Maven instead of packaging it in org.bonej.*
-* Thickness value for voxels outside the analyzed object is `NaN` instead of `0` 
-
-***
-##### Future
-* Usage reporting
-* User documentation
-* Enable _Crop to ROIs_ option only if there's a manager with ROIs present
-* Make thickness statistics outputs
-
-##### Notes
-* Submitted a pull requests[\[1\]](https://github.com/fiji/LocalThickness/pull/1) [\[2\]](https://github.com/fiji/LocalThickness/pull/2) to the LocalThickness plugin to add settings persistence, fix bugs and create a more robust way of calling all the steps in the thickness process.
+* Thickness value for voxels outside the analyzed object is `NaN` instead of `0`
