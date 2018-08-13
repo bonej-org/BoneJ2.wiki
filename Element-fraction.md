@@ -37,37 +37,8 @@ Element fraction calculates the fraction of bone in a sample by comparing the nu
 * The results must be calibrated, i.e. the outputs must be multiplied by the calibrated size of an element in the input image
 * The column headers in the results table must show units
 * The superscript of the units must be the same as the spatial dimensionality of the input image, i.e. mm^2 if processing a 2D image
-* If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit)
 
 ###### Differences from BoneJ1
-* Can also handle 2D images and hyper stacks 
+* Can handle 2D images and hyper stacks 
 * Accepts only binary images
 
-### ElementFraction Op
-_This op is redundant and will be removed. The same task can be achieved with pre-existing plugins in `imagej-ops`_
-
-Counts the number of elements between the thresholds and the total number of elements. Then it calculates the fraction (foregroundElements / totalElements).
-
-* Location `org.bonej.ops`
-* A binary function `Op` (`IterableInterval<T>`, `Settings<S>` -> `Results`)
-* `S` and `T` are generic types where `T extends Comparable<S>`
-* `Settings` and `Results` are inner helper classes of the `ElementFraction`
-* `Settings` contains: `S minThreshold` and `S maxThreshold`
-* `Results` contains: `long thresholdElements`, `long elements` and `double ratio`
-
-***
-#### Future developments
-* Add possibility to limit calculations with the ROI Manager (normal ROIs and irregular ROIs with masks)
-* Solve issues with determining thresholds from the input image
-* Thresholds
-  - Do fancy GUI, or limit wrapper to binary images, and prerequire thresholding?
-  - Setup dialog for threshold values (values depend on image type)
-  - Enable support for all greyscale images? How to check if an image is greyscale?
-  - Change widgets based on image type, i.e. decimal numbers if we have a floating point image
-* _Help_-button that opens the help page at bonej.org (write the page for the modern version)
-  - If no dialog, where to put _Help_-button?
-* Usage reporter
-* BoneJ2 user documentation
-* How to handle images with weird number of spatial dimensions? (<2 or >3)
-* Drop ElementFraction op and use existing thresholding code from `imagej-ops`
-* Make the results output `@Parameters`
