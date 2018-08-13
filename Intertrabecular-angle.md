@@ -32,9 +32,9 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
   - `ResultsTable centroidTable`
   - `ResultsTable culledEdgePercentagesTable`
 * Calls
-  - `Skeletonize3D_` in [`sc.fiji.Skeletonize3D_`](https://github.com/fiji/Skeletonize3D/tree/master/src/main/java/sc/fiji/skeletonize3D)
-  - `AnalyzeSkeleton_` in [`sc.fiji.AnalyzeSkeleton_`](https://github.com/fiji/AnalyzeSkeleton/tree/master/src/main/java/sc/fiji/analyzeSkeleton)
-  - [`GraphPruning`](https://github.com/fiji/AnalyzeSkeleton/blob/master/src/main/java/sc/fiji/analyzeSkeleton/ita/GraphPruning.java), [`VertexUtils`](https://github.com/fiji/AnalyzeSkeleton/blob/master/src/main/java/sc/fiji/analyzeSkeleton/ita/VertexUtils.java) and [`PointUtils`](https://github.com/fiji/AnalyzeSkeleton/blob/master/src/main/java/sc/fiji/analyzeSkeleton/ita/PointUtils.java) in `sc.fiji.AnalyzeSkeleton_`
+  - [`sc.fiji.Skeletonize3D_`](https://github.com/fiji/Skeletonize3D/tree/master/src/main/java/sc/fiji/skeletonize3D)
+  - [`sc.fiji.AnalyzeSkeleton_`](https://github.com/fiji/AnalyzeSkeleton/tree/master/src/main/java/sc/fiji/analyzeSkeleton)
+    + Minimum version `3.3.0`
 
 ###### Setup dialog
 * Options
