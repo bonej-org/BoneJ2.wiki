@@ -81,9 +81,3 @@ The box counting algorithm produces a set of _(log(n), -log(m))_ points, where _
 * Option to find the best fitting grid (translations)
 * Supports any n-dimensional image (hyperspace - e.g. channels and frames - processed as 3D sub-spaces)
 * If your image has an inverted LUT, flip it back to normal. Otherwise foreground is interpreted as background!
-
-#### Future
-* User documentation
-* Usage reporting
-* Plotting graphs from results
-* Show _log(n) / log(m)_ as CSV text
