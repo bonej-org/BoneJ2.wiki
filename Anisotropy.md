@@ -99,4 +99,4 @@ See
 
 ###### Differences from BoneJ1
 * BoneJ1 draws the MIL lines in a sphere around random seed points. We suspect this produce less uniform sampling.
-* The results of this `Anisotropy` does not stabilize, so it's not repeated automatically. However, the results vary less between runs than in BoneJ1.
+* The results of this `Anisotropy` do not stabilize, so it's not repeated automatically. However, the results vary less between runs than in BoneJ1.
