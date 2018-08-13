@@ -109,7 +109,7 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
   + show an info dialog (only largest graph is analyzed)
 
 ###### Results
-* Intertrabecular angles (shared table) 
+* Intertrabecular angles ([SharedTable](https://github.com/bonej-org/BoneJ2/wiki/Shared-table))
   - All the angles (rad) between branches sorted into columns _3_, _4_, _5_... by junction valence. Appropriate for export via copy-paste or to csv for further analysis.
 * Centroid table
   - An additional table of the centroid coordinates of all the nodes processed
