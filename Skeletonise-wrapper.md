@@ -39,13 +39,4 @@ Skeletonize3D creates a [topological skeleton](https://en.wikipedia.org/wiki/Top
 ###### Differences from BoneJ1
 * `Skeletonize3D_` is included via Maven instead of packaging it in org.bonej.*
 * Renamed from _Skeletonise 3D_ in BoneJ1, because the plugin can be used for 2D images as well
-* Supports hyper stacks
-
-***
-#### Future
-* Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
-* Usage reporting
-* Write user documentation
-
-#### Notes
-* Created a [pull request](https://github.com/fiji/Skeletonize3D/pull/2) for Skeletonize3D to add an option to check if image needed skeletonisation or not.
+* Does not auto-invert result image LUT
