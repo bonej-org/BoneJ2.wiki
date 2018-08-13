@@ -20,11 +20,12 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
   - It is possible to grab results from the `SharedTable`, but it's not as handy. Also not all results are there.
   - We don't know yet how post-processors will automatically display different types of results, i.e. a `@Parameter Double importantMeasure` could be displayed in a dialog in addition to our table. To avoid this we'd have to code a custom post-processor (a lot of work), or hack the wrapper so that it leaves output parameters `null` unless the plug-in is running headless.
   - Someone writing a script might as well call the ops our wrappers call, even though they do calculate some simple derived results, e.g. degree of anisotropy from the radii of an ellipsoid returned by `QuadricToEllipsoid` 
+* Support for hyperstack `ImagePlus`?
+* Support for true N-dimensional images?
 
 ## General Fixes
 * `@Parameter ImagePlus` doesn't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
 * Investigate persistence issues (parameters stop remembering their changed values)
-* Support for hyperstack `ImagePlus`?
 
 ## New features
 * `MetadataViewer` tool for SCIFIO formats such as Kontron IMG (or wait ImageJ2/Fiji to implement support)
