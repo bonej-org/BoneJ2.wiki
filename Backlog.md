@@ -39,6 +39,10 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 ## Anisotropy wrapper
   * A boolean parameter to filter outlier points before calling `Quadric` op
 
+## Element fraction
+  * A boolean parameter to limit calculations to ROIs
+    - Wait until modern ROIs have been implemented
+
 ## [EulerCorrection op](https://github.com/imagej/imagej-ops/blob/master/src/main/java/net/imagej/ops/topology/eulerCharacteristic/EulerCorrection.java)
   * Should Δχ be calculated by implementing χ for 2D faces, 1D edges and 0D vertices as [here](http://uk.mathworks.com/matlabcentral/fileexchange/33690-geometric-measures-in-2d-3d-images/content/imMinkowski/imEuler3d.m)? Should we add euler characteristic ops for 2D, 1D and 0D?
 
