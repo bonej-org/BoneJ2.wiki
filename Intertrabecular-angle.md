@@ -33,6 +33,7 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
   - `ResultsTable culledEdgePercentagesTable`
 * Calls
   - [`sc.fiji.Skeletonize3D_`](https://github.com/fiji/Skeletonize3D/tree/master/src/main/java/sc/fiji/skeletonize3D)
+    + Minimum version `2.1.0`
   - [`sc.fiji.AnalyzeSkeleton_`](https://github.com/fiji/AnalyzeSkeleton/tree/master/src/main/java/sc/fiji/analyzeSkeleton)
     + Minimum version `3.3.0`
 
@@ -118,6 +119,3 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
 
 ###### Differences from BoneJ1
 * Did not exist BoneJ1. This tool generalizes the idea of [TriplePointAngles](http://bonej.org/triplepointangles), and adds further tools to eliminate artefacts from the skeleton graph.
-
-#### Future
-* Usage reporting
