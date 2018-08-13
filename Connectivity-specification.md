@@ -70,11 +70,3 @@ Both Euler characteristic and correction were implemented as independent ops. Ca
 * Returns `DoubleType` instead of `Double` since the former is mutable, and can thus be chained with other ops
 * Calculates the sample's contribution Δχ to the χ of the object to which it was connected
 * Fails op matching if input `ImgPlus` doesn't have three dimensions because the algorithm is only defined for 3D binary images.
-
-***
-#### Future
-* User documentation
-* Usage reporting
-* Since there's no setup dialog, where to put the _Help_-button? How to provide the help?
-* Calculate Δχ by implementing χ for 2D faces, 1D edges and 0D vertices as [here](http://uk.mathworks.com/matlabcentral/fileexchange/33690-geometric-measures-in-2d-3d-images/content/imMinkowski/imEuler3d.m)?
-* Add χ, Δχ and other numbers as outputs of the wrapper
