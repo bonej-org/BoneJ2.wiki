@@ -95,7 +95,7 @@ See
   - Abort the run
 
 ###### Results
-* The degree of anisotropy and radii of fitted ellipsoid (if `printRadii = true`) for each sub-space in a table (SharedTable)
+* The degree of anisotropy and radii of fitted ellipsoid (if `printRadii = true`) for each sub-space in a table ([Shared Table](https://github.com/bonej-org/BoneJ2/wiki/Shared-table))
 
 ###### Differences from BoneJ1
 * BoneJ1 draws the MIL lines in a sphere around random seed points. We suspect this produce less uniform sampling.
