@@ -73,7 +73,7 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
   + Print centroids (boolean)
     - Label: _Print centroids_
     - Widget: _Checkbox_
-    - Tooltip: _Print the centroids of vertices at either end of each edge_
+    - Tooltip: _Print the centroids of vertices at both ends of each edge_
   + Print culled edge percentages
     - Label: _Print % culled edges_
     - Widget: _Checkbox_
@@ -111,11 +111,12 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
 
 ###### Results
 * Intertrabecular angles ([SharedTable](https://github.com/bonej-org/BoneJ2/wiki/Shared-table))
-  - All the angles (rad) between branches sorted into columns _3_, _4_, _5_... by junction valence. Appropriate for export via copy-paste or to csv for further analysis.
+  - All the angles (rad) between branches sorted into columns _3_, _4_, _5_... by junction valence
 * Centroid table
-  - An additional table of the centroid coordinates of all the nodes processed
+  - An additional table of the centroids of end-point vertices of each edge
 * Culled edge percentages table
-  - An additional table that lists the percentages of different types of edges (loops, dead-ends...) pruned from the `Graph` in the analysis.
+  - An additional table that lists the percentages of different types of edges pruned from the `Graph` in the analysis.
+  - Types: loops, dead-ends, repeated edges (i.e. parallels), short edges 
 
 ###### Differences from BoneJ1
 * Did not exist BoneJ1. This tool generalizes the idea of [TriplePointAngles](http://bonej.org/triplepointangles), and adds further tools to eliminate artefacts from the skeleton graph.
