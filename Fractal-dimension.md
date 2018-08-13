@@ -70,7 +70,7 @@ The box counting algorithm produces a set of _(log(n), -log(m))_ points, where _
   - Abort the run
 
 ###### Results
-* Fractal dimension (Shared table)
+* Fractal dimension ([Shared table](https://github.com/bonej-org/BoneJ2/wiki/Shared-table))
   - Lists `Fractal dimension` and (`R²`)[https://en.wikipedia.org/wiki/Coefficient_of_determination] measures for each 3D subspace of the input image.
     + R² is the coefficient of determination of the line fitted to the _(log(n), -log(m))_ points
 * _(log(n), -log(m))_ point tables
