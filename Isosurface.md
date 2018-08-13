@@ -61,16 +61,3 @@ Isosurface creates a surface mesh from the given 3D binary image, and then calcu
 * Supports hyper stacks, i.e. 3D images with channels and/or time frames
 * Results differ because of different implementations of the algorithms used
 * Supports only binary images
-
-***
-#### Future
-* User documentation for BoneJ2
-* Usage reporting
-* Support for other than binary images
-  - How to manage thresholds?
-* Show 3D surface
-* Marching cubes resampling / Surface smoothing option
-* Doesn't show correct results if axes calibrations differ
-  - Create an Op that calculates the area of a DefaultMesh by calculating the calibrated areas of all their triangular facets. Apply formula 1/2|u x v| where (x,y,z) components of u,v have been multiplied by corresponding axes calibrations?
-* Warn if STL files have bad extension (!= .stl)
-* Follow developments in `imagej-mesh` and `ThreeDViewer`, and remove binary STL saving when provided by these tools
