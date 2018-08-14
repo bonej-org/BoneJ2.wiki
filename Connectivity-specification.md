@@ -35,8 +35,8 @@ Both Euler characteristic and correction were implemented as independent ops. Ca
 *Calibration is unknown if spatial axes have no units, have incompatible units, or are not linear
 
 ###### Results
-* _Euler char. (χ)_, _Corrected Euler (χ + Δχ)_, _Connectivity_, and _Connectivity density_ or each 3D subspace in the ([Shared table](https://github.com/bonej-org/BoneJ2/wiki/Shared-table))   
-* Shows the unit of the _Connectivity density_, e.g. mm^3 (_"pixel"_ if uncalibrated).
+* _Euler char. (χ)_, _Corrected Euler (χ + Δχ)_, _Connectivity_, and _Connectivity density_ or each 3D subspace in the [Shared table](https://github.com/bonej-org/BoneJ2/wiki/Shared-table)   
+  - Shows the unit of the _Connectivity density_, e.g. mm^3 (_"pixel"_ if uncalibrated). If axes have different units, calibrations are converted into the unit of the first spatial axis (x-axis).
 
 ###### Differences from BoneJ1
 * Supports hyper stacks, i.e. 3D images with channels and/or time frames
