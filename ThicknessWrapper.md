@@ -1,49 +1,51 @@
-This page documents the wrapper class of the [`LocalThickness`](http://imagej.net/Local_Thickness) plugin in BoneJ2. The plugin is used trough a wrapper instead of called directly to:
+This page documents the wrapper class of the [`LocalThickness_`](http://imagej.net/Local_Thickness) plugin in BoneJ. The plugin is used trough a wrapper instead of called directly to:
   1. Place it under the _Plugins>BoneJ_ menu entry
-  2. Provide custom functionality
+  2. Additional validation of inputs
+  3. More information shown to the user
+  4. Modern API wrapping for a legacy plug-in
+  5. Easier to call another implementation, if and when an Op based version of `LocalThickness_` is implemented.
 
-The wrapper will call the LocalThickness plugin even though it still is very much in the ImageJ1 world. In the ideal case we would have the time to convert the plugin into an Op (or rather each step into an individual Op).
+The wrapper will call the `LocalThickness_` plugin even though it still is very much in the ImageJ1 world. In the ideal case we would have the time to convert the plugin into an Op (or rather each step into an individual Op).
 The original developer has withdrawn from maintaining the plugin.
-  * [BoneJ1 documentation](http://bonej.org/thickness)
-  * [BoneJ1 source code](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/bonej/Thickness.java)
 
-LocalThickness calculates the local thickness values of a binary 3D image. More specifically it determines _"the diameter of the largest sphere that fits inside the object and contains the point”_ for each point i.e. foreground voxel in the image. The LocalThickness plugin consists of several processing steps. The wrapper calls them all in succession. In BoneJ2 it's assumed that the tool is used for analysing the thickness of trabecular bone samples. Thus foreground voxels correspond to bone and background to the space between the trabeculae.
+LocalThickness calculates the local thickness values of a binary 3D image. More specifically it determines _"the diameter of the largest sphere that fits inside the object and contains the point”_ for each point i.e. foreground voxel in the image. The LocalThickness plugin consists of several processing steps. The wrapper calls them all in succession. In BoneJ it's assumed that the tool is used for analysing the thickness of trabecular bone samples. Thus foreground voxels correspond to bone and background to the space between the trabeculae.
 
 ### ThicknessWrapper
 * Menu path: _Plugins>BoneJ>Thickness_
 * Input
-  - `ImagePlus inputImage` the image to be processed
-  - `String maps` which thickness values to calculate (foreground or background voxels)
-  - `boolean showMaps` display thickness images
-  - `boolean maskArtefacts` remove artificial voxels from the thickness images
-  - `boolean cropToRois` calculate thickness only for voxels in the the ROIs
+  - `ImagePlus inputImage`
+  - `String mapChoice`
+  - `boolean showMaps`
+  - `boolean maskArtefacts`
+  - `boolean cropToRois`
 * Output
-  - `ImagePlus thicknessMap` an image showing the thickness values of foreground voxels. May be `null`.
-  - `ImagePlus spacingMap` an image showing the thickness values of background voxels. May be `null`.
+  - `Table<DefaultColumn<String>, String> resultsTable` 
+  - `ImagePlus trabecularMap`
+  - `ImagePlus spacingMap`
 * Calls
-  - `LocalThicknessWrapper` in `sc.fiji.localThickness`
+  - `LocalThicknessWrapper` in `sc.fiji.LocalThickness_`
 
 ###### Setup dialog
 * Options
-  + Maps (String): _Controls which thickness maps are calculated_
+  + `String mapChoice`
     - Label: _Calculate:_
-    - Tooltip: _Which thickness measures to calculate_ 
-    - Widget: _Vertical radio button group ("Trabecular thickness", "Trabecular spacing", "Both")_
-  + Show images (boolean): _if true, show the resulting thickness map image(s)_
+    - Description: _Which thickness measures to calculate_ 
+    - Widget: _Vertical radio button group. Choices: "Trabecular thickness", "Trabecular spacing", "Both"_
+  + `boolean showMaps`
     - Label: _Show thickness maps_
-    - Tooltip: _Show resulting map images after calculations_
-    - Widget: Check box
-  + Mask thickness map (boolean): _if true, remove pixel artefacts from the thickness map image(s)_
+    - Description: _Show resulting map images after calculations_
+    - Widget: _Check-box_
+    - Optional (`required = false`)
+  + `boolean maskArtefacts`
     - Label: _Mask thickness maps_
     - Tooltip: _Remove pixel artifacts from the thickness maps_
-    - Widget: Check box
-  + ROI manager (boolean): _if true, limit thickness map to the ROIs in the ROI manager_
+    - Widget: _Check-box_
+    - Optional (`required = false`)
+  + `boolean cropToRois`
     - Label: _Crop to ROI manager_
     - Tooltip: _Limit the maps to the ROIs in the ROI manager_
-    - Widget: Check box 
-* Other
-  + _Help_-button: _opens help page_
-    - Tooltip: _Open help web page_
+    - Widget: _Check-box_ 
+    - Optional (`required = false`)
 
 ###### Messages
 * If there is no input image 
@@ -52,32 +54,30 @@ LocalThickness calculates the local thickness values of a binary 3D image. More 
 * If the input image is not 8-bit binary colour
   + Show an error dialog
   + Abort the run
-* If the input image does not have exactly three spatial dimensions
+* If the input image does not have three spatial dimensions
   + Show an error dialog
   + Abort the run
-* If the input image is a hyperstack (is composite or has a time dimension)
+* If the input image is composite
   + Show an error dialog
   + Abort the run
-* If the input image is not isotropic 
+* If the input image has a time dimension
+  + Show an error dialog
+  + Abort the run
+* If the input image does not have isotropic calibration 
   + Show a warning dialog with the degree of anisotropy
   + Continue if user clicks OK
-* If `PlatformService` fails to open the help page
-  + Show an error dialog
-* If user has selected "Crop to ROIs", but there is no ROI manager, or it doesn' have any valid ROIs
+* If user has selected "Crop to ROIs", but there is no ROI manager, or it doesn't have any valid ROIs
   + Show an error dialog
   + Abort the run
 
-###### Output images
-* Creates output images that show the local thickness map of the input image
-* The pixel values in the output images shall be calibrated (thickness in real units)
-* The output images must not contain `0` values. Zero pixels shall be marked `NaN` instead 
-* Does not overwrite the input image
-* The title of the output image for trabecular thickness shall be "_\<title of input image\>_\_Tb.Th"
-* The title of the output image for trabecular spacing shall be "_\<title of input image\>_\_Tb.Sp"
-
-###### Results table
-* Show Mean value (_Mean_), Standard deviation (_Std Dev_) and Maximum value (_Max_) for both trabecular thickness and spacing. Add a prefix to each column header: _Tb.Th_ for thickness and _Tb.Sp_ for spacing.
-* Must show the unit of the values (e.g. mm^3) in the results table. If the image is uncalibrated, must not show any unit (e.g. no "pixel" unit).
+###### Results
+* Shows Mean value (_Mean_), Standard deviation (_Std Dev_) and Maximum value (_Max_) for trabecular thickness and/or spacing in [Shared table](https://github.com/bonej-org/BoneJ2/wiki/Shared-table)
+  - Add a prefix to each column header: _Tb.Th_ for thickness and _Tb.Sp_ for spacing
+  - Shows unit of calibration for the results, e.g. mm^3
+* Displays the local thickness map and/or trabecular spacing map
+  - The pixel values in the output images are calibrated (thickness in real units)
+  - Zero pixels are marked `NaN` instead 
+  - The title of the output image is either "_\<title of input image\>_\_Tb.Th" or "_\<title of input image\>_\_Tb.Sp"
 
 ###### Differences from BoneJ1
 * Settings persist
