@@ -76,23 +76,3 @@ This list details the status of the legacy plug-ins in the new BoneJ2. Compare w
 * Re-implemented from _Volume Fraction_
 
 [**Thickness**](https://github.com/bonej-org/BoneJ2/wiki/ThicknessWrapper)
-
-***
-#### Challenges and future developments
-* Duplicate plugins: some have more than one menu path. For example the Thickness plugin can be found under _Plugins>BoneJ>Thickness_ and _Analyze>Local Thickness_. These paths point to the same plugin, but calls from the BoneJ submenu go through the wrappers of this project. Thus the user experience may differ.
-* Plugins need to written either in the style of ImageJ1 or ImageJ2. You can’t really mix and match the best of both worlds, or write “transitive” versions of the plugins, where only part of the functionality is written in the new way. This is because backwards compatibility in ImageJ2 is very complicated.
-* BoneJ2 and macros: ImageJ2 is moving away from the ImageJ macro language. Have to learn one of the scripting languages ImageJ2 supports, and figure out how macros are supposed to work with BoneJ2.
-* Gathering usage data: Apparently ImageJ2 offers a `UsageService` class, but the community reacted negatively to it. Should BoneJ2 use a modified version of the [`UsageReporter`](https://github.com/bonej-org/bonej/blob/9d0f4d0f7efeb965f440a9a270794919eb406d83/src/org/doube/util/UsageReporter.java) class from BoneJ1, or utilize `UsageService` once its issues have been solved?
-* Bug reporting mechanism 
-  - [Report a Bug plugin](http://imagej.net/Report_a_Bug)?
-  - Error logging with `LogService`
-* Should the run-time help for BoneJ2 inform how users should cite it or its plugins? (Should be coded as a mechanism in ImageJ2)
-* Headless mode
-* How to deal with inconsistencies between UIs?
-* SciJava UI: populating ImagePlus @Paremeters, or resolving conversion issues between composite ImagePlus / Dataset
-* ImageJ status messages with ```StatusService```
-* Replacing calls to ResultsTable in ImageJ2?
-* Interoperation with other tools in the [ecosystem](http://imagej.net/SciJava)
-* Display full SCIFIO image metadata to user
-  - E.g. from Scanco ISQ, Kontron, Stratec pCQT...
-  - Either follow up developments in ImageJ2 UI, or create a purpose built command
