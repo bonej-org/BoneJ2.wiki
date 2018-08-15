@@ -4,6 +4,19 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 * Complete GitHub [recommended community standards](https://github.com/bonej-org/BoneJ2/community)
   + PR template could be useful, but do we really need a code of conduct?
 
+## Remaining `Legacy` plug-ins
+* DeleteSliceRange
+* DensityCalibrator
+* EllipsoidFactor
+* Moments
+* Orienteer
+* ParticleCounter
+* Purify
+* SliceGeometry
+* SphereFitter
+* ThresholdMinConn
+* VoxelDepthChecker
+
 ## General enhancements
 * UI agnosticism: ideally BoneJ plug-ins would be independent of the UI, but for now they require the UI from `net.imagej.imagej-legacy`. For the moment, Fiji is still shipped with the legacy UI.
 * Credit the authors of Skeletonize / AnalyzeSkeleton / Thickness in the wrappers. We should make clear that we're calling other peoples' code, even if we provide support on the forum.
