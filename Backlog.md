@@ -5,6 +5,7 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
   + PR template could be useful, but do we really need a code of conduct?
 
 ## General enhancements
+* UI agnosticism: ideally BoneJ plug-ins would be independent of the UI, but for now they require the UI from `net.imagej.imagej-legacy`. For the moment, Fiji is still shipped with the legacy UI.
 * Credit the authors of Skeletonize / AnalyzeSkeleton / Thickness in the wrappers. We should make clear that we're calling other peoples' code, even if we provide support on the forum.
 * Implement dynamic setup dialogs by extending `DynamicCommand`
   - Having callBacks, verifiers and persistent @Parameters makes this difficult. You can use `AbstractModule.initialize()` to setup your saved values correctly, when they depend on each other. However this creates problems when your plug-in gets called through `CommandService.run`, i.e. inputs are ignored / overridden. See this [forum post](https://forum.image.sc/t/callbacks-and-parameter-persistence/5486) for more details.
@@ -15,13 +16,19 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 * Add unit tests to `sc.fiji.LocalThickness_` from legacy BoneJ
 * Remove remaining dependencies to ImageJ3D from the Legacy module
 * Fix `ImageCheck.checkEnvironment()` in Legacy. Only check for ImageJ3D where necessary
-* Add BoneJ1 style usage reporting to wrapper plug-ins
+* Add usage reporting (like in BoneJ1) to wrapper plug-ins
+  - Maybe `UsageService` can be used for this?
 * Should all the results of the wrappers be output @Parameters in case someone wants to run them headless or from scripts? 
   - It is possible to grab results from the `SharedTable`, but it's not as handy. Also not all results are there.
   - We don't know yet how post-processors will automatically display different types of results, i.e. a `@Parameter Double importantMeasure` could be displayed in a dialog in addition to our table. To avoid this we'd have to code a custom post-processor (a lot of work), or hack the wrapper so that it leaves output parameters `null` unless the plug-in is running headless.
   - Someone writing a script might as well call the ops our wrappers call, even though they do calculate some simple derived results, e.g. degree of anisotropy from the radii of an ellipsoid returned by `QuadricToEllipsoid` 
-* Support for hyperstack `ImagePlus`?
-* Support for true N-dimensional images?
+* Wrappers plug-ins that take `ImagePlus` parameters - such as `AnalyseSkeletonWrapper` don't support hyperstacks. This is because the underlying implementations would process them incorrectly, which means that we'd first have to split the hyperstack to 3D subspaces. One option could be to take in an `ImgPlus`, split that, and then convert the subspaces to `ImagePlus`. However, in the past there have been conversion issues, like missing (pixel) calibration metadata.
+* Support for true N-dimensional images: At the moment the wrappers only support hyperstacks with x, y, z, channel and time dimensions. The metadata in the image classes of ImageJ don't yet support other types of dimensions. Technical and conceptual questions need to be considered before implementing the support. For example, if an image has _modality_ dimension, for which plug-ins does it make sense to aggregate the measures for all the modalities? Or should measures for different modalities always be measured and reported separately? In principle `HyperStackUtils` already supports splitting 3D subspaces along any dimension - you just need to make sure that it, for example, recognizes `MODALITY` type Axes correctly.
+* Ideally calls to `logService`, `statusService` would be tested automatically in the wrapper tests. So far, I've only been able to mock `uiService` in the ImageJ context. Maybe `Mockito.spy` allows you to do this.
+* Ship BoneJ with a plug-in for reporting bugs to GitHub
+  - Can http://imagej.net/Report_a_Bug be used for this?
+* Determine how legacy style macros work with `Modern` plug-ins? What about other scripting languages like Python?
+* Some plug-ins have duplicate menu paths. For example, the Thickness plugin can be found under _Plugins>BoneJ>Thickness_ and _Analyze>Local Thickness_. This is because `ThicknessWrapper` depends on the old-school `Thickness_.jar`. This JAR has the ImageJ1 style `plugins.config`, which makes the plug-in appear in _Analyze>Local Thickness_. The plug-in behaves differently based on which path it's called from. Calling it from the "IJ1 path" bypasses the wrapper.
 
 ## General Fixes
 * `@Parameter ImagePlus` doesn't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
