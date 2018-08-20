@@ -1,6 +1,3 @@
-#### Prerequirisites
-You must have [Java 8](https://github.com/bonej-org/BoneJ2/wiki/Java-8) or newer installed on your computer.
-***
 [Maven](https://en.wikipedia.org/wiki/Apache_Maven) is a build automation tool. It makes building your project, and managing its dependencies much easier than doing things by hand.
 
 ### Installing Maven
