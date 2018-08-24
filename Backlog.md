@@ -81,7 +81,7 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 ## [Quadric op](https://github.com/imagej/imagej-ops/pull/570)
 * Add goodness of fit output
 
-## [QuadricToEllipsoid op]
+## QuadricToEllipsoid op
 * Make op return an `Optional` of `Matrix4d` (from [JOML](https://github.com/JOML-CI/JOML))
   - The columns of the matrix are _semi-axis, semi-axis, semi-axis, translation_
   - This way the type of the output is as generic and flexible as possible
