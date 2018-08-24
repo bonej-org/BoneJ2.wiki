@@ -81,6 +81,13 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 ## [Quadric op](https://github.com/imagej/imagej-ops/pull/570)
 * Add goodness of fit output
 
+## [QuadricToEllipsoid op]
+* Make op return an `Optional` of `Matrix4d` (from [JOML](https://github.com/JOML-CI/JOML))
+  - The columns of the matrix are _semi-axis, semi-axis, semi-axis, translation_
+  - This way the type of the output is as generic and flexible as possible
+  - If we want to keep using `Ellipsoid` in our code, we can do convert the matrix to one easily enough
+* Add the op to `imagej-ops`
+
 ## SCIFIO
 * The [pQCT file reader](https://github.com/scifio/scifio/blob/master/src/main/java/io/scif/formats/StratecPQCTFormat.java) needs to support the additional metadata in the `.typ` files
   - See [`ExportHeader`](https://github.com/fiji/pQCT/blob/master/src/main/java/sc/fiji/pQCT/ExportHeader.java) and [`CTHeaderReader`](https://github.com/fiji/pQCT/blob/master/src/main/java/sc/fiji/pQCT/CTHeaderReader.java) in `sc.fiji.pQCT_`
