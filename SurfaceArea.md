@@ -1,7 +1,7 @@
-Isosurface creates a surface mesh from the given 3D binary image, and then calculates its area. First it selects all the foreground voxels, and feeds them to a [marching cubes](https://en.wikipedia.org/wiki/Marching_cubes) op. The marching cubes op outputs a mesh, whose area is calculated with another op. Isosurface wrapper also offers to option to save this mesh as an STL file.
+Surface area creates a surface mesh from the given 3D binary image, and then calculates its area. First it selects all the foreground voxels, and feeds them to a [marching cubes](https://en.wikipedia.org/wiki/Marching_cubes) op. The marching cubes op outputs a mesh, whose area is calculated with another op. Isosurface wrapper also offers to option to save this mesh as an STL file.
 
-### IsosurfaceWrapper
-* Menu path: _Plugins>BoneJ>Isosurface_
+### SurfaceAreaWrapper
+* Menu path: _Plugins>BoneJ>Surface area_
 * Inputs
   - `ImgPlus<T extends RealType<T> & NativeType<T>> inputImage`
   - `boolean exportSTL`
