@@ -78,6 +78,9 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 * Add resampling parameter (there's no op to perform resampling yet)
 * Add support for anisotropically calibrated images - at the moment surface area is reported incorrectly for these
 
+## Optimise Threshold
+* Show an error, if user tries to run the plug-in with a 24-bit image
+
 ## [Quadric op](https://github.com/imagej/imagej-ops/pull/570)
 * Add goodness of fit output
 
