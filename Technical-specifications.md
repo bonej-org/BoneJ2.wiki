@@ -69,7 +69,7 @@ This list details the status of the legacy plug-ins in the new BoneJ2. Compare w
 **Structural model index**
 * Won't implement. Will be replaced by modern Ellipsoid factor.
 
-[**Surface area**](https://github.com/bonej-org/BoneJ2/wiki/Isosurface)
+[**Surface area**](https://github.com/bonej-org/BoneJ2/wiki/Surface-area)
 * Re-implemented from _Isosurface_
 
 [**Surface fraction**](https://github.com/bonej-org/BoneJ2/wiki/Surface-fraction)
