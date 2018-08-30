@@ -96,6 +96,9 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
   - See [`ExportHeader`](https://github.com/fiji/pQCT/blob/master/src/main/java/sc/fiji/pQCT/ExportHeader.java) and [`CTHeaderReader`](https://github.com/fiji/pQCT/blob/master/src/main/java/sc/fiji/pQCT/CTHeaderReader.java) in `sc.fiji.pQCT_`
 * Should the functionality in `DensityCalibrator` be added to the Scanco ISQ file format reader in SCIFIO? At the moment the metadata of an `ImgPlus` does not support pixel value calibration.
 
+## Slice geometry
+* Make plug-in actually check that input image is binary
+
 ## Surface fraction wrapper
 * A boolean parameter to limit calculations to ROIs
   - Wait until modern ROIs have been implemented
