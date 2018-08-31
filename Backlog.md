@@ -46,7 +46,7 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 ## General Fixes
 * `@Parameter ImagePlus` doesn't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
 * Investigate persistence issues (parameters stop remembering their changed values)
-* Add a command `BoneJOptions` to `Edit>Options>BoneJ`, which has Anisotropy tolerance, and other options shared by BoneJ commands
+* Add a command `BoneJOptions` to _Edit>Options>BoneJ_, which has Anisotropy tolerance, and other options shared by BoneJ command
 
 ## New features
 * `MetadataViewer` tool for SCIFIO formats such as Kontron IMG (or wait ImageJ2/Fiji to implement support)
