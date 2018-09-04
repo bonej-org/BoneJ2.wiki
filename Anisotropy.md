@@ -1,6 +1,6 @@
 The Anisotropy plug-in is used to quantify the directionality of trabecular bone. More generally, the degree of anisotropy measure tells you whether a structure has a certain orientation or not. The anisotropy algorithm is fairly complex and has multiple steps:
 
-1. Determine mean intercept length (MIL) for _n_ vectors
+1. Find mean intercept length (MIL) vectors from _n_ directions.
 2. Plot MIL vectors into a point cloud
 3. Solve the equation of an ellipsoid that best fits the point cloud
 4. Calculate the degree of anisotropy from the radii of the ellipsoid
