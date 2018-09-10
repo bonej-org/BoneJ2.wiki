@@ -42,6 +42,8 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
   - Can http://imagej.net/Report_a_Bug be used for this?
 * Determine how legacy style macros work with `Modern` plug-ins? What about other scripting languages like Python?
 * Some plug-ins have duplicate menu paths. For example, the Thickness plugin can be found under _Plugins>BoneJ>Thickness_ and _Analyze>Local Thickness_. This is because `ThicknessWrapper` depends on the old-school `Thickness_.jar`. This JAR has the ImageJ1 style `plugins.config`, which makes the plug-in appear in _Analyze>Local Thickness_. The plug-in behaves differently based on which path it's called from. Calling it from the "IJ1 path" bypasses the wrapper.
+* Learn how to inject mocked services to the ImageJ context, so that further wrapper tests can be automated. 
+  - For example, `mock(imageJ.status())` and test that `StatusService.showStatus` is called
 
 ## General Fixes
 * `@Parameter ImagePlus` doesn't work without the legacy UI (because autoconversion / legacy input harvester is not activated..?)
