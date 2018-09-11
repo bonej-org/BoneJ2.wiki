@@ -4,8 +4,8 @@ Welcome to the BoneJ2 technical wiki! For user documentation, please see [ImageJ
 * [Architecture and design](https://github.com/bonej-org/BoneJ2/wiki/Architecture-and-project-description)
 * [Chocolatey & Windows](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-&-Windows)
 * [Installing BoneJ2](https://github.com/bonej-org/BoneJ2/wiki/Installing-BoneJ)
-* [Installing Maven](https://github.com/bonej-org/BoneJ2/wiki/Maven)
-* [Introduction for contributors]
+* [Maven](https://github.com/bonej-org/BoneJ2/wiki/Maven)
+* [Introduction for contributors]()
 * [Release notes](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
 * [Technical specifications](https://github.com/bonej-org/BoneJ2/wiki/Technical-specifications)
 
