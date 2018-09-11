@@ -1,3 +1,5 @@
+These are the release notes for the individual maven artefacts of the project. See the [releases](https://github.com/bonej-org/BoneJ2/releases) page to find out which versions of the artefacts the BoneJ releases use. To clarify, a BoneJ release consists of a certain version of all the maven artefacts below. A BoneJ release is available for download from the update site, whereas the artefacts are available for developers at maven.imagej.net.
+
 ### Aggregator
 
 Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-org/BoneJ2) can build both `Legacy` and `Modern`. It updates only to include the latest versions of these modules.
