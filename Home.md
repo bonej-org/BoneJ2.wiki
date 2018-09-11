@@ -16,7 +16,7 @@ The following pages are mainly meant for the BoneJ team
 * [Chocolatey & Windows](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-&-Windows)
 * Code style
 * Development cycles
-* [Exceptions]()
+* [Exceptions](https://github.com/bonej-org/BoneJ2/wiki/Exceptions)
 * Git tips
 * [Installing Maven](https://github.com/bonej-org/BoneJ2/wiki/Installing-Maven)
 * [Manual testing](https://github.com/bonej-org/BoneJ2/wiki/Testing-plugins-in-ImageJ)
