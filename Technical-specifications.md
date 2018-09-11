@@ -31,7 +31,7 @@ This list details the status of the legacy plug-ins in the new BoneJ2. Compare w
 **Interpolate ROIs**
 * Won't implement. Not relevant any more.
 
-[**Intertrabecular angles**](https://github.com/bonej-org/BoneJ2/wiki/Intertrabecular-angle)
+[**Inter-trabecular angles**](https://github.com/bonej-org/BoneJ2/wiki/Intertrabecular-angle)
 * Replaces _Triple point angles_. Isn't limited to just triple points,
   but user adjustable n--m -points.
 
