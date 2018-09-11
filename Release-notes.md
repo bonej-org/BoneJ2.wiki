@@ -6,29 +6,37 @@ Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-o
 
 #### pom-bonej-legacy
 
-#### 5.0.0
-* Updates to `bonej-legacy-plugins_:4.0.0`
-* Updates to `bonej-legacy-util_:4.0.0`
+##### 5.0.1
+* Upgrades to `bonej-legacy-plugins_:4.0.1`
+* Upgrades to `bonej-legacy-util_:4.0.1`
+
+##### 5.0.0
+* Upgrades to `bonej-legacy-plugins_:4.0.0`
+* Upgrades to `bonej-legacy-util_:4.0.0`
 * Drops `bonej-legacy-pqct` artefact
 
 ##### 4.0.0
-* Update to bonej-legacy-plugins 4.0.0
-* Update to bonej-legacy-utils 3.0.0
+* Upgrades to bonej-legacy-plugins 4.0.0
+* Upgrades to bonej-legacy-utils 3.0.0
 
 ##### 3.0.0
-* Update to boneJ-legacy-plugins 2.0.0
-* Update to boneJ-legacy-pqct 1.1.0
+* Upgrades to boneJ-legacy-plugins 2.0.0
+* Upgrades to boneJ-legacy-pqct 1.1.0
 
 ##### 2.0.0
-* Update to boneJ-legacy-plugins 1.1.0
-* Update to boneJ-legacy-util 2.0.0
+* Upgrades to boneJ-legacy-plugins 1.1.0
+* Upgrades to boneJ-legacy-util 2.0.0
 
 ##### 1.0.0
-* Update to boneJ-legacy-plugins 1.0.0
-* Update to boneJ-legacy-pqct 1.0.0
-* Update to boneJ-legacy-util 1.0.0
+* Upgrades to boneJ-legacy-plugins 1.0.0
+* Upgrades to boneJ-legacy-pqct 1.0.0
+* Upgrades to boneJ-legacy-util 1.0.0
 
 #### boneJ-legacy-plugins_
+
+##### 4.0.1
+* Paths in `plugins.config` changed to _Plugins>BoneJ>_
+* Bug fixes
 
 ##### 4.0.0
 * Artefact renamed to `boneJ-legacy-plugins_`. It wasn't recognized properly without the underscore.
@@ -93,6 +101,9 @@ _Artefact discontinued. Tools now distributed [independently](https://imagej.net
 
 #### bonej-legacy-util
 
+##### 4.0.1
+* Bug fixes
+
 ##### 4.0.0
 * Artefact renamed to `boneJ-legacy-util_`. It wasn't recognized properly without the underscore.
 * Removes deprecation from incorrectly identified code.
@@ -118,28 +129,38 @@ _Artefact discontinued. Tools now distributed [independently](https://imagej.net
 
 #### pom-bonej2
 
+##### 0.5.0
+* Upgrades to org.bonej.bonej-ops 0.5.0
+* Upgrades to org.bonej.bonej-utilities 0.5.0
+* Upgrades to org.bonej.bonej-plugins 0.5.0
+
 ##### 0.4.0
-* Update to org.bonej.bonej-ops 0.4.0
-* Update to org.bonej.bonej-utilities 0.4.0
-* Update to org.bonej.bonej-plugins 0.4.0
+* Upgrades to org.bonej.bonej-ops 0.4.0
+* Upgrades to org.bonej.bonej-utilities 0.4.0
+* Upgrades to org.bonej.bonej-plugins 0.4.0
 * Drops testImgs module as unnecessary
 
 ##### 0.3.0
-* Update to org.bonej.ops 0.3.0
-* Update to org.bonej.utilities 0.3.0
-* Update to org.bonej.wrapperPlugins 0.3.0
+* Upgrades to org.bonej.ops 0.3.0
+* Upgrades to org.bonej.utilities 0.3.0
+* Upgrades to org.bonej.wrapperPlugins 0.3.0
 
 ##### 0.2.0
-* Update to org.bonej.ops 0.2.0
-* Update to org.bonej.utilities 0.2.0
-* Update to org.bonej.wrapperPlugins 0.2.0
+* Upgrades to org.bonej.ops 0.2.0
+* Upgrades to org.bonej.utilities 0.2.0
+* Upgrades to org.bonej.wrapperPlugins 0.2.0
 
 ##### 0.1.0
-* Update to org.bonej.ops 0.1.0
-* Update to org.bonej.utilities 0.1.0
-* Update to org.bonej.wrapperPlugins 0.1.0
+* Upgrades to org.bonej.ops 0.1.0
+* Upgrades to org.bonej.utilities 0.1.0
+* Upgrades to org.bonej.wrapperPlugins 0.1.0
 
 #### bonej-ops
+
+##### 0.5.0
+* Changes `QuadricToEllipsoid` output type
+* Fixes a bug in `QuadricToEllipsoid` - [`Contingent`](http://javadoc.scijava.org/ImageJ/net/imagej/ops/Contingent.html) implementation was incorrect, and made ellipsoid fitting fail.
+* Deletes the `ita` sub-package - all functionality now in [`AnalyzeSkeleton3D`](https://github.com/fiji/AnalyzeSkeleton)
 
 ##### 0.4.0
 * Artefact renamed to `bonej-ops`
@@ -171,6 +192,11 @@ _Module discontinued as unnecessary. All tests for the code should be repeatable
 
 #### bonej-utilities
 
+##### 0.5.0
+* Fixes bugs in the BoneJ results table (SharedTable), and changes it type
+* Adds and removes `public` methods
+* Changes parameter and return types
+
 ##### 0.4.0
 * Artefact renamed to `bonej-utilities`
 * Moves & hides API methods
@@ -190,6 +216,11 @@ _Module discontinued as unnecessary. All tests for the code should be repeatable
 * Utilities for the first wrapper plugins 
 
 #### bonej-plugins
+
+##### 0.5.0
+* _Area/Volume fraction_ now reports measures separately for each subspace
+* Puts all plug-ins under the _Plugins > BoneJ >_ menu
+* Fixes bugs in, amongst others _Fit ellipsoid_.
 
 ##### 0.4.0
 * Artefact renamed to `bonej-plugins`
