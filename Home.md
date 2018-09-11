@@ -1,4 +1,4 @@
-Welcome to the BoneJ2 technical wiki! For user documentation, please see [ImageJ wiki](http://wiki.imagej.net).
+Welcome to the BoneJ technical wiki! For BoneJ user documentation, please see [ImageJ wiki](http://imagej.net/BoneJ_experimental).
 
 ### Index
 * [Architecture and design](https://github.com/bonej-org/BoneJ2/wiki/Architecture-and-project-description)
