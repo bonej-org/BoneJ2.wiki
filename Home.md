@@ -1,11 +1,10 @@
 Welcome to the BoneJ technical wiki! For BoneJ user documentation, please see [ImageJ wiki](http://imagej.net/BoneJ_experimental).
 
 ### Index
+General BoneJ technical documentation
 * [Architecture and design](https://github.com/bonej-org/BoneJ2/wiki/Architecture-and-project-description)
-* [Chocolatey & Windows](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-&-Windows)
 * [Installing BoneJ2](https://github.com/bonej-org/BoneJ2/wiki/Installing-BoneJ)
-* [Installing Maven](https://github.com/bonej-org/BoneJ2/wiki/Installing-Maven)
-* [Introduction for contributors]()
+* Introduction for contributors
 * [Release notes](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
 * [Technical specifications](https://github.com/bonej-org/BoneJ2/wiki/Technical-specifications)
 
@@ -15,10 +14,12 @@ The following pages are mainly meant for the BoneJ team
 * BoneJ ops
 * BoneJ plug-ins
 * BoneJ utilities
+* [Chocolatey & Windows](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-&-Windows)
 * Code style
-* [Development cycles]
+* Development cycles
 * Exceptions
 * Git tips
+* [Installing Maven](https://github.com/bonej-org/BoneJ2/wiki/Installing-Maven)
 * [Manual testing](https://github.com/bonej-org/BoneJ2/wiki/Testing-plugins-in-ImageJ)
 * Maven tips
 * Public API
