@@ -15,7 +15,7 @@ The pruning has several options: _iteration_, _clustering_ and _minimum length_.
 _Clustering_ controls how the pruning creates new vertices. If the option is _true_, then the algorithm starts from a certain vertex pair connected by a short edge, and then finds all vertices connected to them by short edges, before pruning and creating new a vertex. If _clustering_ is _false_, then a new vertex is created every time a short edge is found. Consider a "triangle" of vertices _v1_, _v2_ and _v3_, where _v1_ is connected to _v2_, _v2_ to _v3_ and _v3_ to _v1_. Clustering finds all three, and prunes them into a single new vertex _v4_ at their center. Non-clustered pruning finds the pair _v1_ and _v2_ first, and then creates _v4_ at their centre. Then it finds _v4_ and _v2_, and creates _v5_ etc. The order in which pairs are found is not guaranteed, and it may affect the results. The non-clustering option was included the guarantee that the results are comparable with Reznikov et al.
 
 ### IntertrabecularAngleWrapper
-* Menu path: _Plugins>BoneJ>Inter-trabecular Angle_
+* Menu path: _Plugins>BoneJ>Inter-trabecular Angles_
 * Duplicates the input image so that it doesn't get overwritten
 * Input
   - `ImagePlus inputImage`
@@ -110,7 +110,7 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
   + show an info dialog (only largest graph is analyzed)
 
 ###### Results
-* Intertrabecular angles ([SharedTable](https://github.com/bonej-org/BoneJ2/wiki/Shared-table))
+* Inter-trabecular angles ([SharedTable](https://github.com/bonej-org/BoneJ2/wiki/Shared-table))
   - All the angles (rad) between branches sorted into columns _3_, _4_, _5_... by junction valence
 * Centroid table
   - An additional table of the centroids of end-point vertices of each edge
