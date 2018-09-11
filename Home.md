@@ -4,7 +4,6 @@ Welcome to the BoneJ technical wiki! For BoneJ user documentation, please see [I
 General BoneJ technical documentation
 * [Architecture and design](https://github.com/bonej-org/BoneJ2/wiki/Architecture-and-project-description)
 * [Installing BoneJ2](https://github.com/bonej-org/BoneJ2/wiki/Installing-BoneJ)
-* [Introduction for contributors]()
 * [Release notes](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
 * [Technical specifications](https://github.com/bonej-org/BoneJ2/wiki/Technical-specifications)
 
