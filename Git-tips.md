@@ -41,3 +41,9 @@ git merge upstream/master
   - `git status` shows which files have changed, and which are included in the next commit. 
   - `git diff` shows which lines have changed in the files.
   - `git branch` shows which branch you're working on
+
+* When reviewing code, you can check out a pull request with
+  ```
+  git fetch origin pull/#ID/head:BRANCHNAME
+  git checkout BRANCHNAME
+  ```
