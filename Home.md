@@ -15,7 +15,7 @@ The following pages are mainly meant for the BoneJ team
 * BoneJ utilities
 * [Chocolatey & Windows](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-&-Windows)
 * Code style
-* Development cycles
+* [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
 * [Exceptions](https://github.com/bonej-org/BoneJ2/wiki/Exceptions)
 * [Git tips](https://github.com/bonej-org/BoneJ2/wiki/Git-tips)
 * [Installing Maven](https://github.com/bonej-org/BoneJ2/wiki/Installing-Maven)
