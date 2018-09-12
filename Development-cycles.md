@@ -1,6 +1,6 @@
-This page outlines the development processes for both when working directly on this repository and on a fork of it. It also instructs how to work on an external repository, e.g. `imagej-ops`.
+This page outlines the standard BoneJ development process. It also details how the process differs, when working on a fork of an external repository (or when a developer outside `bonej-org` wants to contribute to our repository).
 
-## Developing the repository
+## BoneJ development cycle
 1. Create a topic branch for the fix/new feature
 2. Write code and unit tests
   * Keep commits small - one commit does one thing
@@ -12,7 +12,7 @@ This page outlines the development processes for both when working directly on t
 5. Add Javadoc (at least) for `public` methods, fields and classes
   - Check that Javadoc is valid with `mvn javadoc:javadoc`
 6. Create a pull request and wait for it to be reviewed
-7. Merge the PR when
+7. The PR can be merged when
   - Review is complete
   - Travis build passes
   - There are no merge conflicts  
@@ -21,8 +21,7 @@ For very small changes such as fixing a typo, or updating README.md the above pr
 
 ## Developing on a fork
 Developing on a fork is very similar to developing the repository itself. It just has a few additional pre-requirements:
+1. Create the fork ([instructions](http://imagej.net/How_to_contribute_to_an_existing_plugin_or_library#Fork))
+2. Synchronize the fork
 
-
-
-## Developing an external repository
-
+If you're working on a fork of an external repository, such as `imagej-ops` it's up to the maintainers of that repository to decide when to review your PR, and whether to accept and merge it at all. You should also conform to their guidelines, code style etc.
