@@ -37,4 +37,7 @@ git merge upstream/master
 
 * Noticed you've been working on the wrong branch? Save your work with `git stash`, switch to the correct branch with `git checkout correct-branch` and call `git stash apply`. Now the changes are where they should be!
 
-* It doesn't hurt to be doubly sure of what you're doing. `git status` shows which files have changed, and which are included in the next commit. `git diff` shows which lines have changed in the files.
+* It doesn't hurt to be doubly sure of what you're doing. 
+  - `git status` shows which files have changed, and which are included in the next commit. 
+  - `git diff` shows which lines have changed in the files.
+  - `git branch` shows which branch you're working on
