@@ -222,7 +222,8 @@ _Module discontinued as unnecessary. All tests for the code should be repeatable
 ##### 0.5.0
 * _Area/Volume fraction_ now reports measures separately for each subspace
 * Puts all plug-ins under the _Plugins > BoneJ >_ menu
-* Fixes bugs in, amongst others _Fit ellipsoid_.
+* Fixes bugs in, amongst others, _Fit ellipsoid_.
+* Plug-ins now show progress on the progress bar.
 
 ##### 0.4.0
 * Artefact renamed to `bonej-plugins`
