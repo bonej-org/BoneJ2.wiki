@@ -19,7 +19,7 @@ This page outlines the standard BoneJ development process. It also details how t
 
 For very small changes such as fixing a typo, or updating README.md the above process is too heavy-handed. Those kinds of commits can be pushed directly to the `master`.
 
-## Developing on a fork
+## Developing a fork
 Developing on a fork is very similar to developing the repository itself. It just has a few additional pre-requirements:
 1. Create the fork ([instructions](http://imagej.net/How_to_contribute_to_an_existing_plugin_or_library#Fork))
 2. Synchronize the fork
