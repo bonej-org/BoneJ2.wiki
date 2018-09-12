@@ -20,6 +20,14 @@ The most important thing to realize about working with Git is that nothing you d
 
 Resetting is another handy tool for fixing git mistakes. Calling `git reset --soft` allows you to return to an earlier point in the commit history, without losing any work. Let's say you forgot a file from the previous commit. You can fix this by calling `git reset --soft HEAD~1`, which moves one commit back in the history. Now just add the forgotten file, and commit again. You can use the relative `HEAD~n` option that jumps back _n_ commits from the current point, or a specific commit number. `git reset --hard` is handy, when, for example, you want to pull remote `master` to your `master`, and git (erroneously) thinks there are merge conflicts. The command `git reset --hard origin master` overwrites your `master` with the remote. The local commit history is lost.
 
+## Forks
+When working on a fork of another repository, you don't just have the local and remote repositories. You also have to keep track of `upstream`, which is the original repository you forked from. Whenever you need the `master` branch, for example when creating a new branch, make sure it's synchronized with `upstream`. You can do this by calling 
+```
+git fetch upstream
+git checkout master
+git merge upstream/master
+```
+
 ## Miscellaneous 
 * Calling `git commit -a` starts a new commit that includes all changed files.
 
