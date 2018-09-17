@@ -1,9 +1,14 @@
 One of the most important goals of the project is to make the algorithms in BoneJ reusable. Rewriting them as [ImageJ ops](http://imagej.net/ImageJ_Ops) is the best way to achieve this - the mantra of the framework is _"write once, run anywhere"_. 
 
 ## Op Design
+* _Generic and useful enough_
+* _Can be overridden_
+* _Contingency_
 
 ## BoneJ Ops
 The first step in implementing a new op is adding it to the `bonej-ops` artefact. It's a good idea to keep the code in the same repository at first to give time for its design to mature. It's more difficult, and certainly slower to change an implementation that's already in an external repository. That's why you should take some time to check if an op fits the needs of the wrapper plug-ins.
+
+_Fractal dimension example_
 
 ## Op matching and special ops
 The Ops framework is centred around the concept of _matching_. You can ask the system to find you a specific implementation of a certain type of op that matches your inputs. For example, you can write
