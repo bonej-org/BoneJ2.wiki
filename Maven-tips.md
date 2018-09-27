@@ -27,4 +27,4 @@ This page lists some tips on how to use Maven effectively, and solve common buil
 * When developing a `SNAPSHOT` artefact you may need to manually update the reference in your IDE. For example, if you're developing `imagej-ops:0.99.0-SNAPSHOT` and want to check it works with your wrapper plug-in, you first run `mvn install` on `imagej-ops`, which installs it into the local repository. Then in your IDE you check that BoneJ has this specific version in its external dependencies. In IntelliJ you right click the `Modern` module, and select `Maven > Synchronize` if it's not.
 
 ## Miscellaneous 
-* You can have several `-D` flags, e.g. `mvn -Denforcer.skip -Dimagej.app.directory=/home/user/Fiji.app/ install`.
+* You can have several `-D` flags, e.g. `mvn -Denforcer.skip=true -Dimagej.app.directory=/home/user/Fiji.app/ install`.
