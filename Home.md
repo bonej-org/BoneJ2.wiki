@@ -23,5 +23,4 @@ The following pages are mainly meant for the BoneJ team
 * Public API
 * [Releasing BoneJ](https://github.com/bonej-org/BoneJ2/wiki/Releasing-BoneJ)
 * Testing
-* Travis
 * Writing documentation
