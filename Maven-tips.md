@@ -8,9 +8,10 @@ This page lists some tips on how to use Maven effectively, and solve common buil
 * If `mvn package` succeeds, but your IDE shows errors, make sure it's been configured to [automatically add Maven dependencies to the classpath](https://stackoverflow.com/questions/11454822/import-maven-dependencies-in-intellij-idea).
 
 ## Javadoc
-* You can check that the Javadoc in your files is valid by running `mvn javadoc:javadoc`. 
+* You can check that the Javadoc in your files is valid by running `mvn javadoc:javadoc`. The build on the Travis show will fail if there's invalid Javadoc, e.g. bad HTML or missing `@param` tags. The goal `javadoc:javadoc` is not part of the default build configuration, because it takes a rather long time.
 
 ## Wrapper tests
+* Maven has been configured to omit some tests when running the default build. These tests are slower integration tests that test the `Commands` in `Modern/wrapperPlugins/`. To include these tests, run Maven with the option `-PallTests`, e.g. `mvn -PallTests package`.
 
 ## Dependencies
 
