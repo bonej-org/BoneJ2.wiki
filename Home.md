@@ -12,7 +12,6 @@ The following pages are mainly meant for the BoneJ team
 * [Backlog](https://github.com/bonej-org/BoneJ2/wiki/Backlog)
 * [BoneJ ops](https://github.com/bonej-org/BoneJ2/wiki/BoneJ-Ops)
 * BoneJ plug-ins
-* BoneJ utilities
 * [Chocolatey & Windows](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-&-Windows)
 * Code style
 * [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
@@ -25,5 +24,4 @@ The following pages are mainly meant for the BoneJ team
 * [Releasing BoneJ](https://github.com/bonej-org/BoneJ2/wiki/Releasing-BoneJ)
 * Testing
 * Travis
-* Wrapper tests
 * Writing documentation
