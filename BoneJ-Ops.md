@@ -35,8 +35,14 @@ The first step in implementing a new op is adding it to the `bonej-ops` artefact
 When reimplementing the _Fractal dimension_ plug-in I first created a single op, which took in a binary image, and returned a collection of points that could have a linear curve fitted into them. However in the process I realized that there's an independent pre-step to the method: first it hollows objects in the input image. Thus, I created a separate op called [`Outline`](https://javadoc.scijava.org/ImageJ/net/imagej/ops/morphology/outline/Outline.html) which works on any n-dimensional image. First _Fractal dimension_ calls the `Outline` op, and then feeds the result to `BoxCount` op, which calculates the collection of points mentioned earlier. This refined design shows the value of first keeping the implementation within the BoneJ project.
 
 ## Contributing to imagej-ops
-When an op is ready to migrate from BoneJ the `imagej-ops` you first have to decide, which namespace suits it best. If there isn't one, you'll can create a new one. The implementation 
+When an op is ready to migrate from BoneJ the `imagej-ops` you first have to decide, which namespace suits it best. After you've forked `imagej-ops`, the implementation starts by adding the op to the selected namespace in `templates/net/imagej/ops/Ops.list`. Then you build the project with `mvn clean package`, which generates the necessary interfaces automatically. Let's say you added `myOp` to the `morphology` namespace in the `Ops.list`. Then your class should have the annotation `@Plugin(type = Ops.Morphology.MyOp.class)`. You also need to add op methods to he `MorphologyNamespace` class. If `myOp` is a `UnaryFunctionOp` that takes in a `RandomAccessibleInterval<BitType>` and returns the same type, then it's enough to add
+```java
+@OpMethod(op = net.imagej.ops.morphology.MyOp.class)
+public RandomAccessibleInterval<BitType> myOp(final RandomAccessibleInterval<BitType> in)
+{
+    return (RandomAccessibleInterval<BitType>) ops().run(net.imagej.ops.Ops.Morphology.MyOp.class, in);
+}
+```
+The op-method makes it possible to call `imageJ.ops().morphology().myOp(interval)` Then finally, in the unit tests, you extend the `AbstractOpTest` class. For examples, see my [past pull requests](https://github.com/imagej/imagej-ops/pulls?q=is%3Apr+is%3Aclosed+author%3Arimadoma) to `imagej-ops`.
 
-For examples, see my past pull requests to `imagej-ops`.  
-
-NB
+If there isn't a suitable namespace for your new op, you can add a new one. The only difference in the PR is also adding the new namespace to `Ops.list` file. However I'd say adding a new namespace is more likely to create discussion about the PR before it's merged. NB at the the time of writing this, `imagej-ops` is in the process of splitting in several different modules. For example, some ops will move to `scijava-ops`, which will host algorithms that aren't limited to just image processing. As far as I know, adding code to the new modules shouldn't be too different from contributing to `imagej-ops`.
