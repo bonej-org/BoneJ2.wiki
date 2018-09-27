@@ -24,7 +24,10 @@ The example above is possible because there are _op methods_ for the _Add_-type 
 
 The idea behind matching is that the system finds you an op of a certain type, that matches your inputs. You can let it decide, which implementation to use, or ask it to find a specific implementation. The matching system chooses the implementation based on the op type & class, inputs and other rules, such as the `Contingent.conforms()` method.
 
-_Matching special ops_
+Special ops allow pre-matching ops that can improve performance. This is handy especially if you want to repeatedly call the same op. You pre-match this by calling one of the convenience methods in the [`Functions`](https://javadoc.scijava.org/ImageJ/net/imagej/ops/special/function/Functions.html) class. For example, if you want to match the '', you call 'Hybrids.unaryCF(opService, EulerCharacteristic26NFloating.class, DoubleType.class, interval);' and store the result to a variable of the type `UnaryHybridCF<RandomAccessibleInterval<BitType>, DoubleType>`. In this case the `interval` argument has to be a concrete instance of a class that implements `RandomAccessibleInterval`. It cannot be `RandomAccessibleInterval.class`, because the op implements `Contingent`, and the particular implementation would throw a `NullPointerException` if the first input wasn't concrete.
+
+With special ops you can also "lock" certain inputs. For example, after matching you can call the [`Rotate3d`](https://javadoc.scijava.org/ImageJ/net/imagej/ops/linalg/rotate/Rotate3d.html) either via `calculate(Vector3d)`
+or `calculate(Vector3d, Quaterniondc)`. In the former the op uses the same rotation quaternion as when it was matched, only the vector operated changes.
 
 ## BoneJ Ops
 The first step in implementing a new op is adding it to the `bonej-ops` artefact. It's a good idea to keep the code in the same repository at first to give time for its design to mature. It's more difficult, and certainly slower to change an implementation that's already in an external repository. That's why you should take some time to check if an op fits the needs of the wrapper plug-ins.
