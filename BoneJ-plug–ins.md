@@ -6,18 +6,21 @@ Here's a minimal example of a typical BoneJ wrapper:
 public class ExampleWrapper<T extends RealType<T> & NativeType<T>> extends ContextCommand
 {
     @Parameter(validater = "validateImage")
-    private ImgPlus<T> inputImage;
+    private ImgPlus<T> image;
 
     @Parameter(type = ItemIO.OUTPUT, label = "BoneJ results")
     private Table<DefaultColumn<Double>, Double> resultsTable;
 
     @Parameter
-    private OpService opService;
+    private OpService ops;
 
     @Override
     public void run() {
-	final ImgPlus<BitType> bitImage = Common.toBitTypeImgPlus(opService, inputImage);
-        final IntType sum = opService.stats().sum(bitImage);
+	final ImgPlus<BitType> bitImage = Common.toBitTypeImgPlus(ops, image);
+        final IntType volume = ops.stats().sum(bitImage);
+        SharedTable.add(bitImage.name(), "Volume", volume);
+        resultsTable = SharedTable.getTable();
     }
 }
 ```
+Now let's look at the example line by line:
