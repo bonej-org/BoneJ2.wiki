@@ -1,4 +1,4 @@
-One of the most important goals of the project is to make the algorithms in BoneJ reusable. Rewriting them as [ImageJ ops](http://imagej.net/ImageJ_Ops) is the best way to achieve this - the mantra of the framework is _"write once, run anywhere"_. This page discusses first what kind of code makes for a good op, and then goes into more detail explaining special ops, and op matching. Finally it shows example of how to first add an op to BoneJ, and then move it to `imagej-ops`. 
+One of the most important goals of the project is to make the algorithms in BoneJ reusable. Rewriting them as [ImageJ ops](http://imagej.net/ImageJ_Ops) is the best way to achieve this - the mantra of the framework is _"write once, run anywhere"_. This page discusses first what kind of code makes for a good op, and then goes into more detail explaining special ops, and op matching. Finally it discusses how to first add an op to BoneJ, and then move it to `imagej-ops`. 
 
 ## Op Design
 An op should be a generic algorithm that usable for all kinds of images independent of their subject or domain. 
@@ -30,9 +30,13 @@ With special ops you can also "lock" certain inputs. For example, after matching
 or `calculate(Vector3d, Quaterniondc)`. In the former the op uses the same rotation quaternion as when it was matched, only the vector operated changes.
 
 ## BoneJ Ops
-The first step in implementing a new op is adding it to the `bonej-ops` artefact. It's a good idea to keep the code in the same repository at first to give time for its design to mature. It's more difficult, and certainly slower to change an implementation that's already in an external repository. That's why you should take some time to check if an op fits the needs of the wrapper plug-ins.
+The first step in implementing a new op is adding it to the `bonej-ops` artefact. It's a good idea to keep the code in the same repository at first to give time for its design to mature. It's more difficult, and certainly slower to change an implementation that's already in an external repository. That's why you should take some time to check if an op fits the needs of the wrapper plug-ins. The downside is that first writing an op into `bonej-ops` and then submitting it into `imagej-ops` requires a bit of extra effort compared to coding it just once.
 
-_Fractal dimension example_
+When reimplementing the _Fractal dimension_ plug-in I first created a single op, which took in a binary image, and returned a collection of points that could have a linear curve fitted into them. However in the process I realized that there's an independent pre-step to the method: first it hollows objects in the input image. Thus, I created a separate op called [`Outline`](https://javadoc.scijava.org/ImageJ/net/imagej/ops/morphology/outline/Outline.html) which works on any n-dimensional image. First _Fractal dimension_ calls the `Outline` op, and then feeds the result to `BoxCount` op, which calculates the collection of points mentioned earlier. This refined design shows the value of first keeping the implementation within the BoneJ project.
 
 ## Contributing to imagej-ops
+When an op is ready to migrate from BoneJ the `imagej-ops` you first have to decide, which namespace suits it best. If there isn't one, you'll can create a new one. The implementation 
 
+For examples, see my past pull requests to `imagej-ops`.  
+
+NB
