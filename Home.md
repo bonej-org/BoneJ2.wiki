@@ -11,7 +11,7 @@ General BoneJ technical documentation
 The following pages are mainly meant for the BoneJ team
 * [Backlog](https://github.com/bonej-org/BoneJ2/wiki/Backlog)
 * [BoneJ ops](https://github.com/bonej-org/BoneJ2/wiki/BoneJ-Ops)
-* BoneJ plug-ins
+* [BoneJ plug-ins](https://github.com/bonej-org/BoneJ2/wiki/BoneJ-plug–ins)
 * [Chocolatey & Windows](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-&-Windows)
 * Code style
 * [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
