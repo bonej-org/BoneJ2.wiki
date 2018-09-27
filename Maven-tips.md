@@ -14,8 +14,17 @@ This page lists some tips on how to use Maven effectively, and solve common buil
 * Maven has been configured to omit some tests when running the default build. These tests are slower integration tests that test the `Commands` in `Modern/wrapperPlugins/`. To include these tests, run Maven with the option `-PallTests`, e.g. `mvn -PallTests package`.
 
 ## Dependencies
+* Most dependencies don't need a `<version>` tag, because BoneJ depends on `pom-scijava`. This parent POM declares the supported version numbers in its bill of materials (BOM). If for some reason you need to depend on a different version, then you need to declare it explicitly. 
 
-## Depending on a SNAPSHOT
+* Maven enforcer throws an error if you have `SNAPSHOT` dependencies. Sometimes during development you need this, so to bypass this error you can run Maven with the flag `-Denforcer.skip`.
+
 * If you're trying to update to the newest `SNAPSHOT` version of a dependency, but Maven doesn't seem to find it, try the `-U` flag to update the references in the local repository.
 
+* The check whether you're missing dependencies, or have any extra ones you don't need, you can run `mvn dependency:analyze`.
+
+* `mvn dependency:tree` is handy especially when solving problems with conflicting versions of (transient) dependencies, i.e. if two of your dependencies try depending on different versions of the same 3rd party artefact.
+
+* When developing a `SNAPSHOT` artefact you may need to manually update the reference in your IDE. For example, if you're developing `imagej-ops:0.99.0-SNAPSHOT` and want to check it works with your wrapper plug-in, you first run `mvn install` on `imagej-ops`, which installs it into the local repository. Then in your IDE you check that BoneJ has this specific version in its external dependencies. In IntelliJ you right click the `Modern` module, and select `Maven > Synchronize` if it's not.
+
 ## Miscellaneous 
+* You can have several `-D` flags, e.g. `mvn -Denforcer.skip -Dimagej.app.directory=/home/user/Fiji.app/ install`.
