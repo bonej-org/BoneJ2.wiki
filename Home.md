@@ -13,7 +13,7 @@ The following pages are mainly meant for the BoneJ team
 * [BoneJ ops](https://github.com/bonej-org/BoneJ2/wiki/BoneJ-Ops)
 * [BoneJ plug-ins](https://github.com/bonej-org/BoneJ2/wiki/BoneJ-plug–ins)
 * [Chocolatey & Windows](https://github.com/bonej-org/BoneJ2/wiki/Chocolatey-&-Windows)
-* Code style
+* [Code style](https://github.com/bonej-org/BoneJ2/wiki/Code-style)
 * [Development cycle](https://github.com/bonej-org/BoneJ2/wiki/Development-cycle)
 * [Exceptions](https://github.com/bonej-org/BoneJ2/wiki/Exceptions)
 * [Git tips](https://github.com/bonej-org/BoneJ2/wiki/Git-tips)
