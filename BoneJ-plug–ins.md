@@ -8,6 +8,9 @@ public class ForegroundCountWrapper<T extends RealType<T> & NativeType<T>> exten
     @Parameter(validater = "validateImage")
     private ImgPlus<T> image;
 
+    @Parameter(label = "Invert image")
+    private boolean invert;
+
     @Parameter(type = ItemIO.OUTPUT, label = "BoneJ results")
     private Table<DefaultColumn<Double>, Double> resultsTable;
 
@@ -17,6 +20,9 @@ public class ForegroundCountWrapper<T extends RealType<T> & NativeType<T>> exten
     @Override
     public void run() {
 	final ImgPlus<BitType> bitImage = Common.toBitTypeImgPlus(ops, image);
+        if (invert) {
+            bitImage.forEach(BitType::not);
+        }
         final IntType voxels = ops.stats().sum(bitImage);
         SharedTable.add(bitImage.name(), "#Foreground voxels", voxels);
         resultsTable = SharedTable.getTable();
@@ -24,7 +30,13 @@ public class ForegroundCountWrapper<T extends RealType<T> & NativeType<T>> exten
 
     private void validateImage() 
     {
-
+	if (inputImage == null) {
+	    cancel(NO_IMAGE_OPEN);
+	    return;
+	}
+	if (!ElementUtil.isColorsBinary(inputImage)) {
+	    cancel(NOT_BINARY);
+	}
     }
 }
 ```
@@ -38,9 +50,35 @@ tells in which menu path the user will find the plug-in.
 ```java
 public class ForegroundCountWrapper<T extends RealType<T> & NativeType<T>> extends ContextCommand
 ```
-As mentioned earlier, all BoneJ commands all extend the `ContextCommand` class. There other classes like `DynamicCommand` and `InteractiveCommand`, but I haven't been able to implement them successfully (see the [backlog](https://github.com/bonej-org/BoneJ2/wiki/Backlog) for more details). Then there's the type parameter `<T extends RealType<T> & NativeType<T>>` for the input image - why the command doesn't simply take in a `ImgPlus<BitType>` or <B extends BooleanType<B>> will be explained later. These [types](https://javadoc.scijava.org/ImgLib2/net/imglib2/type/Type.html) come from _ImgLib2_, and are recursive, i.e. `<T extends Type<T>>` so that they can be asked to create copies of themselves with the same type. That is, they have the `T createVariable()` method. 
+As mentioned earlier, all BoneJ commands all extend the `ContextCommand` class. There other classes like `DynamicCommand` and `InteractiveCommand`, but I haven't been able to implement them successfully (see the [backlog](https://github.com/bonej-org/BoneJ2/wiki/Backlog) for more details). Then there's the type parameter `<T extends RealType<T> & NativeType<T>>` for the input image - why the command doesn't simply take in a `ImgPlus<BitType>` or `<B extends BooleanType<B>>` will be explained later. These [types](https://javadoc.scijava.org/ImgLib2/net/imglib2/type/Type.html) come from _ImgLib2_, and are recursive, i.e. `<T extends Type<T>>` so that they can be asked to create copies of themselves with the same type. That is, they have the `T createVariable()` method. 
 
 ```java
 @Parameter(validater = "validateImage")
 private ImgPlus<T> image;
 ```
+This is the most important `@Parameter` - the input image. If there's an open image, this parameter will be automatically populated by it. The paramter has a validater callback, a method that'll be called when the parameter is populated to check that it's valid (see below).
+
+```java
+@Parameter(label = "Invert image")
+private boolean invert;
+```
+This parameter controls if the voxel values in the image are inverted before foreground values are counted. Since it can't be automatically populated, a dialog will automatically opened when the plug-in is launched. The string in the `label` property is shown next the the parameter's widget, which for a `boolean` will be a check-box.
+
+```java
+@Parameter(type = ItemIO.OUTPUT, label = "BoneJ results")
+private Table<DefaultColumn<Double>, Double> resultsTable;
+```
+This is the only output parameter of the plug-in. By default parameters are inputs. If the table is not `null`, after the plug-in has finished successfully, it's automatically displayed to the user. How an output parameter is displayed depends on its type. 
+
+```java
+@Parameter
+private OpService ops;
+```
+An `OpService` that will be automatically populated from the context when the plug-in is launched.
+
+```java
+@Override
+public void run() {
+    final ImgPlus<BitType> bitImage = Common.toBitTypeImgPlus(ops, image);
+```
+Each `Command` must implement the `run()` method. The first line is a call to a BoneJ [utility method](https://github.com/bonej-org/BoneJ2/blob/master/Modern/wrapperPlugins/src/main/java/org/bonej/wrapperPlugins/wrapperUtils/Common.java#L149) that uses the `OpService` to convert the input image into a `BitType` image, and copies the metadata. The reason the plug-in doesn't just have a `ImgPlus<BitType>` input parameter is because there's difference between a _binary type_ and _binary colour_ image. For example, the sample image _Bat Cochlea Volume_ opens as a `ImgPlus<UnsignedByteType>` as it is an 8-bit image. For all intents and purposes, it is a binary image. It has only two colours, but since its elements are bytes, they can have values from `0` to `255`. Thus, it's not an image, whose elements are binary, i.e. that can only be `true` or `false`, `0` or `1`. If you try to call a plug-in with a `ImgPlus<BitType>` input with a `ImgPlus<UnsignedByteType>` image, it will crash with a class cast exception. Thus in summary, we'll accept in any type of `ImgPlus<T>`, check that it has binary colours (two different pixel values) and then convert it to a binary type image `ImgPlus<BitType>`.  
