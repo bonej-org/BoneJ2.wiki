@@ -30,11 +30,11 @@ public class ForegroundCountWrapper<T extends RealType<T> & NativeType<T>> exten
 
     private void validateImage() 
     {
-	if (inputImage == null) {
+	if (image == null) {
 	    cancel(NO_IMAGE_OPEN);
 	    return;
 	}
-	if (!ElementUtil.isColorsBinary(inputImage)) {
+	if (!ElementUtil.isColorsBinary(image)) {
 	    cancel(NOT_BINARY);
 	}
     }
@@ -81,4 +81,39 @@ An `OpService` that will be automatically populated from the context when the pl
 public void run() {
     final ImgPlus<BitType> bitImage = Common.toBitTypeImgPlus(ops, image);
 ```
-Each `Command` must implement the `run()` method. The first line is a call to a BoneJ [utility method](https://github.com/bonej-org/BoneJ2/blob/master/Modern/wrapperPlugins/src/main/java/org/bonej/wrapperPlugins/wrapperUtils/Common.java#L149) that uses the `OpService` to convert the input image into a `BitType` image, and copies the metadata. The reason the plug-in doesn't just have a `ImgPlus<BitType>` input parameter is because there's difference between a _binary type_ and _binary colour_ image. For example, the sample image _Bat Cochlea Volume_ opens as a `ImgPlus<UnsignedByteType>` as it is an 8-bit image. For all intents and purposes, it is a binary image. It has only two colours, but since its elements are bytes, they can have values from `0` to `255`. Thus, it's not an image, whose elements are binary, i.e. that can only be `true` or `false`, `0` or `1`. If you try to call a plug-in with a `ImgPlus<BitType>` input with a `ImgPlus<UnsignedByteType>` image, it will crash with a class cast exception. Thus in summary, we'll accept in any type of `ImgPlus<T>`, check that it has binary colours (two different pixel values) and then convert it to a binary type image `ImgPlus<BitType>`.  
+Each `Command` must implement the `run()` method. The first line is a call to a BoneJ [utility method](https://github.com/bonej-org/BoneJ2/blob/master/Modern/wrapperPlugins/src/main/java/org/bonej/wrapperPlugins/wrapperUtils/Common.java#L149) that uses the `OpService` to convert the input image into a `BitType` image, and copies the metadata. The reason the plug-in doesn't just have a `ImgPlus<BitType>` input parameter is because there's difference between a _binary type_ and _binary colour_ image. For example, the sample image _Bat Cochlea Volume_ opens as a `ImgPlus<UnsignedByteType>` as it is an 8-bit image. For all intents and purposes, it is a binary image. It has only two colours, but since its elements are bytes, they can have values from `0` to `255`. Thus, it's not an image, whose elements are binary, i.e. that can only be `true` or `false`, `0` or `1`. If you try to call a plug-in with a `ImgPlus<BitType>` input with a `ImgPlus<UnsignedByteType>` image, it will crash with a class cast exception. Thus in summary, we'll accept any type of `ImgPlus<T>`, check that it has binary colours (two different pixel values) and then convert it to a binary type image `ImgPlus<BitType>`. 
+
+```java
+if (invert) {
+    bitImage.forEach(BitType::not);
+} 
+```
+If user set the `invert` check-box true, invert all to voxels in the the `BitType` image.
+
+```java
+final IntType voxels = ops.stats().sum(bitImage);
+```
+Use the `OpService` to call a method from that sums the elements of a `BitType` image. Because in such an image the foreground elements have value `1`, summing them effectively counts the number of foreground voxels.
+
+```java
+SharedTable.add(bitImage.name(), "#Foreground voxels", voxels);
+resultsTable = SharedTable.getTable();
+```
+Add the result to the BoneJ [`SharedTable`](https://github.com/bonej-org/BoneJ2/blob/master/Modern/utilities/src/main/java/org/bonej/utilities/SharedTable.java) and populate the output parameter so that the table will be shown.
+
+```java
+private void validateImage() 
+{
+    if (image == null) {
+        cancel(NO_IMAGE_OPEN);
+        return;
+    }
+```
+This is the `validater` method that's called when `image` is populated. Even without this `if` ImageJ would show an error if the `image` is `null`, but the default message _"An ImgPlus is required, but there is none"_ is not as informative as _"No image open"_. Calling `cancel(String)` shows an error, and stops plug-in execution. However you still must call `return` so that method exists ASAP. 
+
+```java
+if (!ElementUtil.isColorsBinary(image)) {
+    cancel(NOT_BINARY);
+}
+```
+Calls a BoneJ utility method, that checks that the image has only two colour pixels. If it's not, the plug-in cancels.
