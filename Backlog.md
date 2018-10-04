@@ -29,8 +29,6 @@ This page catalogues ideas for future enhancements and fixes to BoneJ code. The 
 * Add unit tests to `sc.fiji.LocalThickness_` from legacy BoneJ
 * Remove remaining dependencies to ImageJ3D from the Legacy module
 * Fix `ImageCheck.checkEnvironment()` in Legacy. Only check for ImageJ3D where necessary
-* Add usage reporting (like in BoneJ1) to wrapper plug-ins
-  - Maybe `UsageService` can be used for this?
 * Should all the results of the wrappers be output @Parameters in case someone wants to run them headless or from scripts? 
   - It is possible to grab results from the `SharedTable`, but it's not as handy. Also not all results are there.
   - We don't know yet how post-processors will automatically display different types of results, i.e. a `@Parameter Double importantMeasure` could be displayed in a dialog in addition to our table. To avoid this we'd have to code a custom post-processor (a lot of work), or hack the wrapper so that it leaves output parameters `null` unless the plug-in is running headless.
