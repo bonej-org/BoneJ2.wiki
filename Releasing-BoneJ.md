@@ -29,8 +29,10 @@ Additionally if you want to make this a new user release
 1. [Tag](https://help.github.com/articles/working-with-tags/) the commit where artefact(s) were released
 2. [Draft](https://github.com/bonej-org/BoneJ2/releases) a release, following the style in prior releases
 3. Check that [Zenodo](https://doi.org/10.5281/zenodo.1427262) has archived the release code
-4. Upload new artefact(s) to the update site.
-5. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
+4. Ensure that the [user docs](https://imagej.net/BoneJ2) are up to date
+5. Update the imagej.net Wiki with a [redirect](https://github.com/bonej-org/BoneJ2/issues/145) for new plugins
+6. Upload new artefact(s) to the update site.
+7. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
 
 
 
