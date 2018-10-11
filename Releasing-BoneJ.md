@@ -28,7 +28,7 @@ Additionally if you want to make this a new user release
 
 1. [Tag](https://help.github.com/articles/working-with-tags/) the commit where artefact(s) were released
 2. Upload new artefact(s) to the update site.
-3. Announce the release on [the forum](https://forum.image.sc/)
+3. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
 
 
 
