@@ -21,11 +21,14 @@ This is a check list of things to do before releasing a new version(s) of the Bo
    + Activate modules previously commented out
    + Also update pom parents to next `SNAPSHOT`
    + Double check artefact numbers
+8. Update documentation
+   + Release notes on the [developer Wiki](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
 
 Additionally if you want to make this a new user release
 
 1. [Tag](https://help.github.com/articles/working-with-tags/) the commit where artefact(s) were released
 2. Upload new artefact(s) to the update site.
+3. Announce the release on [the forum](https://forum.image.sc/)
 
 
 
