@@ -1,12 +1,17 @@
-These are the release notes for the individual maven artefacts of the project. See the [releases](https://github.com/bonej-org/BoneJ2/releases) page to find out which versions of the artefacts the BoneJ releases use. To clarify, a BoneJ release consists of a certain version of all the maven artefacts below, because BoneJ is a multi-module project. A BoneJ release is available for download from the update site, whereas the artefacts are available for developers at maven.imagej.net.
+These are the release notes for the individual maven artefacts of the project. See the [releases](https://github.com/bonej-org/BoneJ2/releases) page to find out which versions of the artefacts the BoneJ releases use. To clarify, a BoneJ release consists of a certain version of all the maven artefacts below, because BoneJ is a multi-module project. A BoneJ release is available for download from the update site, whereas the artefacts are available for developers at maven.imagej.net. 
+
+Note that starting from release [cuneiform-experimental-patch3](https://github.com/bonej-org/BoneJ2/tree/cuneiform-experimental-patch3), due to a switch to a single semantic versioning for all BoneJ artefacts, some artefacts will receive a new version number despite nothing having changed. If an artefact hasn't changed, this will be implicitly stated by the corresponding version number not being listed here.
 
 ### Aggregator
 
-Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-org/BoneJ2) can build both `Legacy` and `Modern`. It updates only to include the latest versions of these modules.
+This POM does not exist after [cuneiform-experimental-patch3](https://github.com/bonej-org/BoneJ2/tree/cuneiform-experimental-patch3). Note that up to release [cuneiform-experimental-patch3] this POM is only needed so that [Travis](https://travis-ci.org/bonej-org/BoneJ2) can build both `Legacy` and `Modern`. It updated only to include the latest versions of these modules.
 
 ### Legacy
 
 #### pom-bonej-legacy
+
+##### 6.0.0
+* switch to 'big-bang' releasing
 
 ##### 5.0.1
 * Upgrades to `bonej-legacy-plugins_:4.0.1`
@@ -35,6 +40,10 @@ Note that this POM is only needed so that [Travis](https://travis-ci.org/bonej-o
 * Upgrades to boneJ-legacy-util 1.0.0
 
 #### boneJ-legacy-plugins_
+
+##### 6.0.0
+* switch to 'big-bang' releasing
+* fixes bugs in ParticleCounter.java
 
 ##### 4.0.1
 * Paths in `plugins.config` changed to _Plugins>BoneJ>_
@@ -103,6 +112,9 @@ _Artefact discontinued. Tools now distributed [independently](https://imagej.net
 
 #### bonej-legacy-util
 
+##### 6.0.0
+* switch to 'big-bang' releasing
+
 ##### 4.0.1
 * Bug fixes
 
@@ -131,6 +143,9 @@ _Artefact discontinued. Tools now distributed [independently](https://imagej.net
 
 #### pom-bonej2
 
+##### 6.0.0
+* switch to 'big-bang' releasing
+
 ##### 0.5.0
 * Upgrades to org.bonej.bonej-ops 0.5.0
 * Upgrades to org.bonej.bonej-utilities 0.5.0
@@ -158,6 +173,9 @@ _Artefact discontinued. Tools now distributed [independently](https://imagej.net
 * Upgrades to org.bonej.wrapperPlugins 0.1.0
 
 #### bonej-ops
+
+##### 6.0.0
+* switch to 'big-bang' releasing
 
 ##### 0.5.0
 * Changes `QuadricToEllipsoid` output type
@@ -194,6 +212,9 @@ _Module discontinued as unnecessary. All tests for the code should be repeatable
 
 #### bonej-utilities
 
+##### 6.0.0
+* switch to 'big-bang' releasing
+
 ##### 0.5.0
 * Fixes bugs in the BoneJ results table (SharedTable), and changes it type
 * Adds and removes `public` methods
@@ -218,6 +239,9 @@ _Module discontinued as unnecessary. All tests for the code should be repeatable
 * Utilities for the first wrapper plugins 
 
 #### bonej-plugins
+
+##### 6.0.0
+* switch to 'big-bang' releasing
 
 ##### 0.5.0
 * _Area/Volume fraction_ now reports measures separately for each subspace
