@@ -1,8 +1,10 @@
 These are the release notes for the individual maven artefacts of the project. See the [releases](https://github.com/bonej-org/BoneJ2/releases) page to find out which versions of the artefacts the BoneJ releases use. To clarify, a BoneJ release consists of a certain version of all the maven artefacts below, because BoneJ is a multi-module project. A BoneJ release is available for download from the update site, whereas the artefacts are available for developers at maven.imagej.net. 
 
-Note that starting from release [cuneiform-experimental-patch3](https://github.com/bonej-org/BoneJ2/tree/cuneiform-experimental-patch3), due to a switch to a single semantic versioning for all BoneJ artefacts, some artefacts will receive a new version number despite nothing having changed. If an artefact hasn't changed, this will be implicitly stated by the corresponding version number not being listed here.
+Note that starting from release [cuneiform-experimental-patch3](https://github.com/bonej-org/BoneJ2/tree/cuneiform-experimental-patch3), due to a switch to a single semantic versioning for all BoneJ artefact releases, some artefacts will receive a new version number despite nothing having changed.
 
 ### Aggregator
+
+_Artefact discontinued after switch in releasing policy.
 
 This POM does not exist after [cuneiform-experimental-patch3](https://github.com/bonej-org/BoneJ2/tree/cuneiform-experimental-patch3). Note that up to release [cuneiform-experimental-patch3] this POM is only needed so that [Travis](https://travis-ci.org/bonej-org/BoneJ2) can build both `Legacy` and `Modern`. It updated only to include the latest versions of these modules.
 
