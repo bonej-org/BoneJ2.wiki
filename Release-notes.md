@@ -4,7 +4,7 @@ Note that starting from release [cuneiform-experimental-patch3](https://github.c
 
 ### Aggregator
 
-_Artefact discontinued after switch in releasing policy.
+_Artefact discontinued after switch in releasing policy._
 
 This POM does not exist after [cuneiform-experimental-patch3](https://github.com/bonej-org/BoneJ2/tree/cuneiform-experimental-patch3). Note that up to release [cuneiform-experimental-patch3] this POM is only needed so that [Travis](https://travis-ci.org/bonej-org/BoneJ2) can build both `Legacy` and `Modern`. It updated only to include the latest versions of these modules.
 
