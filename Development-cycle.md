@@ -6,8 +6,8 @@ This page outlines the standard BoneJ development process. It also details how t
   * Keep commits small - one commit does one thing
   * Each commit in the history should build
   * Changing formatting should happen in different commits than actual coding
-3. If necessary, write complementary wrapper and manual tests
-4. Check that code builds on your computer by running `mvn clean package`
+3. If necessary, write complementary wrapper and [manual tests](https://github.com/bonej-org/BoneJ2/wiki/Manual-tests)
+4. Check that code builds and tests pass on your computer by running `mvn clean package`
   - If you've added wrapper tests, run `mvn clean package -PallTests` instead
 5. Add Javadoc (at least) for `public` methods, fields and classes
   - Check that Javadoc is valid with `mvn javadoc:javadoc`
