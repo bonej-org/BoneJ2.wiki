@@ -18,7 +18,7 @@ The following pages are mainly meant for the BoneJ team
 * [Exceptions](https://github.com/bonej-org/BoneJ2/wiki/Exceptions)
 * [Git tips](https://github.com/bonej-org/BoneJ2/wiki/Git-tips)
 * [Installing Maven](https://github.com/bonej-org/BoneJ2/wiki/Installing-Maven)
-* [Manual testing](https://github.com/bonej-org/BoneJ2/wiki/Testing-plugins-in-ImageJ)
+* [Manual testing](https://github.com/bonej-org/BoneJ2/wiki/Manual-tests)
 * [Maven tips](https://github.com/bonej-org/BoneJ2/wiki/Maven-tips)
 * [Public API](https://github.com/bonej-org/BoneJ2/wiki/Public-API)
 * [Releasing BoneJ](https://github.com/bonej-org/BoneJ2/wiki/Releasing-BoneJ)
