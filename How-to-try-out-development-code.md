@@ -1,6 +1,6 @@
 Users can contribute to BoneJ development by trying out raw, pre-release code. Maybe we're in a conversation about a feature you're interested in and you want to check that it's working the way you'd like. Or perhaps you've reported a bug and the developers would like your help to see whether their changes have fixed it for you. 
 
-The best way to try out a particular version is to find out where the changes are being committed (ask us!) and build your own copy using [Git and Maven](https://github.com/bonej-org/BoneJ2/wiki). The following instructions arose after [a forum post about improving the colours in the particle analyser.](https://forum.image.sc/t/lacunae-orientation/21100/11).
+The best way to try out a particular version is to find out where the changes are being committed (ask us!) and build your own copy using [Git and Maven](https://github.com/bonej-org/BoneJ2/wiki). The following instructions arose after [a forum post about improving the colours in the particle analyser](https://forum.image.sc/t/lacunae-orientation/21100/11).
 
 Once you have Git and Maven installed, type the following at the command line or in Git BASH if you're on Windows.
 
