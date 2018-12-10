@@ -8,6 +8,10 @@ Once you have Git and Maven installed, type the following at the command line or
 
 Gets you following the official release repository copied into a directory called `pom-bonej`. `cd` into it.
 
+`cd pom-bonej`
+
+And then, to get access to a particular developer's fork and branch:
+
 `git remote add mdoube-bonej https://github.com/mdoube/BoneJ2.git`
 
 Creates a new 'remote', which tracks `mdoube`'s personal fork of BoneJ2 (in case you are interested to try `mdoube`'s new commits).
