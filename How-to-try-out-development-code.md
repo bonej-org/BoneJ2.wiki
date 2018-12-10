@@ -10,7 +10,7 @@ Gets you following the official release repository copied into a directory calle
 
 `cd pom-bonej`
 
-And then, to get access to a particular developer's fork and branch:
+And then, to get access to a particular developer's fork:
 
 `git remote add mdoube-bonej https://github.com/mdoube/BoneJ2.git`
 
