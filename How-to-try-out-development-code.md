@@ -24,7 +24,7 @@ Loads all the up-to-date code on `mdoube`'s `particle-analyser` branch, which is
 
 Installs BoneJ plugins to your Fiji, using whatever code you happen to have checked out with Git. Replace `<path to your>` with the directory path to Fiji on your system. If you checkout a few different things Maven might get a bit confused and leave stale copies of the build 'artifacts' around. The best way out of that situation is to delete all the `bonej-` jar files from `Fiji.app/plugins` and `Fiji.app/jars`, delete Maven's `.m2` directory, then run the build script (`./IJinstall_naughty.sh`) again.
 
-Restart Fiji and try the plugins. We've built this on Ubuntu, and it works elsewhere (Mac OS X, Windows I guess).
+Restart Fiji and try the plugins. We've built this on Ubuntu, and it works elsewhere (Mac OS X, Windows).
 
 `git branch -a`
 
