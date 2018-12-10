@@ -10,7 +10,7 @@ Gets you following the official release repository copied into a directory calle
 
 `git remote add mdoube-bonej https://github.com/mdoube/BoneJ2.git`
 
-Creates a new 'remote', which tracks `mdoube`'s personal fork of BoneJ2
+Creates a new 'remote', which tracks `mdoube`'s personal fork of BoneJ2 (in case you are interested to try `mdoube`'s new commits).
 
 `git fetch mdoube-bonej`
 
