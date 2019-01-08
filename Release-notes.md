@@ -1,6 +1,6 @@
 These are the release notes for the individual maven artefacts of the project. See the [releases](https://github.com/bonej-org/BoneJ2/releases) page to find out which versions of the artefacts the BoneJ releases use. To clarify, a BoneJ release consists of a certain version of all the maven artefacts below, because BoneJ is a multi-module project. A BoneJ release is available for download from the update site, whereas the artefacts are available for developers at maven.imagej.net. 
 
-Note that starting from release [cuneiform-experimental-patch3](https://github.com/bonej-org/BoneJ2/tree/cuneiform-experimental-patch3), due to a switch to a single semantic versioning for all BoneJ artefact releases, some artefacts will receive a new version number despite nothing having changed.
+Note that starting from [this release](https://github.com/bonej-org/BoneJ2/tree/bonej-6.0.0), due to a switch to a single semantic versioning for all BoneJ artefact releases, some artefacts will receive a new version number despite nothing having changed.
 
 ### Aggregator
 
