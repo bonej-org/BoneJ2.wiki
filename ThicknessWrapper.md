@@ -41,11 +41,6 @@ LocalThickness calculates the local thickness values of a binary 3D image. More 
     - Tooltip: _Remove pixel artifacts from the thickness maps_
     - Widget: _Check-box_
     - Optional (`required = false`)
-  + `boolean cropToRois`
-    - Label: _Crop to ROI manager_
-    - Tooltip: _Limit the maps to the ROIs in the ROI manager_
-    - Widget: _Check-box_ 
-    - Optional (`required = false`)
 
 ###### Messages
 * If there is no input image 
