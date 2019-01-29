@@ -61,9 +61,6 @@ LocalThickness calculates the local thickness values of a binary 3D image. More 
 * If the input image does not have isotropic calibration 
   + Show a warning dialog with the degree of anisotropy
   + Continue if user clicks OK
-* If user has selected "Crop to ROIs", but there is no ROI manager, or it doesn't have any valid ROIs
-  + Show an error dialog
-  + Abort the run
 
 ###### Results
 * Shows Mean value (_Mean_), Standard deviation (_Std Dev_) and Maximum value (_Max_) for trabecular thickness and/or spacing in [Shared table](https://github.com/bonej-org/BoneJ2/wiki/Shared-table)
@@ -77,4 +74,3 @@ LocalThickness calculates the local thickness values of a binary 3D image. More 
 ###### Differences from BoneJ1
 * Settings persist
 * LocalThickness is included via Maven instead of packaging it in org.bonej.*
-* Thickness value for voxels outside the analyzed object is `NaN` instead of `0`
