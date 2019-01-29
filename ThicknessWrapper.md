@@ -1,4 +1,4 @@
-This page documents the wrapper class of the [`LocalThickness_`](http://imagej.net/Local_Thickness) plugin in BoneJ. The plugin is used trough a wrapper instead of called directly to:
+This page documents the wrapper class of the [`LocalThickness_`](http://imagej.net/Local_Thickness) plugin in BoneJ. The plugin is used through a wrapper instead of called directly to:
   1. Place it under the _Plugins>BoneJ_ menu entry
   2. Additional validation of inputs
   3. More information shown to the user
