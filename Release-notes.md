@@ -2,6 +2,13 @@ These are the release notes for the individual maven artefacts of the project. S
 
 Note that starting from [this release](https://github.com/bonej-org/BoneJ2/tree/bonej-6.0.0), due to a switch to a single semantic versioning for all BoneJ artefact releases, some artefacts will receive a new version number despite nothing having changed.
 
+## Release notes after 6.1.0
+
+##### 6.1.1
+* bug fixes and additional feature (colour by orientation) to `ParticleCounter.java` class.
+
+## Release notes before switch to single release version for all artefacts (up-to-6.1.0)
+
 ### Aggregator
 
 _Artefact discontinued after switch in releasing policy._
@@ -12,7 +19,7 @@ This POM does not exist after [cuneiform-experimental-patch3](https://github.com
 
 #### pom-bonej-legacy
 
-##### 6.0.0
+##### 6.0.0 and 6.1.0
 * switch to 'big-bang' releasing
 
 ##### 5.0.1
@@ -43,7 +50,7 @@ This POM does not exist after [cuneiform-experimental-patch3](https://github.com
 
 #### boneJ-legacy-plugins_
 
-##### 6.0.0
+##### 6.0.0 and 6.1.0
 * switch to 'big-bang' releasing
 * fixes bugs in ParticleCounter.java
 
@@ -145,7 +152,7 @@ _Artefact discontinued. Tools now distributed [independently](https://imagej.net
 
 #### pom-bonej2
 
-##### 6.0.0
+##### 6.0.0 and 6.1.0
 * switch to 'big-bang' releasing
 
 ##### 0.5.0
@@ -176,7 +183,7 @@ _Artefact discontinued. Tools now distributed [independently](https://imagej.net
 
 #### bonej-ops
 
-##### 6.0.0
+##### 6.0.0 and 6.1.0
 * switch to 'big-bang' releasing
 
 ##### 0.5.0
@@ -214,7 +221,7 @@ _Module discontinued as unnecessary. All tests for the code should be repeatable
 
 #### bonej-utilities
 
-##### 6.0.0
+##### 6.0.0 and 6.1.0
 * switch to 'big-bang' releasing
 
 ##### 0.5.0
@@ -242,7 +249,7 @@ _Module discontinued as unnecessary. All tests for the code should be repeatable
 
 #### bonej-plugins
 
-##### 6.0.0
+##### 6.0.0 and 6.1.0
 * switch to 'big-bang' releasing
 
 ##### 0.5.0
