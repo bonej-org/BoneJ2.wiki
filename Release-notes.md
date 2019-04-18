@@ -7,7 +7,9 @@ Note that starting from [this release](https://github.com/bonej-org/BoneJ2/tree/
 ##### 6.1.1
 * bug fixes and additional feature (colour by orientation) to `ParticleCounter.java` class.
 
-## Release notes before switch to single release version for all artefacts (up-to-6.1.0)
+## Older Release notes (up-to-6.1.0)
+
+This sections lists release notes before switch to single release version for all artefacts 
 
 ### Aggregator
 
