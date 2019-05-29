@@ -40,7 +40,7 @@ LocalThickness calculates the local thickness values of a binary 3D image. More 
     - Label: _Mask thickness maps_
     - Tooltip: _Remove pixel artifacts from the thickness maps_
     - Widget: _Check-box_
-    - Optional (`required = false`)
+    - Optional (`required = false, persist = false`)
 
 ###### Messages
 * If there is no input image 
@@ -72,5 +72,5 @@ LocalThickness calculates the local thickness values of a binary 3D image. More 
   - The title of the output image is either "_\<title of input image\>_\_Tb.Th" or "_\<title of input image\>_\_Tb.Sp"
 
 ###### Differences from BoneJ1
-* Settings persist
+* Settings persist except for maskArtefacts
 * LocalThickness is included via Maven instead of packaging it in org.bonej.*
