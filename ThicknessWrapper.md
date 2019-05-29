@@ -72,5 +72,5 @@ LocalThickness calculates the local thickness values of a binary 3D image. More 
   - The title of the output image is either "_\<title of input image\>_\_Tb.Th" or "_\<title of input image\>_\_Tb.Sp"
 
 ###### Differences from BoneJ1
-* Settings persist except for maskArtefacts
+* Settings persist except for `maskArtefacts`
 * LocalThickness is included via Maven instead of packaging it in org.bonej.*
