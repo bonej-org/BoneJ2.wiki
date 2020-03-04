@@ -47,6 +47,4 @@ public void setAge() {
 ```
 
 ## Public API and semantic versioning
-The rules of [semantic versioning](https://semver.org) relate to changes in the public API. A developer who depends on your code doesn't need to know if the internal implementation changes, but their code might break if you remove `public` methods, or change their signature.
-
-## Miscellaneous 
+The rules of [semantic versioning](https://semver.org) relate to changes in the public API. A developer who depends on your code doesn't need to know if the internal implementation changes, but their code might break if you remove `public` methods, or change their signature. 
