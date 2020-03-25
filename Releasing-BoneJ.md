@@ -23,7 +23,7 @@ Additionally if you want to make this a new user release
 2. Check that [Zenodo](https://doi.org/10.5281/zenodo.1427262) has archived the release code
 3. Ensure that the [user docs](https://imagej.net/BoneJ2) are up to date
 4. Update the imagej.net Wiki with a [redirect](https://github.com/bonej-org/BoneJ2/issues/145) for new plugins
-5. Upload new artefact(s) to the update site.
+5. [Upload](https://imagej.net/How_to_set_up_and_populate_an_update_site) new artefact(s) to the update site.
 6. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
 
 
