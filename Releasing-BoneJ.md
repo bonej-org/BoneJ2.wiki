@@ -13,18 +13,18 @@ This is a check list of things to do before releasing a new version(s) of the Bo
    + Clone the `scijava-scijava-scripts` repo into your git directory, or if you have it, `git rebase origin/master` to bring it up to date
    + From the `pom-bonej/` directory, make sure `master` is up to date with `bonej-org/BoneJ2`, with e.g.  `git checkout master`, `git fetch bonej-org` and `git rebase bonej-org/master`
    + Still in `pom-bonej/` and assuming that the scripts are in a sibling directory, run `./../scijava-scripts/release-version.sh`, entering the semantic version when prompted.
+   + Note that the scripts push to `origin` by default, and create and push a tag, `bonej-x.y.z` that can be used for making a release on GitHub
 6. Update documentation
    + Release notes on the [developer Wiki](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
 
 Additionally if you want to make this a new user release
 
-1. [Tag](https://help.github.com/articles/working-with-tags/) the commit where artefact(s) were released
-2. [Draft](https://github.com/bonej-org/BoneJ2/releases) a release, following the style in prior releases
-3. Check that [Zenodo](https://doi.org/10.5281/zenodo.1427262) has archived the release code
-4. Ensure that the [user docs](https://imagej.net/BoneJ2) are up to date
-5. Update the imagej.net Wiki with a [redirect](https://github.com/bonej-org/BoneJ2/issues/145) for new plugins
-6. Upload new artefact(s) to the update site.
-7. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
+1. [Draft](https://github.com/bonej-org/BoneJ2/releases) a release, following the style in prior releases
+2. Check that [Zenodo](https://doi.org/10.5281/zenodo.1427262) has archived the release code
+3. Ensure that the [user docs](https://imagej.net/BoneJ2) are up to date
+4. Update the imagej.net Wiki with a [redirect](https://github.com/bonej-org/BoneJ2/issues/145) for new plugins
+5. Upload new artefact(s) to the update site.
+6. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
 
 
 
