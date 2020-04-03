@@ -10,7 +10,7 @@ This is a check list of things to do before releasing a new version(s) of the Bo
 3. Check that dependencies are correctly marked (`mvn dependency:analyze` shows no warnings)
 4. Check Javadoc is OK (`mvn javadoc:javadoc`)
 5. Cut a new release using [this shell script](https://github.com/scijava/scijava-scripts/blob/master/release-version.sh)
-   + Clone the `scijava-scijava-scripts` repo into your git directory, or if you have it, `git rebase origin/master` to bring it up to date
+   + Clone the [`scijava/scijava-scripts`](https://github.com/scijava/scijava-scripts) repo into your git directory, or if you have it, `git rebase origin/master` to bring it up to date
    + From the `pom-bonej/` directory, make sure `master` is up to date with `bonej-org/BoneJ2`, with e.g.  `git checkout master`, `git fetch bonej-org` and `git rebase bonej-org/master`
    + Still in `pom-bonej/` and assuming that the scripts are in a sibling directory, run `./../scijava-scripts/release-version.sh`, entering the semantic version when prompted.
    + Note that the scripts push to `origin` by default, and create and push a tag, `bonej-x.y.z` that can be used for making a release on GitHub
