@@ -9,12 +9,14 @@ This is a check list of things to do before releasing a new version(s) of the Bo
    + Run slow tests for `wrapperPlugins` too (`mvn test -P allTests`). They may fail due to time outs. Check that they don't fail repeatedly.
 3. Check that dependencies are correctly marked (`mvn dependency:analyze` shows no warnings)
 4. Check Javadoc is OK (`mvn javadoc:javadoc`)
-5. Cut a new release using [this shell script](https://github.com/scijava/scijava-scripts/blob/master/release-version.sh)
+5. Relax the [branch protection rules](https://github.com/bonej-org/BoneJ2/settings/branches) to allow pushing to `master`
+6. Cut a new release using [this shell script](https://github.com/scijava/scijava-scripts/blob/master/release-version.sh)
    + Clone the [`scijava/scijava-scripts`](https://github.com/scijava/scijava-scripts) repo into your git directory, or if you have it, `git rebase origin/master` to bring it up to date
-   + From the `pom-bonej/` directory, make sure `master` is up to date with `bonej-org/BoneJ2`, with e.g.  `git checkout master`, `git fetch bonej-org` and `git rebase bonej-org/master`
+   + From the `pom-bonej/` directory, make sure `master` is up to date with `bonej-org/BoneJ2`, with e.g.  `git checkout master`, `git fetch` and `git rebase origin/master`
    + Still in `pom-bonej/` and assuming that the scripts are in a sibling directory, run `./../scijava-scripts/release-version.sh`, entering the semantic version when prompted.
    + Note that the scripts push to `origin` by default, and create and push a tag, `bonej-x.y.z` that can be used for making a release on GitHub
-6. Update documentation
+7. Tighten the [branch protection rules](https://github.com/bonej-org/BoneJ2/settings/branches) to prevent pushing to `master`
+8. Update documentation
    + Release notes on the [developer Wiki](https://github.com/bonej-org/BoneJ2/wiki/Release-notes)
 
 Additionally if you want to make this a new user release
@@ -24,6 +26,7 @@ Additionally if you want to make this a new user release
 3. Ensure that the [user docs](https://imagej.net/BoneJ2) are up to date
 4. Update the imagej.net Wiki with a [redirect](https://github.com/bonej-org/BoneJ2/issues/145) for new plugins
 5. [Upload](https://imagej.net/How_to_set_up_and_populate_an_update_site) new artefact(s) to the update site.
+   + Remember to copy the just-built artefacts from `pom-bonej/.../target` into `jars` and `plugins` directories of the `ImageJ` used to run the updater
 6. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
 
 
