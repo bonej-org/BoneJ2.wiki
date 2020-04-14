@@ -1,6 +1,9 @@
-These are the release notes for the individual maven artefacts of the project. See the [releases](https://github.com/bonej-org/BoneJ2/releases) page to find out which versions of the artefacts the BoneJ releases use. To clarify, a BoneJ release consists of a certain version of all the maven artefacts below, because BoneJ is a multi-module project. A BoneJ release is available for download from the update site, whereas the artefacts are available for developers at maven.imagej.net. 
+These are the release notes for the individual maven artefacts of the project. A BoneJ release consists of a certain version of all the maven artefacts below, because BoneJ is a multi-module project. BoneJ user releases are available for download by the ImageJ updater from [the update site](https://sites.imagej.net/BoneJ/). SNAPSHOT artefacts are available for developers from [maven.scijava.org](https://maven.scijava.org/).
 
-Note that starting from [this release](https://github.com/bonej-org/BoneJ2/tree/bonej-6.0.0), due to a switch to a single semantic versioning for all BoneJ artefact releases, some artefacts will receive a new version number despite nothing having changed.
+Note that starting from [bonej-6.0.0](https://github.com/bonej-org/BoneJ2/tree/bonej-6.0.0), all modules of a release share the same version number, even when nothing changed in some of the modules. In other words, for some modules, some increases in version number accompany no change to their code.
+
+## Release notes after 7.0.0
+See the [list of releases](https://github.com/bonej-org/BoneJ2/releases).
 
 ## Release notes after 6.1.0
 
