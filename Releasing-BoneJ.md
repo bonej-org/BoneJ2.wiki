@@ -27,4 +27,5 @@ Additionally if you want to make this a new user release
 3. [Upload](https://imagej.net/How_to_set_up_and_populate_an_update_site) new artefact(s) to the update site.
    + delete old BoneJ jars from the ImageJ installation with e.g. `find ~/Fiji.app.user/ -type f -name 'bonej-*.jar' -delete`
    + copy the just-built artefacts from `pom-bonej/.../target` into `jars` or `plugins` directories of the `ImageJ` used to run the updater
+   + copy dependencies' jars too, (e.g. `eclipse-collections`) if there has been a version change
 4. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
