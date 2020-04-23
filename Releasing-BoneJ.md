@@ -26,5 +26,5 @@ Additionally if you want to make this a new user release
 2. Update the imagej.net Wiki with a [redirect](https://github.com/bonej-org/BoneJ2/issues/145) for new plugins
 3. [Upload](https://imagej.net/How_to_set_up_and_populate_an_update_site) new artefact(s) to the update site.
    + delete old BoneJ jars from the ImageJ installation with e.g. `find ~/Fiji.app.user/ -type f -name 'bonej-*.jar' -delete`
-   + Remember to copy the just-built artefacts from `pom-bonej/.../target` into `jars` or `plugins` directories of the `ImageJ` used to run the updater
+   + copy the just-built artefacts from `pom-bonej/.../target` into `jars` or `plugins` directories of the `ImageJ` used to run the updater
 4. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
