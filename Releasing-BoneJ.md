@@ -1,4 +1,4 @@
-This is a check list of things to do before releasing a new version(s) of the BoneJ Maven artefacts.
+This is a check list of things to do before releasing a new version of the BoneJ Maven artefacts.
 
 1. Code that has become obsolete has been `@Deprecated`
 2. `@Deprecated` code carried over from previous versions has been removed
@@ -28,4 +28,5 @@ Additionally if you want to make this a new user release
    + delete old BoneJ jars from the ImageJ installation with e.g. `find ~/Fiji.app.user/ -type f -name 'bonej-*.jar' -delete`
    + copy the just-built artefacts from `pom-bonej/.../target` into `jars` or `plugins` directories of the `ImageJ` used to run the updater
    + copy dependencies' jars too, (e.g. `eclipse-collections`) if there has been a version change and they are not handled by the core update sites
+4. Update the `bonej.version` property in `pom-scijava`'s [`pom.xml`](https://github.com/bonej-org/pom-scijava/edit/master/pom.xml) to the current BoneJ version and send a PR to the `master` branch of `scijava/pom-scijava`
 4. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
