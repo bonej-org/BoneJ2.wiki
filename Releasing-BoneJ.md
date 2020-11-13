@@ -22,7 +22,7 @@ This is a check list of things to do before releasing a new version of the BoneJ
 
 Additionally if you want to make this a new user release
 
-1. Ensure that the [user docs](https://imagej.net/BoneJ2) are up to date, including version number in the top box.
+1. Ensure that the [user docs](https://imagej.github.io/BoneJ) are up to date, including version number in the top box.
 2. Update the imagej.net Wiki with a [redirect](https://github.com/bonej-org/BoneJ2/issues/145) for new plugins
 3. [Upload](https://imagej.net/How_to_set_up_and_populate_an_update_site) new artefact(s) to the update site.
    + delete old BoneJ jars from the ImageJ installation with e.g. `find ~/Fiji.app.user/ -type f -name 'bonej-*.jar' -delete`
