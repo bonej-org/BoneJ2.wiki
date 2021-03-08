@@ -6,15 +6,15 @@ Once you have Git and Maven installed, type the following at the command line or
 
 `git clone https://github.com/bonej-org/BoneJ2.git`
 
-Gets you following the official release repository copied into a directory called `pom-bonej`. `cd` into it.
+Gets you following the official release repository as a remote called `origin`, copied into a directory called `pom-bonej`. `cd` into it.
 
 `cd pom-bonej`
 
-And then, to get access to a particular developer's fork:
+If you need to get access to a particular developer's fork:
 
 `git remote add mdoube-bonej https://github.com/mdoube/BoneJ2.git`
 
-Creates a new 'remote', which tracks `mdoube`'s personal fork of BoneJ2 (in case you are interested to try `mdoube`'s new commits).
+Creates a new 'remote', which tracks `mdoube`'s personal fork of BoneJ2 (in case you are interested to try `mdoube`'s new commits). Most of the time new things will be on feature branches of the main project, e.g. `origin/some-new-feature`, so adding remotes is an optional step.
 
 `git fetch mdoube-bonej`
 
@@ -22,7 +22,7 @@ Refreshes your local copy of `mdoube`'s fork with updated commit and branch info
 
 `git checkout mdoube-bonej/particle-analyser`
 
-Loads all the up-to-date code on `mdoube`'s `particle-analyser` branch, which is where he was committing work on these Particle Analyser features. If you want to follow another user or branch, just add that user's repository as a remote, then checkout the branch at the remote. Git takes a bit of getting used to and even regular users get themselves in a tangle from time to time. Don't worry if you do, just delete your local copy of the repository and start again.
+Loads all the up-to-date code on `mdoube`'s `particle-analyser` branch, which is where he was committing work on these Particle Analyser features. Most features will be on branches of the `origin` repository, in which case substitute `origin` for `mdoube-bonej` in the commands above. If you want to follow another user or branch, just add that user's repository as a remote, then checkout the branch at the remote. Git takes a bit of getting used to and even regular users get themselves in a tangle from time to time. Don't worry if you do, just delete your local copy of the repository and start again.
 
 `./IJinstall_naughty.sh <path to your>/Fiji.app/`
 
@@ -38,7 +38,7 @@ Lists all the branches available for you to check out in case you want to try so
 
 Gets you back to the release branch of your copy of `bonej-org`
 
-`git pull`
+`git fetch; git rebase origin\master`
 
 Updates your branch with new commits from the remote.
 
