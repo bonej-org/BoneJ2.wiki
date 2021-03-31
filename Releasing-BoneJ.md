@@ -1,4 +1,4 @@
-This is a check list of things to do before releasing a new version of the BoneJ Maven artefacts.
+This is a check list of things to do before releasing a new version of the BoneJ Maven artefacts. It is worth running through steps 1-7 prior to merging pull requests, to keep `master` in a release-ready state.
 
 1. Code that has become obsolete has been `@Deprecated`
 2. `@Deprecated` code carried over from previous versions has been removed
