@@ -24,10 +24,9 @@ This is a check list of things to do before releasing a new version of the BoneJ
 Additionally if you want to make this a new user release
 
 1. Ensure that the [user docs](https://imagej.net/plugins/bonej) are up to date, including version number in the top box.
-2. Update the imagej.net Wiki with a [redirect](https://github.com/bonej-org/BoneJ2/issues/145) for new plugins
-3. [Upload](https://imagej.net/How_to_set_up_and_populate_an_update_site) new artefact(s) to the update site.
-   + delete old BoneJ jars from the ImageJ installation with e.g. `find ~/Fiji.app.user/ -type f -name 'bonej-*.jar' -delete`
-   + copy the just-built artefacts from `pom-bonej/.../target` into `jars` or `plugins` directories of the `ImageJ` used to run the updater
-   + copy dependencies' jars too, (e.g. `eclipse-collections`) if there has been a version change and they are not handled by the core update sites
+2. [Upload](https://imagej.net/How_to_set_up_and_populate_an_update_site) new artefact(s) to the update site.
+   + download the official Maven artefacts (jars) built by GitHub Actions from the [SciJava repository](https://maven.scijava.org/#nexus-search;gav~org.bonej~~~~) with the version number matching what the script just built.
+   + copy the just-downloaded artefacts into `jars` or `plugins` directories of the `ImageJ` used to run the updater, overwriting the BoneJ jars that are already there.
+   + copy dependencies' jars too, (e.g. `eclipse-collections`) if there has been a version change and they are not handled by the core update sites.
 4. Update the `bonej.version` property in `pom-scijava`'s [`pom.xml`](https://github.com/bonej-org/pom-scijava/edit/master/pom.xml) to the current BoneJ version and send a PR to the `master` branch of `scijava/pom-scijava`
 4. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
