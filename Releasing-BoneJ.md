@@ -17,7 +17,9 @@ This is a check list of things to do before releasing a new version of the BoneJ
    + Note that the scripts push to `origin` by default, and create and push a tag, `bonej-x.y.z` that can be used for making a release on GitHub
 7. Tighten the [branch protection rules](https://github.com/bonej-org/BoneJ2/settings/branches) to prevent pushing to `master`
 8. Update documentation
-   + [Draft](https://github.com/bonej-org/BoneJ2/releases) a release, following the style in prior releases
+   + [Draft](https://github.com/bonej-org/BoneJ2/releases) a release, following the style in prior releases.
+   + Note changed specifications and behaviour in the [developer documentation](https://github.com/bonej-org/BoneJ2/wiki).
+
 9. Check that [Zenodo](https://doi.org/10.5281/zenodo.1427262) has archived the release code
 10. Check that the build script posted the release version of the artefacts to [the SciJava Maven repository](https://maven.scijava.org/#nexus-search;gav~org.bonej~~~~).
 
