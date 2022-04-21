@@ -27,10 +27,12 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
   - `boolean useClusters`
   - `boolean printCentroids`
   - `boolean printCulledEdgePercentages`
+  - `boolean showSkeleton`
 * Output
   - `Table<DefaultColumn<String>, String> anglesTable`
   - `ResultsTable centroidTable`
   - `ResultsTable culledEdgePercentagesTable`
+  - `ImagePlus skeletonImage`
 * Calls
   - [`sc.fiji.Skeletonize3D_`](https://github.com/fiji/Skeletonize3D/tree/master/src/main/java/sc/fiji/skeletonize3D)
     + Minimum version `2.1.0`
@@ -78,6 +80,10 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
     - Label: _Print % culled edges_
     - Widget: _Checkbox_
     - Tooltip: _Print the percentage of each of the type of edges that were culled after calling analyseSkeleton_
+  + Show skeleton
+    - Label: _Show skeleton_
+    - Widget: _Checkbox_
+    - Tooltip: _Show skeletonisation_
 * Other
   + Real length
     - Label: _Calibrated minimum length_
@@ -99,15 +105,13 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
   + show an error dialog
   + abort the run
 * If the image has anisotropic voxel size 
-  + show a warning dialog
+  + show a warning dialog if interactive or log message if headless
   + abort the run, if user clicks `Cancel`
-* If the image was skeletonised
-  + show an info dialog
 * If the image couldn't be skeletonised (`Graph[] == null`)
   + show an error dialog 
   + abort the run
 * If the image contains more than one skeleton (`Graph[].length > 1`)
-  + show an info dialog (only largest graph is analyzed)
+  + log a warning message (only largest graph is analyzed)
 
 ###### Results
 * Inter-trabecular angles ([SharedTable](https://github.com/bonej-org/BoneJ2/wiki/Shared-table))
@@ -116,7 +120,9 @@ _Clustering_ controls how the pruning creates new vertices. If the option is _tr
   - An additional table of the centroids of end-point vertices of each edge
 * Culled edge percentages table
   - An additional table that lists the percentages of different types of edges pruned from the `Graph` in the analysis.
-  - Types: loops, dead-ends, repeated edges (i.e. parallels), short edges 
+  - Types: loops, dead-ends, repeated edges (i.e. parallels), short edges
+* Skeleton image
+  - Optionally show a copy of the skeleton image that intertrabecular angles worked on.
 
 ###### Differences from BoneJ1
 * Did not exist BoneJ1. This tool generalizes the idea of [TriplePointAngles](http://bonej.org/triplepointangles), and adds further tools to eliminate artefacts from the skeleton graph.
