@@ -29,6 +29,6 @@ Additionally if you want to make this a new user release
 2. [Upload](https://imagej.net/How_to_set_up_and_populate_an_update_site) new artefact(s) to the update site.
    + download the official Maven artefacts (jars) built by GitHub Actions from the [SciJava repository](https://maven.scijava.org/#nexus-search;gav~org.bonej~~~~) with the version number matching what the script just built.
    + copy the just-downloaded artefacts into `jars` or `plugins` directories of the `ImageJ` used to run the updater, overwriting the BoneJ jars that are already there.
-   + copy dependencies' jars too, if there has been a version change that is not handled by the core update sites (Eclipse Collections is now handled automatically by `pom-scijava`, but there may be others so check).
+   + copy dependencies' jars too, if there has been a version change that is not handled by the core update sites (Eclipse Collections is included in `pom-scijava`, but updates still need to be uploaded manually alongside the BoneJ jars).
 4. Update the `bonej.version` property in `pom-scijava`'s [`pom.xml`](https://github.com/bonej-org/pom-scijava/edit/master/pom.xml) to the current BoneJ version and send a PR to the `master` branch of `scijava/pom-scijava`
-4. Announce the release on [the forum](https://forum.image.sc/) and [Twitter](https://twitter.com/bonej_)
+4. Announce the release on [the forum](https://forum.image.sc/) and [Bluesky](https://bsky.app/profile/bonej.org)
