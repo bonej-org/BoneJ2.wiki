@@ -22,7 +22,7 @@ This is a check list of things to do before releasing a new version of the BoneJ
    + Note changed specifications and behaviour in the [developer documentation](https://github.com/bonej-org/BoneJ2/wiki).
 
 10. Check that [Zenodo](https://doi.org/10.5281/zenodo.1427262) [has archived](https://zenodo.org/account/settings/github/repository/bonej-org/BoneJ2) the release code
-11. Check that the build script posted the release version of the artefacts to [the SciJava Maven repository](https://maven.scijava.org/#nexus-search;gav~org.bonej~~~~).
+11. Check that the build script posted the release version of the artefacts to [the SciJava Maven repository](https://maven.scijava.org/#browse/search/custom/=group.raw%3Dorg.bonej%20AND%20repository_name%3Dreleases).
 
 Additionally if you want to make this a new user release
 
