@@ -21,7 +21,7 @@ Element fraction counts the number of foreground and total elements in a binary 
 * If image is not binary
   - show an error message
   - abort the run
-* If image has less than two or more than three spatial dimensions
+* If image has less than two or more than three spatial dimensions, or lacks either x or y spatial dimensions
   - show an error message
   - abort the run
 
